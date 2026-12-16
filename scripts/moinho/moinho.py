@@ -11,7 +11,7 @@ scene.unit_settings.system='METRIC'
 bpy.context.preferences.filepaths.save_version=0
 G=-2.75
 cols={}
-for key in ['Girante','Fixo','Acionamento','Base','Plataforma','Guarda','Descarga','Alimentação']:
+for key in ['Girante','Fixo','Acionamento','Base','Plataforma','Guarda','Descarga','Alimentação','Lubrificação']:
     cols[key]=bpy.data.collections.new(key)
     scene.collection.children.link(cols[key])
 rot=bpy.data.objects.new('Conjunto_Girante',None)
@@ -67,10 +67,34 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
             link(ramp.outputs[0],mix.inputs[1])
             mix.inputs[2].default_value=(.106,.078,.054,1)
             link(mix.outputs[0],p.inputs['Base Color'])
-            if grain==4:
+            if grain==88 or name.startswith('Esmalte'):
+                # Sujeira localizada: campo irregular amplo mais respingo fino.
+                macro=nodes.new('ShaderNodeTexNoise')
+                macro.inputs['Scale'].default_value=5.6 if grain==88 else 3.4
+                macro.inputs['Detail'].default_value=5
+                link(geo.outputs['Position'],macro.inputs[0])
+                clouds=nodes.new('ShaderNodeMixRGB')
+                clouds.inputs[0].default_value=.38
+                link(macro.outputs[0],clouds.inputs[1])
+                link(fine.outputs[0],clouds.inputs[2])
+                contrast=nodes.new('ShaderNodeMapRange')
+                for i,val in enumerate((.36,.61,.12,.96),1): contrast.inputs[i].default_value=val
+                link(clouds.outputs[0],contrast.inputs[0])
+                link(contrast.outputs[0],dirt.inputs[1])
+                height.inputs[1].default_value=-2.62 if grain==88 else -1.29
+                height.inputs[2].default_value=-1.89 if grain==88 else .17
+                height.inputs[3].default_value=.97 if grain==88 else .89
+                height.inputs[4].default_value=.012
+                mix.inputs[2].default_value=(.059,.04,.024,1) if grain==88 else (.206,.131,.077,1)
+                roughness=nodes.new('ShaderNodeMapRange')
+                link(dirt.outputs[0],roughness.inputs[0])
+                roughness.inputs[3].default_value=rough
+                roughness.inputs[4].default_value=.92
+                link(roughness.outputs[0],p.inputs['Roughness'])
+            if grain in (4,8):
                 wear=nodes.new('ShaderNodeValToRGB')
-                wear.color_ramp.elements[0].position=.536
-                wear.color_ramp.elements[1].position=.66
+                wear.color_ramp.elements[0].position=.519 if grain==8 else .536
+                wear.color_ramp.elements[1].position=.597 if grain==8 else .66
                 link(geo.outputs['Pointiness'],wear.inputs[0])
                 edge=nodes.new('ShaderNodeMixRGB')
                 link(wear.outputs[0],edge.inputs[0])
@@ -87,7 +111,7 @@ iron=mat('Aço carbono','626E76',.78,.36,12)
 zinc=mat('Galvanizado','C5C8C6',.62,.55,36)
 rub=mat('Elastômero','23292F',.04,.68)
 con=mat('Concreto aparente','908D84',0,.86,88)
-yellow=mat('Segurança','BD841C',.24,.43,8)
+yellow=mat('Segurança','C0943D',.24,.55,8)
 motor=mat('Motor | verde mineral','2D665F',.37,.43,6)
 white=mat('Marfim','E1E3DA',.15,.47)
 steel.node_tree.nodes.get('Principled BSDF').inputs['Anisotropic'].default_value=.25
@@ -261,25 +285,45 @@ def gear(n,y,z,N,bore,width,phase):
         profile=[(phase+side*pi+2*pi*j/N+a,h)
                  for j in range(N//2 if N==NC else N) for a,h in tooth]
         if N==NC: profile.append(((side+1)*pi,root))
-        parts.append(annulus(n,profile,bore,width,y,z,steel,N==NC,.00055))
+        part=annulus(n,profile,bore,width,y,z,steel,N==NC,.00075)
+        bevel=part.modifiers[0]
+        bevel.segments=3
+        bevel.angle_limit=.68
+        # Suavização dos flancos preservando o limite da face axial.
+        for edge in part.data.edges:
+            if abs(part.data.vertices[edge.vertices[0]].co.x-
+                   part.data.vertices[edge.vertices[1]].co.x)>width*.9:
+                edge.use_edge_sharp=False
+        parts.append(part)
     return parts
 
-rings=gear('Coroa | Z192',0,0,NC,1.87,.296,pi/NC)
+# Faixa dentada com 2,5 módulos de aço maciço até o rebaixo do aro.
+seat=R-1.25*M-2.5*M
+rings=gear('Coroa | Z192',0,0,NC,seat,.296,pi/NC)
 tube('Flange de apoio da coroa',(1.645,0,0),1.555,1.81,.09,head)
 for side in (0,1):
-    web=annulus('Alma bipartida',[(pi*(side+j/128),1.87) for j in range(129)],
+    rim=annulus('Ombro do aro',[(pi*(side+j/256),seat) for j in range(257)],
+                1.932,.267,0,0,iron,True,.004)
+    web=annulus('Alma bipartida',[(pi*(side+j/128),1.932) for j in range(129)],
                 1.58,.16,0,0,iron,True,.004)
     web.location.x=1.77
     t=1-2*side
     for j in (-1,1):
         box('Tala da junta',(2.006,t*1.92,j*.042),(.076,.28,.084),iron)
+        box('Encosto da tala',(1.96075,t*1.98,j*.042),(.0145,.094,.084),iron)
         box('Rebaixo',(1.909,t*1.82,j*.042),(.118,.08,.084),iron)
     for k in [1.83,1.92,2.01]:
         bolt((2.006,t*k,.084),Z,.031)
         bolt((2.006,t*k,-.084),-Z,.031,True)
+for a,y,z in circle(20,1.845):
+    if abs(z)<.10: continue
+    q=Quaternion(X,a)
+    box('Nervura de fundição',(1.892,y,z),(.084,.174,.045),iron,.008,q)
+    box('Pé de nervura',(1.862,y,z),(.024,.173,.069),iron,.005,q)
+tube('Ressalto da fixação',(1.865,0,0),1.614,1.756,.03,iron)
 for a,y,z in circle(40,1.69,.5):
     bolt((1.60,y,z),-X,.041)
-    bolt((1.85,y,z),X,.041,True)
+    bolt((1.88,y,z),X,.041,True)
 # Trommel rotativo
 tube('Adaptador trommel',(4.065,0,0),.39,.55,.09,head)
 for a,y,z in circle(24,.513):
@@ -567,14 +611,15 @@ for y in [-.716,.716]:
         for j in (-1,1): bolt((x,y+j*.153,G+.19),Z,.03,True)
     block('Berço da guarda',1.805,y,.69,.15,-2.118,-2.082,iron)
 
+railpaint=mat('Guarda-corpo | amarelo industrial','E3A126',.15,.47,2)
 C='Plataforma'
 deck=-1.046
 def rail(a,b):
-    rod('Corrimão',a,b,.023,yellow)
+    rod('Corrimão',a,b,.023,railpaint)
 def post(x,y,z):
-    rod('Montante',(x,y,z-.093),(x,y,z+1.10),.025,yellow)
+    rod('Montante',(x,y,z-.093),(x,y,z+1.10),.025,railpaint)
 
-for y in [2.39,3.39]:
+for y in [2.55,3.55]:
     block('Viga longitudinal',0,y,7.6,.104,deck-.23,deck-.039,dark)
     for x in [-3.58,-1.79,0,1.79,3.58]:
         block('Bloco',x,y,.399,.39,G,G+.145,con)
@@ -584,44 +629,49 @@ for y in [2.39,3.39]:
             bolt((x+t*.098,y,G+.172),Z,.022,True)
             if abs(x+t*.61)<3.8:
                 beam('Contraventamento',(x,y,deck-.913),(x+t*.61,y,deck-.23),.058,.066,iron)
-    length=7.50 if y>3 else 5.9
+    length=7.50 if y>3 else 6.06
     for j in (range(8) if y>3 else range(1,7)): post(-length/2+j*length/7,y,deck)
     for h in [.55,1.10]: rail((-length/2,y,deck+h),(length/2,y,deck+h))
-    block('Rodapé',0,y,length,.015,deck,deck+.146,yellow,.003)
+    block('Rodapé',0,y,length,.024,deck,deck+.15,railpaint,.003)
 # Patamares sobre a borda das sapatas. Pontos de graxa prolongados.
 for t in (-1,1):
-    for x in [2.95*t,3.75*t]:
-        block('Longarina do patamar',x,1.698,.09,1.292,deck-.188,deck-.039,dark)
-        block('Coluna curta',x,1.29,.096,.096,G+.28,deck-.188,dark)
-        block('Bloco auxiliar',x,1.29,.20,.14,G,G+.28,con)
-        for y in (1.075,2.39): post(x,y,deck)
-        for h in [.55,1.10]: rail((x,1.075,deck+h),(x,2.39,deck+h))
-        block('Rodapé lateral',x,1.73,.015,1.315,deck,deck+.14,yellow)
+    for x in [3.03*t,3.75*t]:
+        block('Longarina do patamar',x,1.858,.09,1.292,deck-.188,deck-.039,dark)
+        block('Coluna curta',x,1.45,.096,.096,G+.28,deck-.188,dark)
+        block('Bloco auxiliar',x,1.45,.20,.14,G,G+.28,con)
+        for y in (1.235,2.55): post(x,y,deck)
+        for h in [.55,1.10]: rail((x,1.235,deck+h),(x,2.55,deck+h))
+        block('Rodapé lateral',x,1.89,.024,1.315,deck,deck+.15,railpaint)
     for j in range(33):
-        block('Grade do patamar',3.35*t,1.065+j*.0398,.878,.006,deck-.039,deck,zinc)
+        block('Grade do patamar',3.39*t,1.225+j*.0398,.798,.006,deck-.039,deck,zinc)
     for j in range(12):
-        block('Travessa do patamar',t*(2.95+j*.073),1.70,.009,1.28,deck-.012,deck,zinc)
-    for h in [.55,1.10]: rail((2.95*t,1.075,deck+h),(3.75*t,1.075,deck+h))
-    block('Rodapé frontal',3.35*t,1.075,.8,.015,deck,deck+.14,yellow)
+        block('Travessa do patamar',t*(3.03+j*.0655),1.86,.009,1.28,deck-.012,deck,zinc)
+    for h in [.55,1.10]: rail((3.03*t,1.235,deck+h),(3.75*t,1.235,deck+h))
+    block('Rodapé frontal',3.39*t,1.235,.72,.024,deck,deck+.15,railpaint)
+    # Aba dobrada sobre o topo de cada chapa de rodapé.
+    for x in [3.03*t,3.75*t]:
+        block('Dobra da chapa',x,1.89,.044,1.315,deck+.14,deck+.15,railpaint)
+    block('Dobra frontal',3.39*t,1.235,.72,.044,deck+.14,deck+.15,railpaint)
     rod('Linha de graxa',(3.5*t,.40,.503),(3.5*t,.933,.503),.015,steel)
     cyl('Engraxadeira',(3.5*t,.951,.503),.031,.036,iron,Y,6)
 for i in range(11):
-    block('Barrote',-3.76+.752*i,2.89,.078,.896,deck-.19,deck-.039,iron)
+    block('Barrote',-3.76+.752*i,3.05,.078,.896,deck-.19,deck-.039,iron)
 for j in range(28):
-    block('Grade portante',0,2.35+j*.04,7.6,.006,deck-.039,deck,zinc)
+    block('Grade portante',0,2.51+j*.04,7.6,.006,deck-.039,deck,zinc)
 for j in range(77):
-    block('Travessa da grade',-3.795+j*.099875,2.89,.009,1.09,deck-.012,deck,zinc)
-for h in [.55,1.10]: rail((3.75,2.39,deck+h),(3.75,3.39,deck+h))
-block('Rodapé final',3.75,2.89,.015,.982,deck,deck+.146,yellow)
+    block('Travessa da grade',-3.795+j*.099875,3.05,.009,1.09,deck-.012,deck,zinc)
+for h in [.55,1.10]: rail((3.75,2.55,deck+h),(3.75,3.55,deck+h))
+block('Rodapé final',3.75,3.05,.024,.982,deck,deck+.15,railpaint)
 step=(deck-G)/10
 for j in range(1,10):
     x=-3.8-(j-.5)*.268
     z=deck-j*step
     for k in range(8):
-        block('Degrau vazado',x-.119+k*.034,2.89,.013,.947,z-.042,z,zinc)
-    block('Nariz antiderrapante',x-.126,2.89,.016,.947,z-.055,z,iron)
-for y in [2.39,3.39]:
-    beam('Rodapé inclinado',(-3.75,y,deck+.052),(-6.21,y,G+.19),.017,.122,yellow)
+        block('Degrau vazado',x-.119+k*.034,3.05,.013,.947,z-.042,z,zinc)
+    block('Nariz antiderrapante',x-.126,3.05,.016,.947,z-.055,z,iron)
+for y in [2.55,3.55]:
+    block('Fecho no patamar da escada',-3.775,y,.05,.024,deck,deck+.15,railpaint)
+    beam('Rodapé inclinado',(-3.75,y,deck+.075),(-6.21,y,G+.215),.017,.15,railpaint)
     beam('Longarina',(-3.78,y,deck-.112),(-6.244,y,G+.090),.067,.174,dark)
     block('Pé da escada',-6.24,y,.28,.205,G,G+.035,iron)
     for j in [3,6,9]:
@@ -630,12 +680,109 @@ for y in [2.39,3.39]:
         rail((-3.75,y,deck+h),(-3.75-9*.268,y,deck+h-9*step))
     rail((-6.162,y,G+step+.55),(-6.162,y,G+step+1.10))
 
+# Identificação e ligação à entrada de cabos na fundação.
+C='Acionamento'
+def nameplate(x,y,z):
+    box('Plaqueta de identificação',(x,y,z),(.272,.012,.127),steel,.003)
+    box('Campo gravado',(x,y-.0066,z),(.224,.0013,.094),dark,.0003)
+    for j,w in enumerate([.162,.194,.181,.112]):
+        box('Gravação',(x-.095+w/2,y-.0075,z+.029-.019*j),(w,.0006,.005),zinc,.0001)
+    for t in [-1,1]:
+        cyl('Rebite',(x+t*.122,y-.008,z),.006,.004,iron,Y,16,.0007)
+nameplate(-2.02,MY-.201,PZ+.547)
+nameplate(-.27,ry-.677,-1.167)
+
+def hose(start,control1,control2,end,r):
+    knots=list(map(Vector,(start,control1,control2,end)))
+    points=[]
+    for i in range(45):
+        t=i/44
+        p,q,u,w=knots
+        points.append(p*(1-t)**3+3*q*t*(1-t)**2+3*u*t*t*(1-t)+w*t**3)
+    v=[]
+    for i,p in enumerate(points):
+        tangent=(points[min(i+1,44)]-points[max(i-1,0)]).normalized()
+        b=tangent.cross(X).normalized()
+        v.extend([p+y*X+z*b for a,y,z in circle(20,r)])
+        if i%2==0: cyl('Anel do eletroduto',p,r*1.09,.009,dark,tangent,20,.001)
+    mesh('Eletroduto flexível',v,strip(20,len(points),False),rub,b=.001)
+x=-1.907
+hose((x,MY-.285,PZ+.491),(x,-3.18,-.969),(x,-3.178,-1.38),(x,-3.178,-2.294),.027)
+cyl('Bucha de piso',(x,-3.178,-2.347),.048,.106,iron,Z,8)
+cyl('Vedação de entrada',(x,-3.178,-2.396),.065,.008,rub,Z)
+
+# Central de lubrificação junto à alimentação.
+C='Lubrificação'
+lx,ly=-4.59,-2.14
+block('Base do grupo de óleo',lx,ly,1.49,.976,G,G+.138,con,.018)
+block('Skid de óleo',lx,ly,1.37,.848,G+.138,G+.226,dark)
+for t in (-1,1):
+    for j in (-1,1):
+        bolt((lx+t*.606,ly+j*.349,G+.226),Z,.029,True)
+block('Reservatório de óleo',lx,ly,1.089,.716,G+.226,-1.984,sheet,.029)
+block('Tampa do tanque',lx,ly,1.134,.746,-1.984,-1.948,head)
+for i in range(6):
+    for t in (-1,1):
+        bolt((lx-.50+.2*i,ly+t*.321,-1.948),Z,.018)
+box('Visor de nível',(lx-.33,ly-.369,-2.255),(.09,.022,.32),iron)
+box('Coluna de óleo',(lx-.33,ly-.382,-2.28),(.039,.005,.217),yellow)
+cyl('Filtro de retorno',(lx-.407,ly,-1.837),.083,.222,steel,Z)
+cyl('Tampa do filtro',(lx-.407,ly,-1.716),.094,.02,head,Z)
+block('Base da motobomba',lx+.06,ly,.606,.257,-1.948,-1.86,iron)
+cyl('Motor auxiliar',(lx-.053,ly,-1.733),.136,.428,motor)
+for a,y,z in circle(14,.139):
+    box('Aleta',(lx-.053,ly+y,-1.733+z),(.352,.021,.012),motor,.002,Quaternion(X,a))
+cyl('Bomba de óleo',(lx+.276,ly,-1.733),.129,.23,bearing)
+cyl('Sucção do tanque',(lx+.34,ly,-1.872),.03,.152,iron,Z)
+cyl('Manômetro',(lx+.27,ly,-1.491),.077,.067,iron,Y)
+cyl('Face',(lx+.27,ly-.035,-1.491),.068,.005,white,Y)
+rod('Ponteiro',(lx+.27,ly-.039,-1.491),(lx+.239,ly-.039,-1.448),.003,dark)
+cyl('Tomada de pressão',(lx+.27,ly,-1.595),.015,.084,steel,Z)
+
+def oil(n,pts,r=.016):
+    for a,b in zip(pts,pts[1:]):
+        rod(n,a,b,r,steel)
+    for p in pts[1:-1]:
+        cyl('União de óleo',p,r*1.56,r*2.94,iron,Z,8)
+def stand(x,y,z,bottom=G):
+    if bottom==G:
+        block('Sapata de linha',x,y,.22,.196,G,G+.063,con)
+        bottom+=.063
+    block('Base de tubo',x,y,.142,.136,bottom,bottom+.02,iron)
+    block('Suporte de tubo',x,y,.042,.042,bottom+.02,z-.023,dark)
+    box('Abraçadeira',(x,y,z),(.055,.055,.05),iron)
+
+trunk=-3.467
+tz=-2.233
+tap=lx+.276
+oil('Saída pressurizada',[(tap,ly-.125,-1.733),(tap,-2.704,-1.733),
+                         (tap,-2.704,tz),(tap,trunk,tz),(3.5,trunk,tz)],.019)
+for x in [tap,-3.73,-2.45,-1.21,.06,1.31,2.32,3.5]:
+    stand(x,trunk,tz)
+for x in [-3.73,3.5]:
+    tx=math.copysign(3.5,x)
+    oil('Lubrificação de munhão',[(x,trunk,tz),(x,-1.128,tz),(x,-1.128,.49),
+                                   (tx,-.94,.49),(tx,-.443,.49)])
+    stand(x,-2.24,tz)
+    for z in [-1.972,-1.08]:
+        box('Presilha de pedestal',(x,-1.075,z),(.064,.124,.065),iron)
+    box('Presilha da caixa',(x,-.986,.016),(.055,.336,.06),iron)
+    cyl('Conexão de óleo',(tx,-.511,.49),.032,.125,iron,Y,6)
+for x in (1.31,2.32):
+    tx=x+(.136 if x>GX else -.136)
+    oil('Lubrificação do pinhão',[(tx,trunk,tz),(tx,trunk,-1.60),
+                                  (tx,-2.433,-1.60),(tx,-2.433,-1.067),
+                                  (tx,PY,-1.067),(x,PY,-1.067),(x,PY,PZ+.30)],.014)
+    stand(x,-2.774,-1.60,BZ)
+    box('Travessa do tubo',((x+tx)/2,-2.774,-1.615),(.194,.053,.039),iron)
+    cyl('União roscada',(x,PY,PZ+.318),.026,.045,iron,Z,6)
+
 # Operador em EPI, 1,75 m incluindo capacete
 C='Fixo'
 orange=mat('Alta visibilidade','D66224',.04,.64)
 cloth=mat('Sarja','223449',.02,.77)
 skin=mat('Pele','935F4A',0,.62)
-H=Vector((3.76,-3.12,G))
+H=Vector((4.02,-3.12,G))
 def person(n,p,rows,m):
     v=[(dx+rx*cos(t*pi/12),dy+ry*sin(t*pi/12),z) for z,rx,ry,dx,dy in rows for t in range(24)]
     mesh(n,v,strip(24,len(rows),False)+[list(range(24)),list(range(len(v)-24,len(v)))],m,H+Vector(p),.003)
@@ -656,7 +803,75 @@ section('Rosto',(0,0,0),[(1.494,.055,.078),(1.564,.088,.109),(1.644,.092,.106),(
 section('Óculos',(0,-.022,0),[(1.571,.091,.101),(1.616,.097,.099)],dark)
 section('Capacete',(0,0,0),[(1.636,.121,.146),(1.654,.123,.148),(1.661,.112,.123),(1.713,.093,.105),(1.744,.056,.067),(1.75,.036,.038)],white)
 
+def check_platform():
+    # BVH das malhas depois dos modificadores. AABB elimina pares distantes.
+    graph=bpy.context.evaluated_depsgraph_get()
+    cache={}
+    def geometry(o):
+        if o not in cache:
+            ev=o.evaluated_get(graph)
+            v=[ev.matrix_world@p.co for p in ev.data.vertices]
+            cache[o]=(v,BVHTree.FromPolygons(v,[p.vertices[:] for p in ev.data.polygons]))
+        return cache[o]
+    def group(k):
+        for o in bpy.data.collections[k].objects:
+            if o.type!='MESH': continue
+            v=[o.matrix_world@Vector(pt) for pt in o.bound_box]
+            yield o,[(min(a),max(a)) for a in zip(*v)]
+    platform=list(group('Plataforma'))
+    for k,required in [('Guarda',.05),('Girante',.1)]:
+        best=.65
+        pair=None
+        hits=[]
+        lower=1.
+        for o,b in group(k):
+            for obj,box in platform:
+                dist=sum(max(0,x-t,u-y)**2 for (x,y),(u,t) in zip(b,box))
+                lower=min(lower,dist)
+                if dist>best*best: continue
+                v,tr=geometry(o)
+                w,st=geometry(obj)
+                if not dist and tr.overlap(st): hits.append((o.name,obj.name))
+                for pts,target in [(v,st),(w,tr)]:
+                    for point in pts:
+                        d=target.find_nearest(point,best)[-1]
+                        if d is not None:
+                            best=d
+                            pair=(o.name,obj.name)
+        print('BVH avaliado Plataforma x',k,'| interseções',hits,'| distância amostrada mm',
+              round(1000*best,3),pair,'| limite inferior AABB mm',round(1000*lower**.5,3))
+        assert not hits and best>=required
+
+    # Prova conservadora para uma volta: rotação em X preserva a abscissa e
+    # a distância ao eixo. Recorta a cabeça cônica nas duas cotas críticas.
+    def radial_limit(lo,hi):
+        result=0.
+        for o,b in group('Girante'):
+            if b[0][1]<lo or b[0][0]>hi: continue
+            ev=o.evaluated_get(graph)
+            coords=[ev.matrix_world@p.co for p in ev.data.vertices]
+            for p in coords:
+                if lo<=p.x<=hi: result=max(result,math.hypot(p.y,p.z))
+            if b[0][0]<lo or b[0][1]>hi:
+                for edge in ev.data.edges:
+                    p,q=[coords[i] for i in edge.vertices]
+                    for x in (lo,hi):
+                        if min(p.x,q.x)<x<max(p.x,q.x):
+                            v=p.lerp(q,(x-p.x)/(q.x-p.x))
+                            result=max(result,math.hypot(v.y,v.z))
+        return result
+    sections=[(-6,-3.9),(-3.9,-3.14),(-3.14,-2.875),(-2.875,2.875),(2.875,3.14),(3.14,3.9),(3.9,6)]
+    safe=10
+    for lo,hi in sections:
+        radius=radial_limit(lo,hi)
+        for o,((a,b),(y0,y1),(z0,z1)) in platform:
+            radial=math.hypot(max(y0,-y1,0),max(z0,-z1,0))
+            safe=min(safe,math.hypot(max(lo-b,a-hi,0),max(radial-radius,0)))
+    print('Plataforma x girante | limite inferior em 360 graus (mm)',round(safe*1000,3))
+    assert safe>=.10
+
 def verify():
+    check_platform()
     bpy.context.view_layer.update()
     # Grafo de contato conservador, incluindo encaixes com folga pequena
     bounds=[]
@@ -744,7 +959,7 @@ def verify():
         x=-3.8-(j-.5)*.268
         z=deck-j*step
         for i,((a,b),(c,d),(e,f)) in enumerate(bounds):
-            if b>x-.13 and a<x+.13 and c<3.335 and d>2.445 and f>z+.003 and e<z+2.10:
+            if b>x-.13 and a<x+.13 and c<3.495 and d>2.605 and f>z+.003 and e<z+2.10:
                 obstacles.append(objects[i].name)
     print('Escada | obstáculos nos 2,10 m livres',obstacles)
     assert not errors and not left and not obstacles

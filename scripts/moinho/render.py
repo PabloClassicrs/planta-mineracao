@@ -1,11 +1,11 @@
-﻿"""Blender -b --factory-startup --python scripts/moinho/render.py -- renders/r02"""
+﻿"""Blender -b --factory-startup --python scripts/moinho/render.py -- renders/r03"""
 import bpy, sys, time, math
 from pathlib import Path
 from mathutils import Vector
 start=time.perf_counter()
 root=Path(__file__).resolve().parents[2]
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-folder=Path(args[0]).resolve() if args else root/'renders'/'r02'
+folder=Path(args[0]).resolve() if args else root/'renders'/'r03'
 folder.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(root/'equipamentos'/'moinho.blend'))
 s=bpy.context.scene
@@ -52,7 +52,56 @@ bpy.ops.mesh.primitive_plane_add(size=600,location=(0,0,-2.75))
 floor=bpy.data.materials.new('Piso')
 floor.use_nodes=True
 floor.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.36,.37,.385,1)
+# Resíduo seco perto da descarga e da alimentação, em coordenadas de mundo.
+nodes=floor.node_tree.nodes
+link=floor.node_tree.links.new
+geo=nodes.new('ShaderNodeNewGeometry')
+p=nodes.get('Principled BSDF')
+def noise(scale):
+    n=nodes.new('ShaderNodeTexNoise')
+    n.inputs['Scale'].default_value=scale
+    n.inputs['Detail'].default_value=6
+    n.inputs['Roughness'].default_value=.69
+    link(geo.outputs['Position'],n.inputs[0])
+    return n.outputs[0]
+def mathnode(op,a,b):
+    n=nodes.new('ShaderNodeMath')
+    n.operation=op
+    for i,v in enumerate((a,b)):
+        if isinstance(v,(int,float)): n.inputs[i].default_value=v
+        else: link(v,n.inputs[i])
+    return n.outputs[0]
+def patch(x):
+    d=nodes.new('ShaderNodeVectorMath')
+    d.operation='DISTANCE'
+    link(geo.outputs['Position'],d.inputs[0])
+    d.inputs[1].default_value=(x,0,-2.75)
+    return d.outputs['Value']
+dist=mathnode('MINIMUM',patch(-5.05),patch(4.742))
+mask=nodes.new('ShaderNodeMapRange')
+link(mathnode('ADD',dist,mathnode('MULTIPLY',noise(2.6),2.4)),mask.inputs[0])
+for i,v in enumerate([1.79,3.72,1.,0.],1): mask.inputs[i].default_value=v
+fine=noise(57)
+amount=mathnode('MULTIPLY',mask.outputs[0],mathnode('MULTIPLY',fine,1.22))
+mix=nodes.new('ShaderNodeMixRGB')
+link(amount,mix.inputs[0])
+mix.inputs[1].default_value=(.36,.37,.385,1)
+mix.inputs[2].default_value=(.13,.081,.043,1)
+link(mix.outputs[0],p.inputs['Base Color'])
+p.inputs['Roughness'].default_value=.86
+bump=nodes.new('ShaderNodeBump')
+bump.inputs['Distance'].default_value=.002
+bump.inputs['Strength'].default_value=.45
+link(fine,bump.inputs['Height'])
+link(bump.outputs[0],p.inputs['Normal'])
 bpy.context.object.data.materials.append(floor)
+# Luz rasante para destacar o rebaixo usinado na vista sem a guarda.
+bpy.ops.object.light_add(type='AREA',location=(3.68,-3.16,.24))
+rimlight=bpy.context.object
+rimlight.data.energy=138
+rimlight.data.shape='DISK'
+rimlight.data.size=1.35
+rimlight.rotation_euler=(Vector((1.82,-1.80,-1.12))-rimlight.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add()
 cam=s.camera=bpy.context.object
 cam.data.lens=54
@@ -65,6 +114,7 @@ for name,target,direction,width,ortho in [
  ('06_close_plataforma_mancal',(3.08,1.39,-.38),(.52,1,.72),5.7,False)]:
     if len(args)>1 and 'preview' not in args and name[:2] not in args[1:]: continue
     bpy.data.collections['Guarda'].hide_render=name.startswith('05')
+    rimlight.hide_render=not name.startswith('05')
     v=Vector(direction).normalized()
     cam.data.type='ORTHO' if ortho else 'PERSP'
     cam.data.ortho_scale=width
