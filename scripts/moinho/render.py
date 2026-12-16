@@ -1,11 +1,11 @@
-﻿"""Blender -b --factory-startup --python scripts/moinho/render.py -- renders/r01"""
+﻿"""Blender -b --factory-startup --python scripts/moinho/render.py -- renders/r02"""
 import bpy, sys, time, math
 from pathlib import Path
 from mathutils import Vector
 start=time.perf_counter()
 root=Path(__file__).resolve().parents[2]
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-folder=Path(args[0]).resolve() if args else root/'renders'/'r01'
+folder=Path(args[0]).resolve() if args else root/'renders'/'r02'
 folder.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str(root/'equipamentos'/'moinho.blend'))
 s=bpy.context.scene
@@ -64,6 +64,7 @@ for name,target,direction,width,ortho in [
  ('05_close_coroa_pinhao',(1.78,-1.84,-1.12),(.54,-1,.52),3.31,False),
  ('06_close_plataforma_mancal',(3.08,1.39,-.38),(.52,1,.72),5.7,False)]:
     if len(args)>1 and 'preview' not in args and name[:2] not in args[1:]: continue
+    bpy.data.collections['Guarda'].hide_render=name.startswith('05')
     v=Vector(direction).normalized()
     cam.data.type='ORTHO' if ortho else 'PERSP'
     cam.data.ortho_scale=width
@@ -72,5 +73,3 @@ for name,target,direction,width,ortho in [
     s.render.filepath=str(folder/(name+'.png'))
     bpy.ops.render.render(write_still=True)
     print('RENDER',name,round(time.perf_counter()-start,2),flush=True)
-
-
