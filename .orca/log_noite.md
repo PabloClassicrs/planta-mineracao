@@ -10,3 +10,12 @@
 - Avaliação Gemini moinho: aceitos 1-7, 9, 10; item 3 simplificado; item 8 parcial (rejeitada engrenagem helicoidal/mudança da coroa — dentes retos são comuns e o engrenamento já foi validado). Materiais (Metallic de tinta) corrigidos na lib = afeta todos.
 - D retomado ctx_f649681eb1e8 (medium). Moinho r05 em worker novo medium. 3 Antigravity revisando A, B, C.
 - 00:50 D: tanque e espessador aprovados (66f4278); barragem r02 pedida (crista, talude externo, drenagem, ancoragem manta). Gemini revisando D.
+- 00:53 Barragem r02 aprovada. Todos os equipamentos aprovados. Fase 2 (planta v04) iniciada em Codex medium enquanto moinho r05 roda; montar.py appenda dos .blend e é reexecutável, então ajustes posteriores só exigem re-rodar.
+- 00:54 Moinho r05 commit; r06 pedida só para rebaixar retorno de óleo (cerca de postes voltou).
+- 00:55 Revisão Gemini B recebida: 10 itens aceitos (1-6 prioritários). Spec .orca/B_r03.md na fila p/ próximo slot Codex.
+- 00:55 Revisão Gemini A: todos aceitos (6 parcial: grelha plana ok, abertura ~550 mm). Spec .orca/A_r03.md na fila.
+- 00:56 Revisão Gemini C: 10 aceitos. Spec .orca/C_r03.md na fila.
+- 00:58 Moinho r06 aprovado como final. A_r03 enviado ao Codex ctx_df081c1831c1 (medium).
+- 01:00 Revisão Gemini D: 10 aceitos (10 parcial). Fila Codex: C_r03, B_r03, D_r03 após A_r03 e v04.
+- 01:00 Gemini (ctx_519c9b71e758) escrevendo docs/UNREAL.md (só docs, pode adiantar).
+- 01:06 A r03 aprovado. Regressão: amarelo da lib ficou bege → corrigir na lib (item 0) junto com C_r03 no Codex ctx_b5dd7c4fcf18. Peneira agora tem 3 saídas (oversize, middlings, undersize) → integração deve rotear.
