@@ -1,4 +1,4 @@
-"""Bacia de rejeitos, perfil 1V:2H e recuperação de água."""
+﻿"""Bacia de rejeitos, perfil 1V:2H e recuperação de água."""
 from pathlib import Path
 import sys
 from math import pi, sin, cos, tau
@@ -57,64 +57,127 @@ def contour(r,z):
 
 def band(name,profile,m,bevel=.003):
     v = [p for r,z in profile for p in contour(r,z)]
-    return R.mesh(name,v,R.strip(100,len(profile)),m,b=bevel)
+    if name=='Canaleta de pé':
+        return R.mesh(name,v,R.strip(100,len(profile)),m,b=bevel)
+    rings=[[(2.55+r,-2.58,z)]+contour(r,z)+[(2.55+r,-3.82,z)] for r,z in profile]
+    v=[p for ring in rings for p in ring]
+    f=[face for face in R.strip(102,len(profile)) if face[0]%102!=101]
+    for i in [0,101]:
+        ids=[j*102+i for j in range(len(profile))]
+        f.append(ids if i else ids[::-1])
+    return R.mesh(name,v,f,m,b=bevel)
 
 def sheet(name,r,z,m):
     return R.mesh(name,contour(r,z),[list(range(100))],m,b=0)
 
-def stones():
-    # Agrupar os blocos angulosos por litologia.
-    batches = [([],[]) for _ in range(6)]
-    def rock(p,r):
-        v,f = rng.choice(batches)
-        n = len(v)
-        a,k = U(0,tau),U(.59,.99)
-        for z in [-.32,.32]:
-            for j in range(5):
-                t = a+j*tau/5+U(-.25,.25)
-                v.append(p+V((r*cos(t)*U(.76,1.17),k*r*sin(t)*U(.76,1.17),r*(z+U(-.28,.28)))))
-        v.append(p+Z*r*U(.53,.97))
-        for i in range(5):
-            j = (i+1)%5
-            f.extend([(n+i,n+j,n+j+5),(n+i,n+j+5,n+i+5),(n+5+i,n+5+j,n+10)])
-        f.append(tuple(n+j for j in range(4,-1,-1)))
-    for i in range(16):
-        r = 3.65+i*.136
-        h = (5.80-r)/2
-        path = contour(r,h)
-        for j,pt in enumerate(path):
-            b = V(path[j-1])
-            d = V(pt)-b
-            count = max(1,round(d.length/.175))
-            for k in range(count):
-                p = b+d*((k+U(.08,.92))/count)
-                p += V((U(-.045,.045),U(-.045,.045),U(-.02,.02)))
-                rock(p,min(U(.081,.175),p.z*1.45))
-    for i,(v,f) in enumerate(batches):
-        m = R.mat('Enrocamento '+str(i),['81766B','514F4B','605C56','8F8576','6D6254','706D65'][i],.03,.87,88)
-        ob = R.mesh('Rip-rap',v,f,m,b=0)
-        ob.data.polygons.foreach_set('use_smooth',[False]*len(f))
+def soil(name, dark, light, scale):
+    m = R.mat(name,dark,0,.91,88)
+    tree=m.node_tree
+    link=tree.links.new
+    p=tree.nodes.get('Principled BSDF')
+    geo=tree.nodes.new('ShaderNodeNewGeometry')
+    mix=tree.nodes.new('ShaderNodeMixRGB')
+    mix.inputs[0].default_value=.39
+    for i,k in enumerate([scale,55],1):
+        tex=tree.nodes.new('ShaderNodeTexNoise')
+        tex.inputs['Scale'].default_value=k
+        tex.inputs['Detail'].default_value=4
+        link(geo.outputs['Position'],tex.inputs[0])
+        link(tex.outputs[0],mix.inputs[i])
+    ramp=tree.nodes.new('ShaderNodeValToRGB')
+    for e,h,t in zip(ramp.color_ramp.elements,[dark,light],[.35,.65]):
+        e.position=t
+        e.color=(*[(int(h[i:i+2],16)/255)**2.2 for i in (0,2,4)],1)
+    link(mix.outputs[0],ramp.inputs[0])
+    link(ramp.outputs[0],p.inputs['Base Color'])
+    return m
+
+def slope(m):
+    # Amostrar o perímetro para modelar as ravinas na própria superfície.
+    path=[]
+    a,b=contour(0,0),contour(1,0)
+    for i in range(100):
+        n=max(3,round((V(a[i])-V(a[i-1])).length/.041))
+        for j in range(n):
+            c=V(a[i-1]).lerp(V(a[i]),j/n)
+            d=V(b[i-1]).lerp(V(b[i]),j/n)-c
+            path.append((c,d))
+    grass=[([],[]) for _ in range(4)]
+    v=[]
+    for j in range(46):
+        t=j/45
+        r=5.8-2.24*t
+        for c,d in path:
+            p=c+r*d
+            q=c+4.6*d
+            g=noise((q.x*1.8,q.y*1.8,t*.55))
+            p.z=1.12*t+sin(pi*t)*(.029*noise(p*3)-.043*exp(-145*g*g))
+            v.append(p)
+            if not 2<j<44 or (p.x>6 and abs(p.y+3.2)<.83):
+                continue
+            if noise((p.x*1.35,p.y*1.35,1.3))+.18*noise(p*7)<.18 or U(0,1)>.42:
+                continue
+            blades,faces=rng.choice(grass)
+            for _ in range(9):
+                base=p+radial(U(0,tau))*U(0,.04)-.024*Z
+                side=radial(U(0,tau))*.006
+                k=len(blades)
+                blades.extend([base-side,base+side,base+U(.057,.16)*Z+radial(U(0,tau))*U(.02,.076)])
+                faces.append((k,k+1,k+2))
+    R.mesh('Talude com sulcos',v,[f for f in R.strip(len(path),46,False) if not (v[f[0]].x>6 and abs(v[f[0]].y+3.2)<.62)],m,b=0)
+    for (v,f),color in zip(grass,['918041','AF924E','706831','B69F62']):
+        R.mesh('Capim seco',v,f,R.mat('Palha '+color,color,0,.88),b=0)
+
+def spillway():
+    R.usar('Extravasor')
+    # Soleira livre, passagem sob grelha e rápido revestido no talude.
+    def slab(n,x0,z0,x1,z1,y,w,h):
+        v=[(x,y+dy,z+dz) for x,z in [(x0,z0),(x1,z1)]
+           for dy,dz in [(-w/2,0),(w/2,0),(w/2,h),(-w/2,h)]]
+        R.mesh(n,v,R.strip(4,2,False)+[(3,2,1,0),(4,5,6,7)],R.con,b=.007)
+    slab('Fundação da soleira',2.73,0,3.38,0,-3.2,1.24,.50)
+    slab('Berço de entrada',3.12,.50,3.38,.50,-3.2,1.24,.266)
+    slab('Apoio sob o canal',3.38,0,6.6,0,-3.2,1.24,.726)
+    slab('Regularização',3.38,.726,6.6,.686,-3.2,1.24,.04)
+    R.mesh('Base do rápido',[(x,y,z) for y in [-3.82,-2.58] for x,z in [(6.6,0),(8.28,0),(8.28,.016),(6.6,.726)]],R.strip(4,2,False)+[(3,2,1,0),(4,5,6,7)],R.con)
+    for x,z,X1,Z1 in [(3.38,.83,6.6,.79),(6.6,.79,8.28,.08),(8.28,.08,8.45,.066)]:
+        slab('Radier',x,z-.064,X1,Z1-.064,-3.2,1.24,.064)
+        for s in [-1,1]:
+            slab('Mureta',x,z,X1,Z1,-3.2+s*.56,.12,.298 if x<6.6 else .247)
+    for s in [-1,1]:
+        box('Apoio da grelha',(5.17,-3.2+s*.492,1.062),(2.26,.044,.072),R.head)
+    R.grade((5.17,-3.2,1.136),2.26,1.018)
+    for x in [7.88,8.11,8.31]:
+        for y in [-3.53,-3.2,-2.87]:
+            box('Dissipador',(x,y,.123+max(0,8.28-x)*.423),(.11,.145,.137),R.con)
 
 def reservoir():
     R.usar('Terraplenagem')
-    earth = R.mat('Laterita compactada','936447',0,.91,88)
-    road = R.mat('Cascalho','B68A64',0,.94,88)
-    track = R.mat('Rodados','9F7553',0,.92,88)
-    liner = R.mat('Geomembrana PEAD','292E31',.07,.43,16)
-    band('Aterro',[(.18,0),(5.8,0),(3.56,1.12),(1.42,1.12),(.18,.5)],earth,.012)
+    earth=soil('Terra compactada','563F30','B2956A',1.35)
+    road=soil('Brita corrida','574B3E','99876E',2.5)
+    track=soil('Solo rodado','3B3126','766653',4)
+    liner=R.mat('Geomembrana PEAD','292E31',.07,.43,16)
+    # Reservar o vão do rápido no trecho reto do lado leste.
+    band('Aterro',[(.18,0),(5.8,0),(4.68,.48),(3.56,1.12),(1.72,1.12),(1.68,.89),
+                   (1.48,.89),(1.46,1.12),(1.42,1.12),(.18,.5)],earth,0)
     sheet('Leito',.18,.5,earth)
-    band('Crista',[(1.55,1.12),(3.56,1.12),(3.54,1.136),(1.55,1.136)],road)
-    for r in [1.97,3.2]:
-        band('Trilha',[(r-.112,1.136),(r+.112,1.136),(r+.106,1.139),(r-.106,1.139)],track,0)
-    band('Revestimento',[(.18,.5),(1.42,1.12),(1.55,1.12),(1.55,1.126),(1.419,1.126),(.18,.506)],liner,0)
+    band('Crista',[(1.72,1.12),(3.56,1.12),(3.54,1.136),(1.72,1.136)],road)
+    for r in [2.04,3.2]:
+        band('Rodado',[(r-.125,1.136),(r+.125,1.136),(r+.105,1.138),(r-.105,1.138)],track,0)
+    band('Revestimento',[(.18,.5),(1.42,1.12),(1.46,1.12),(1.48,.89),(1.68,.89),
+                         (1.68,.899),(1.49,.899),(1.47,1.129),(1.419,1.129),(.18,.506)],liner,0)
+    band('Reaterro da trincheira',[(1.49,.899),(1.68,.899),(1.72,1.12),(1.49,1.065)],earth)
+
     for s in [-1,1]:
         for j in range(-5,6):
+            if s==1 and j==-2: continue
             pipe('Solda PEAD',(2.73*s,1.45*j,.506),(3.969*s,1.45*j,1.126),.012,R.rub)
         for j in range(-1,2):
             pipe('Solda PEAD',(j*1.45,7.73*s,.506),(j*1.45,8.969*s,1.126),.012,R.rub)
-    band('Canaleta de pé',[(5.80,0),(6.21,0),(6.21,.133),(6.14,.133),
-                           (6.05,.034),(5.94,.034),(5.845,.133),(5.80,.133)],R.con)
-    stones()
+    band('Canaleta de pé',[(5.80,0),(6.21,0),(6.21,.165),(6.14,.165),
+                           (6.05,.034),(5.94,.034),(5.845,.06),(5.80,.06)],R.con)
+    slope(earth)
+    spillway()
     R.usar('Rejeitos')
     lake = R.mat('Água de retorno','406E72',.12,.175,7)
     sheet('Lago',.522,.674,lake)
@@ -240,7 +303,7 @@ if __name__=='__main__':
     reservoir()
     header()
     pontoon()
-    R.vazio('CAM_escala',(5.18,-4,1.14),'Referências')
+    R.vazio('CAM_escala',(5.18,-4.46,1.136),'Referências')
     R.close('a',(.25,-5.39,1.44),(.58,-1,.72),6.8)
-    R.close('b',(0,8.68,1.18),(.43,-1,.68),7.5)
+    R.close('b',(6.03,-3.2,.77),(.55,-1,1.15),8.3)
     finish()

@@ -9,3 +9,4 @@
 - 00:46 C aprovado r02 (a2b859f), B aprovado r02 (dca1e46), revisão Gemini do moinho (d6a44c7). Repo GitHub PRIVADO criado a pedido do usuário: github.com/PabloClassicrs/planta-mineracao (push ok).
 - Avaliação Gemini moinho: aceitos 1-7, 9, 10; item 3 simplificado; item 8 parcial (rejeitada engrenagem helicoidal/mudança da coroa — dentes retos são comuns e o engrenamento já foi validado). Materiais (Metallic de tinta) corrigidos na lib = afeta todos.
 - D retomado ctx_f649681eb1e8 (medium). Moinho r05 em worker novo medium. 3 Antigravity revisando A, B, C.
+- 00:50 D: tanque e espessador aprovados (66f4278); barragem r02 pedida (crista, talude externo, drenagem, ancoragem manta). Gemini revisando D.
