@@ -33,3 +33,7 @@
 - 12:35 moinho r04 (blend) liberado; export aguarda otimizar.py e worker livre (limite 2 Codex).
 - 13:10 r04 equipamentos aprovados (3f1fac5). Export moinho -> ctx_3702e966acf0. v05 remonta com r04.
 - 12:15 cota Codex esgotada (3a vez). Retoma 16:42 automaticamente. Regra: esperar, nao trocar de agente.
+- 12:16 Usuario aprovou trocar para Antigravity. Codex parado (ctx_bca4beb02856, ctx_2e1d66fe4c72). v05 desempenho e export moinho -> Antigravity claude-opus-5-5.
+- 12:24 Antigravity/Opus: cota de terceiros esgotada (reset ~99h). Parados ctx_ecd19aa63d90/ctx_6f6b972a9a3a; reiniciados com antigravity gemini-4-carbon.
+- 12:35 v05 otimizada aprovada visualmente (1436 obj, 0 modif, 17M tris). Pedido: salvar comprimido <95MB (limite GitHub).
+- 16:13 Usuario decidiu: apagar plantas antigas (v01-v04, rascunhos, .blend1); v05 vira PLANTA_FUNCIONAL.blend apos compressao. Export Unreal e otimizacao encerrados a pedido do usuario.

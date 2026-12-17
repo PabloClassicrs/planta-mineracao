@@ -1,3 +1,4 @@
 *.blend1
 .orca/quarentena/
 .orca/tmp/
+__pycache__/
