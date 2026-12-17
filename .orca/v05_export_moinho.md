@@ -30,3 +30,9 @@ Passos:
    - a comparação.
 
 PARE depois do moinho. Não exporte outros equipamentos.
+
+## Adendo (prioridades do usuário)
+- O moinho r04 está commitado (3f1fac5). Use equipamentos/moinho.blend.
+- otimizar_equipamento() de scripts/v05/otimizar.py ainda está sendo refinado por outro worker. Não edite esse arquivo. Chame a função a partir do seu script, para que uma nova execução pegue a versão final.
+- A otimização não pode remover detalhe visível: silhueta, dentes da coroa, escadas, guarda-corpos, grades, motores, tubulação, cores e parafusos visíveis ficam. Só fica mais leve.
+- Na comparação lado a lado, inclua um close a ~3 m da coroa/pinhão. Se der para notar diferença, corrija antes de entregar.

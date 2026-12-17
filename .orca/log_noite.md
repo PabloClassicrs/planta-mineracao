@@ -30,3 +30,6 @@
 - 11:55 D r03 aprovado. Todos os equipamentos r03 prontos. v04 r2 = montagem final. Etapa 3 aguardando OK do usuario (cota).
 - 12:10 v04 FECHADA: f579e40 + tag v04 (push). v05: item2 equip -> ctx_6dc338dbcefb; item1 desempenho -> ctx_45c8121a8669; item3 export moinho aguardando moinho r04 + otimizar.py. Gemini atualiza PLANTA_V04.md.
 - 12:20 Repo tornado PUBLICO a pedido do usuario (mantido e-mail nos commits por escolha dele). Varredura: sem senhas/tokens/caminhos pessoais.
+- 12:35 moinho r04 (blend) liberado; export aguarda otimizar.py e worker livre (limite 2 Codex).
+- 13:10 r04 equipamentos aprovados (3f1fac5). Export moinho -> ctx_3702e966acf0. v05 remonta com r04.
+- 12:15 cota Codex esgotada (3a vez). Retoma 16:42 automaticamente. Regra: esperar, nao trocar de agente.
