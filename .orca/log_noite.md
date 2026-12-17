@@ -19,3 +19,6 @@
 - 01:00 Revisão Gemini D: 10 aceitos (10 parcial). Fila Codex: C_r03, B_r03, D_r03 após A_r03 e v04.
 - 01:00 Gemini (ctx_519c9b71e758) escrevendo docs/UNREAL.md (só docs, pode adiantar).
 - 01:06 A r03 aprovado. Regressão: amarelo da lib ficou bege → corrigir na lib (item 0) junto com C_r03 no Codex ctx_b5dd7c4fcf18. Peneira agora tem 3 saídas (oversize, middlings, undersize) → integração deve rotear.
+- 01:07 docs/UNREAL.md pronto (415 linhas, 43 links só dev.epicgames.com). Commit.
+- 01:10 Cota Codex acabou de novo (planta v04 parou; Codex 1 também vai parar). Orca retoma sozinho às 05:33. Regra: esperar, sem comprar/trocar agente. Arquivos em disco preservados.
+- 01:11 INCIDENTE: planta_v03.blend sobrescrito às 01:07 pelo worker v04 (script auxiliar). Restaurado do Git; cópia em .orca/quarentena/. Worker avisado.
