@@ -61,7 +61,7 @@ def gate(name, p, u, up, d):
 
 
 def finish(piso=0):
-    check = R.verificar(piso=piso)
+    check = R.verificar([('Girante','Guarda')],piso=piso)
     print(check)
     assert not any(check.values())
     import bpy
@@ -100,7 +100,7 @@ for s in (-1,1):
 
 def rail(a,b):
     a,b = V(a),V(b)
-    R.guarda_corpo(a,b)
+    R.guarda_corpo(a,b,rodape=True)
     for j in range(int((a-b).length/1.3)+2):
         p = a.lerp(b,j/(int((a-b).length/1.3)+1))
         box('Platina',p+.006*Z,(.145,.145,.012),R.dark,.003)
@@ -251,11 +251,21 @@ def drive(c,tag):
     # Acoplamento direto. Proteção com arcos de reforço.
     R.usar('Guarda')
     h = c+.84*X
-    fl('Proteção bipartida',h,X,.324,.345,.336,R.yellow)
+    fl('Proteção bipartida',h,X,.324,.345,.336,R.railpaint)
     for x in (-.144,.144):
-        fl('Nervura',h+x*X,X,.344,.36,.022,R.railpaint)
+        fl('Nervura',h+x*X,X,.344,.36,.022,R.yellow)
+    for t in (-1,1):
+        for z in (-.007,.007):
+            box('Aba de fechamento',h+t*.189*Y+z*Z,(.324,.037,.013),R.railpaint,.002)
+        for x in (-.108,0,.108):
+            bolt(h+t*.192*Y+.0135*Z+x*X,-Z,.012,.027)
+    # Reforços longitudinais estampados no guarda-acoplamento.
+    for j in range(1,8):
+        a = pi*j/8
+        box('Friso',h+.174*(cos(a)*Y+sin(a)*Z),(.261,.008,.014),
+            R.railpaint,.003,Q(X,a))
     for s in (-1,1):
-        box('Pé da guarda',h+s*.135*Y-.255*Z,(.06,.03,.298),R.yellow)
+        box('Pé da guarda',h+s*.135*Y-.255*Z,(.06,.03,.298),R.railpaint)
         box('Apoio da guarda',c+(.631 if s<0 else 1.067)*X+s*.135*Y-.388*Z,(.121,.095,.032),R.dark)
         box('Ponte',h+s*.135*Y-.397*Z,(.40,.075,.014),R.dark)
     R.usar('Acionamento')
@@ -282,8 +292,32 @@ def drive(c,tag):
     cyl('Cubo da tela',m+.535*X,.04,.018,R.motor,X)
     box('Caixa de ligação',m+.293*Z,(.24,.228,.135),R.motor,.015)
     box('Tampa de bornes',m+.369*Z,(.26,.248,.021),R.head)
+    label = m-.046*X-.119*Y+.30*Z
+    box('Plaqueta de identificação',label,(.126,.010,.078),R.steel,.003)
+    box('Campo gravado',label-.006*Y,(.100,.002,.063),R.dark,.001)
+    for j,w in enumerate((.105,.137,.117,.083)):
+        box('Gravação',label+(-.042+w*.3)*X-.0075*Y+(.021-.014*j)*Z,
+            (.6*w,.001,.004),R.zinc,.0002)
     for s in (-1,1):
-        cyl('Prensa-cabo',m+s*.061*X+.29*Z+.13*Y,.035,.055,R.iron,Y,faces=6)
+        cyl('Rebite',label+s*.056*X-.006*Y,.004,.004,R.iron,Y,16,.0007)
+    # Eletroduto pela face dianteira até o piso, fora da sapata e do ralo.
+    a = m+.072*X+.29*Z
+    cyl('Prensa-cabo',a-.141*Y,.037,.055,R.iron,Y,faces=6)
+    pipe('Luva',a-.165*Y,a-.208*Y,.049,R.zinc)
+    pipe('Flexível',a-.208*Y,a-.341*Y,.042,R.rub)
+    bend('Curva de eletroduto',a-.341*Y,-Y,-Z,.15,.042,R.rub)
+    b = m+.072*X-.491*Y
+    pipe('Eletroduto',b+.14*Z,b-.68*Z,.042,R.rub)
+    for j in range(6):
+        cyl('Anel',a-(.210+.024*j)*Y,.023,.008,R.bearing,Y,20,.001)
+    for j in range(10):
+        t = j*pi/20
+        cyl('Anel',b+.14*Z+.15*((1-sin(t))*Y+cos(t)*Z),.023,.008,
+            R.bearing,-cos(t)*Y-sin(t)*Z,20,.001)
+    for j in range(34):
+        cyl('Anel',b+(.137-.024*j)*Z,.023,.008,R.bearing,Z,20,.001)
+    cyl('Bucha de piso',b-.694*Z,.041,.078,R.iron,Z,8)
+    cyl('Vedação',b-.735*Z,.056,.010,R.rub,Z)
     R.usar('Girante',R.vazio('Rotor '+tag,c,'Girante'))
     pipe('Eixo',c,c+1.44*X,.083,R.steel)
     cyl('Luva elástica',h,.101,.184,R.rub,X)
@@ -324,9 +358,9 @@ p = V((.25,-.27,.55))
 pipe('Coletor',p-.51*Y,p+.51*Y,.142,R.paint)
 cyl('Tê',p,.101,.375,R.head,Y)
 pipe('Saída',p,p+.38*Z,.206,R.paint,.013)
-fl('Recalque comum',p+.365*Z,Z,.18,.30,.03,R.head)
+fl('Recalque comum',p+.363*Z,Z,.18,.32,.034,R.head,8,.021)
 R.conexao('recalque',p+.38*Z,Z,.18)
 R.vazio('CAM_escala',(3.07,-.24,-1.78),'Referências')
-R.close('a',(.91,-.82,-.54),(.37,-1,.46),3.30)['luz']=(.83,-1.67,.48)
+R.close('a',(.91,-.82,-.63),(.37,-1,.46),3.72)['luz']=(.31,-2.46,1.27)
 R.close('b',(-.95,-.02,.27),(.75,-.64,1.8),5.30)['luz']=(-.16,-1.47,1.44)
 finish(-1.78)

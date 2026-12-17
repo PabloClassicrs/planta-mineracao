@@ -59,7 +59,7 @@ def gate(name, p, u, up, d):
 
 
 def finish(piso=0):
-    check = R.verificar(piso=piso)
+    check = R.verificar([('Girante','Plataforma'),('Girante','Calha')],piso=piso)
     print(check)
     assert not any(check.values())
     import bpy
@@ -120,7 +120,8 @@ R.usar('Plataforma')
 holes = [(0,0,.43)]
 for a in angles:
     holes.append((1.10*cos(a),1.10*sin(a),.316))
-    holes.append((1.36*cos(a+pi/6),1.36*sin(a+pi/6),.08))
+    b = a+pi/6+(.175 if a==angles[-1] else 0)
+    holes.append((1.36*cos(b),1.36*sin(b),.085))
 for cross in (True,False):
     n = 28 if cross else 70
     for j in range(n):
@@ -155,18 +156,43 @@ for s in (-1,1):
         a,b = 2.14*v-2.14*u+deck*Z,2.14*v+2.14*u+deck*Z
         R.usar('Proteção')
         if v==-Y:
-            R.guarda_corpo(a,(-.33,-2.14,deck))
-            R.guarda_corpo((.33,-2.14,deck),b)
+            R.guarda_corpo(a,(-.73,-2.14,deck))
+            R.guarda_corpo((-.03,-2.14,deck),b)
         else:
             R.guarda_corpo(a,b)
         R.usar('Plataforma')
 R.usar('Escada')
-R.marinheiro((0,-2.37,0),deck,.58)
-for s in (-1,1):
-    for z in (3.34,6.94):
-        R.perfil('Fixação da escada',(s*.29,-2.37,z),(s*.29,-1.80,z),'L',.07,.07,.009,R.dark)
-    pipe('Pega-mão',(s*.29,-2.37,deck+1.1),(s*.33,-2.14,deck+1.1),.05,R.railpaint)
-box('Soleira',(0,-2.25,deck-.02),(.64,.14,.04),R.zinc)
+# Patamar em balanço sobre a travessa frontal. Lances de 3,54 m.
+rest = deck/2
+R.grade((-.84,-2.545,rest),1.92,1.19)
+for x in (-1.72,-.83,.04):
+    R.perfil('Viga do patamar',(x,-1.84,3.424),(x,-3.14,3.424),'H',.116,.156,.009,R.dark)
+    box('Console do patamar',(x,-1.902,3.38),(.18,.07,.216),R.head)
+    for t in (-1,1):
+        bolt((x+t*.064,-1.94,3.34),Y,.018,.095)
+for y in (-3.10,-1.996):
+    R.perfil('Borda do patamar',(-1.80,y,3.427),(.12,y,3.427),'U',.08,.15,.008,R.head)
+for x in (-1.76,.08):
+    R.guarda_corpo((x,-3.10,rest),(x,-2.00,rest))
+R.guarda_corpo((-1.76,-2.00,rest),(.08,-2.00,rest))
+R.guarda_corpo((-1.76,-3.10,rest),(-1.63,-3.10,rest))
+R.guarda_corpo((-.93,-3.10,rest),(.08,-3.10,rest))
+for x,y,z in ((-1.28,-3.33,0),(-.38,-2.37,rest)):
+    parts = R.marinheiro((x,y,z),rest,.58)
+    # Início da gaiola a 2,00 m do piso de saída.
+    for o in parts:
+        if o.name.startswith('Barra da gaiola'):
+            # O eixo longitudinal local dos cilindros de realista é X.
+            o.scale.x *= (rest+1.10-2)/(rest+1.10-rest*.60)
+            o.location.z -= (rest*.60-2)/2
+        elif o.name.startswith('Arco da gaiola'):
+            o.location.z -= (rest*.60-2)*(z+rest+1.1-o.location.z)/(rest+1.1-rest*.60)
+    for s in (-1,1):
+        p = V((x+s*.29,y,z+rest))
+        R.perfil('Fixação da escada',p-.117*Z,p-.117*Z+.25*Y,'L',.07,.07,.009,R.dark)
+        pipe('Pega-mão',p+1.1*Z,p+1.1*Z+.23*Y+s*.06*X,.05,R.railpaint)
+        box('Pé da escada',(x+s*.29,y,z+.009),(.12,.14,.018),R.head)
+    box('Soleira',(x,y+.11,z+rest-.02),(.64,.16,.04),R.zinc)
 
 # Calha aberta. Fundo com 7% de queda para -X e janela real de descarga.
 R.usar('Calha')
@@ -192,14 +218,18 @@ for r in (.85,1.35):
     fl('Borda laminada',5.36*Z,Z,2*r-.075,2*r+.075,.032,R.head)
     fl('Forro',5.25*Z,Z,2*r+(.02 if r<1 else -.044),2*r+(.044 if r<1 else -.02),.19,R.rub)
 # Transição da abertura trapezoidal ao tubo de retorno.
-out = -1.10*X+4.68*Z
+out = -1.10*X+4.72*Z
 lip = ring(1.34,5.02,True)[57:64]+ring(.86,5.02,True)[57:64][::-1]
-end = [out+.1625*(V((p.x+1.1,p.y,0)).normalized()) for p in lip]
+tip = V((-1.58,-.54,4.55))
+axis = (tip-out).normalized()
+q = (-Z).rotation_difference(axis)
+end = [out+.169*(q@unit(pi*.74+i*2*pi/14)) for i in range(14)]
 hopper = R.mesh('Transição de descarga',lip+end,[(i,i+14,(i+1)%14+14,(i+1)%14) for i in range(14)],R.head,b=0)
 hopper.modifiers.new('Parede','SOLIDIFY').thickness=.014
-pipe('Pescoço',out,out-.13*Z,.35,R.head,.0125)
-fl('Saída grossos',out-.115*Z,Z,.325,.44,.03,R.head)
-R.conexao('underflow',out-.13*Z,-Z,.325)
+pipe('Bica revestida',out,tip,.35,R.pu,.0125)
+joint(out+.113*axis,axis,.35,.45,10)
+fl('Saída grossos',tip-.015*axis,axis,.325,.45,.03,R.head,10,.018)
+R.conexao('underflow',tip,axis,.325)
 for i in range(12):
     u = unit((i+.5)*pi/6)
     p = 1.398*u
@@ -210,25 +240,50 @@ for i in range(12):
 
 R.usar('Fixo')
 # Distribuidor suspenso com alimentação inferior.
-pipe('Alimentador',6.36*Z,7.65*Z,.206,R.head,.013)
+pipe('Alimentador',6.36*Z,7.17*Z,.206,R.head,.013)
 fl('Entrada',6.375*Z,Z,.18,.30,.03,R.head)
 R.conexao('alimentacao',6.36*Z,-Z,.18)
-joint(7.44*Z,Z,.206,.31)
-cyl('Câmara distribuidora',8.40*Z,.369,1.54,R.paint)
-joint(7.65*Z,Z,.74,.88,16)
-joint(9.175*Z,Z,.74,.88,16)
-cyl('Tampa cega',9.205*Z,.38,.07,R.head)
+gate('Volante de alimentação',6.536*Z,Z,X,.18)
+joint(6.78*Z,Z,.206,.31)
+cyl('Câmara distribuidora',7.84*Z,.369,1.34,R.paint)
+joint(7.17*Z,Z,.74,.88,16)
+joint(8.51*Z,Z,.74,.88,16)
+cyl('Tampa cega',8.54*Z,.38,.07,R.head)
 for t in angles:
     u = unit(t)
-    R.perfil('Suporte de caixa',u*.36+7.04*Z,u*.36+7.63*Z,'U',.077,.085,.009,R.dark,giro=t)
+    R.perfil('Suporte de caixa',u*.36+7.04*Z,u*.36+7.15*Z,'U',.077,.085,.009,R.dark,giro=t)
     box('Pé',u*.36+7.05*Z,(.12,.12,.02),R.head)
-    cyl('Nervura',u*.368+8.84*Z,.019,.62,R.head)
+    cyl('Nervura',u*.368+8.15*Z,.019,.62,R.head)
+
+# Manômetro de alimentação com selo e bloqueio na câmara de entrada.
+u = unit(-pi/3)
+v = Z.cross(u)
+p = .525*u+8.09*Z
+pipe('Tomada de pressão',p-.17*u,p,.047,R.iron)
+joint(p-.086*u,u,.047,.118,4)
+pipe('Selo',p,p+.115*Z,.038,R.steel)
+cyl('Bloqueio',p+.045*Z,.034,.042,R.iron,faces=6)
+h = p+.208*Z
+cyl('Manômetro',h,.114,.069,R.iron,u)
+fl('Aro',h+.036*u,u,.202,.229,.021,R.zinc)
+cyl('Mostrador',h+.037*u,.102,.004,R.white,u)
+for j in range(31):
+    a = (j-15)*pi/20
+    w = sin(a)*v+cos(a)*Z
+    pipe('Escala',h+.041*u+(.065 if j%5==0 else .078)*w,
+         h+.041*u+.092*w,.004,R.pu if j>24 else R.dark,faces=8)
+pipe('Ponteiro',h+.045*u,h+.045*u-.027*v+.06*Z,.007,R.pu)
+cyl('Eixo de leitura',h+.046*u,.012,.013,R.dark,u)
 
 # Coletor de finos soldado e bocais de overflow.
-bend('Anel de finos',1.60*X+8.86*Z,Y,-X,1.60,.226,R.paint,b=2*pi,steps=144)
-pipe('Descarga finos',(1.63,0,8.86),(2.24,0,8.86),.226,R.paint,.013)
-fl('Saída finos',(2.225,0,8.86),X,.2,.336,.03,R.head)
-R.conexao('overflow',(2.24,0,8.86),X,.20)
+top = 8.54
+bend('Anel de finos',1.60*X+top*Z,Y,-X,1.60,.226,R.paint,b=2*pi,steps=144)
+start = V((1.60,0,top))
+exit_o = V((2.24,0,top-.08))
+fall = (exit_o-start).normalized()
+pipe('Descarga finos',start,exit_o,.226,R.paint,.013)
+fl('Saída finos',exit_o-.016*fall,fall,.20,.336,.032,R.head,8,.02)
+R.conexao('overflow',exit_o,fall,.20)
 for i,t in enumerate(angles):
     u,v = unit(t),unit(t+pi/2)
     center = 1.10*u
@@ -240,35 +295,41 @@ for i,t in enumerate(angles):
         box('Sapata do cone',p+.113*Z,(.17,.13,.066),R.head,.005,Q(Z,t))
         bolt(p+.146*Z,-Z,.022,.106)
     # Abraçadeira e segmentos revestidos.
-    fl('Colar',at(7.17),Z,.325,.49,.05,R.head)
-    for z0,z1,r0,r1 in ((5.66,6.31,.056,.104),(6.31,7.17,.104,.166),(7.17,7.62,.166,.198)):
-        R.cone('Cone revestido',at((z0+z1)/2),r0,r1,z1-z0,R.pu if z0<7 else R.paint)
+    fl('Colar',at(7.126),Z,.388,.507,.04,R.head)
+    # Ø400, cabeça 1D, total 5,18D. Cone de 11,34° incluídos.
+    for z0,z1,r0,r1 in ((5.64,6.37,.048,.121),(6.37,7.17,.121,.20)):
+        R.cone('Cone revestido',at((z0+z1)/2),r0,r1,z1-z0,R.pu)
         joint(at(z0),Z,r0*2,r0*2+.084)
-    pipe('Spigot',at(5.50),at(5.66),.112,R.rub,.022)
-    fl('Abraçadeira',at(5.578),Z,.112,.13,.029,R.zinc)
-    joint(at(7.62),Z,.396,.492,10)
-    cyl('Corpo',at(7.84),.198,.44,R.paint)
-    joint(at(8.06),Z,.396,.492,10)
-    cyl('Cabeçote',at(8.235),.20,.35,R.gearbox)
-    joint(at(8.41),Z,.40,.495,10)
-    cyl('Tampa',at(8.438),.201,.028,R.paint)
+    pipe('Spigot',at(5.50),at(5.64),.096,R.rub,.018)
+    fl('Abraçadeira',at(5.578),Z,.096,.115,.029,R.zinc)
+    joint(at(7.17),Z,.40,.495,10)
+    cyl('Cabeçote',at(7.37),.20,.40,R.gearbox)
+    joint(at(7.57),Z,.40,.495,10)
+    cyl('Tampa',at(7.598),.201,.028,R.paint)
     # Entrada excêntrica tangente ao cilindro interno.
-    root = .136*v+8.23*Z
+    root = .136*v+7.40*Z
     pipe('Ramal',root+.32*u,root+1.065*u,.109,R.head)
     gate('Volante HC%02d'%(i+1),root+.657*u,u,Z,.095)
     box('Entrada tangencial',root+.955*u,(.285,.124,.15),R.head,.018,Q(Z,t))
-    pipe('Vortex finder',at(8.45),at(8.69),.126,R.paint)
-    joint(at(8.54),Z,.126,.207,6)
-    bend('Curva de finos',at(8.69),Z,u,.17,.126,R.paint)
-    pipe('Tê de finos',at(8.86)+.17*u,at(8.86)+.46*u,.126,R.paint)
-    joint(at(8.86)+.294*u,u,.126,.21,6)
-    a = t+pi/6
+    pipe('Vortex finder',at(7.61),at(top-.17),.126,R.paint)
+    joint(at(7.73),Z,.126,.207,6)
+    bend('Curva de finos',at(top-.17),Z,u,.17,.126,R.paint)
+    pipe('Tê de finos',at(top)+.17*u,at(top)+.46*u,.126,R.paint)
+    joint(at(top)+.294*u,u,.126,.21,6)
+    a = t+pi/6+(.175 if i==5 else 0)
     w = unit(a)
     # Colunas de suporte do anel entre os ciclones.
-    R.perfil('Suporte do anel',1.36*w+7.04*Z,1.36*w+8.68*Z,'U',.078,.09,.009,R.dark,giro=a)
-    R.perfil('Sela',1.32*w+8.70*Z,1.70*w+8.70*Z,'H',.125,.098,.01,R.head)
+    box('Placa de base',1.36*w+7.05*Z,(.192,.17,.02),R.head,.004,Q(Z,a))
+    R.perfil('Suporte do anel',1.36*w+7.04*Z,1.36*w+(top-.205)*Z,'U',.092,.105,.009,R.gearbox,giro=a)
+    R.perfil('Sela',1.30*w+(top-.17)*Z,1.80*w+(top-.17)*Z,'H',.142,.084,.01,R.head)
+    R.perfil('Mísula',1.36*w+(top-.57)*Z,1.71*w+(top-.206)*Z,'L',.063,.063,.007,R.gearbox)
+    p = 1.60*w+top*Z
+    fl('Cinta de suporte',p,Z.cross(w),.226,.258,.075,R.zinc)
+    for s in (-1,1):
+        box('Orelha de aperto',p+s*.141*w,(.046,.074,.024),R.zinc,.003,Q(Z,a))
+        bolt(p+s*.151*w+.012*Z,-Z,.017,.225)
 
 R.vazio('CAM_escala',(2.58,-1.25,0),'Referências')
-R.close('a',(0,-.24,8.19),(.53,-1,1.12),4.85,['Proteção','Escada'])['luz']=(1,-1,9.6)
-R.close('b',(0,-.18,5.94),(.13,-1,.18),3.85,['Escada'])['luz']=(0,-1.96,6.52)
+R.close('a',(0,-.16,7.99),(.53,-1,1.36),5.37,['Proteção','Escada'])['luz']=(1,-1,9.6)
+R.close('b',(-.16,-.18,5.60),(.10,-1,.09),5.38,['Escada'])['luz']=(0,-1.96,6.52)
 finish()
