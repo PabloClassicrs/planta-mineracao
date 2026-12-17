@@ -28,3 +28,5 @@
 - 06:15 B r03 aprovado (pilha com tunel). D r03 enviado a ctx_27659e231dbc. CX de B passadas a v04.
 - ~06:20-11:40 cota do Codex esgotada de novo; workers retomaram ~11:40. Nada parado.
 - 11:55 D r03 aprovado. Todos os equipamentos r03 prontos. v04 r2 = montagem final. Etapa 3 aguardando OK do usuario (cota).
+- 12:10 v04 FECHADA: f579e40 + tag v04 (push). v05: item2 equip -> ctx_6dc338dbcefb; item1 desempenho -> ctx_45c8121a8669; item3 export moinho aguardando moinho r04 + otimizar.py. Gemini atualiza PLANTA_V04.md.
+- 12:20 Repo tornado PUBLICO a pedido do usuario (mantido e-mail nos commits por escolha dele). Varredura: sem senhas/tokens/caminhos pessoais.

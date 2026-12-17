@@ -27,7 +27,7 @@
 - Revisão Gemini do moinho: aceitos 8 dos 10 itens. Rejeitei a engrenagem helicoidal e a mudança de posição da coroa, porque dentes retos são comuns e o engrenamento já estava validado. O carrinho retrátil da alimentação foi simplificado.
 - Revisões dos grupos: aceitos praticamente todos os itens. A grelha da moega continua plana, mas com abertura de ~520 mm.
 - Materiais: reduzi o Metallic das tintas na lib (vale para todos). Isso deixou o amarelo de segurança bege, e a correção está em andamento.
-- **GitHub:** criei o repositório **privado** `PabloClassicrs/planta-mineracao` e fiz push após cada aprovação, por autorização do usuário durante a noite.
+- **GitHub:** criei o repositório (privado; tornado **público** em 17/12 por decisão do usuário) `PabloClassicrs/planta-mineracao` e fiz push após cada aprovação, por autorização do usuário durante a noite.
 
 ## Incidentes
 - **Cota do Codex** esgotou duas vezes (~21:40 e ~01:10). Esperei a retomada automática do Orca, sem comprar créditos nem trocar de agente.
