@@ -1,6 +1,6 @@
 # Planta de Beneficiamento de Ouro — Versão v04
 
-> **Aviso de revisão:** Este documento reflete a montagem **v04 r2 em andamento**, com base nos dados mais recentes de `renders/v04/fluxos.json`, `scripts/v04/montar.py` e nos renders atuais (`renders/v04/*.png`, 22 ligações de circuito). O arquivo `renders/v04/relatorio.md` ainda corresponde à rodada anterior da v04 e será sincronizado ao final da montagem; nenhum número conflitante do relatório anterior foi copiado para cá.
+> **Versão fechada:** Planta **v04 (revisão 2 · commit `f579e40`)**, montada com os grupos A, B, C e D em `r03` e o moinho em `r06`, consolidada a partir de [relatorio.md](../renders/v04/relatorio.md), [fluxos.json](../renders/v04/fluxos.json) e [verificacao.json](../renders/v04/verificacao.json) (**24 ligações** verificadas).
 
 ---
 
@@ -75,7 +75,7 @@ Coordenadas em metros conforme `renders/v04/fluxos.json` e `scripts/v04/montar.p
 | **Bateria de hidrociclones** | 1 (6 un.) | Separa polpa por centrifugação em finos (*overflow*) e grossos (*underflow*) | `121,00 / 10,65 / 6,20` | Torre `5,10 × 5,10 m` × aprox. `11,3 m` (6 ciclones `Ø 0,40 m`) |
 | **Tanques CIL (`CIL1` a `CIL6`)** | 6 | Dissolução química do ouro e captura em carvão ativado | `147,00` a `197,00` (passo `10 m`) `/ 10,65 / 1,20` a `0,20` | Cada casco `Ø 6,00 × 7,00 m` (altura total aprox. `9,9 m`) |
 | **Espessador** | 1 | Decanta sólidos da polpa final e recupera água clarificada | `213,00 / 9,52 / 0,12` | Tanque `Ø 16,08 m` (ext. `17,0 m`) × aprox. `8,2 m` |
-| **Tanque de água de processo** | 1 | Armazena água clarificada do espessador e recuperada da barragem | `228,00 / 0,00 / 0,00` | Casco `Ø 8,00 × 6,00 m` (radier `Ø 8,72 m`) |
+| **Tanque de água de processo** | 1 | Armazena água clarificada do espessador e recuperada da barragem | `228,00 / 0,00 / 0,18` | Casco `Ø 8,00 × 6,00 m` (radier `Ø 8,72 m`) |
 | **Bacia / barragem de rejeitos** | 1 | Recebe a lama final (rejeito) e devolve água decantada | `258,00 / 0,00 / 0,00` | Dique aprox. `17,5 × 27,5 × 1,14 m` (esquemático compacto) |
 
 ---
@@ -84,7 +84,7 @@ Coordenadas em metros conforme `renders/v04/fluxos.json` e `scripts/v04/montar.p
 
 ### 4.1 Moega de Recepção e Alimentador Vibratório
 
-**Função:** É a "porta de entrada" da usina. Os caminhões ou pás carregadeiras chegam pela praça elevada de basculamento (conectada ao pátio por uma rampa de aterro de `9,7%` de inclinação) e despejam a rocha bruta sobre uma grelha pesada no topo da moega, que retém blocos grandes demais para o britador. Na base do funil, uma calha vibratória dosa a saída do minério de forma controlada e constante para a primeira correia.
+**Função:** É a "porta de entrada" da usina. Os caminhões ou pás carregadeiras chegam pela praça elevada de basculamento (cota `8,92 m`, conectada ao pátio por uma rampa de aterro de `9,59%` de inclinação) e despejam a rocha bruta sobre uma grelha pesada no topo da moega, que retém blocos grandes demais para o britador. Na base do funil, uma calha vibratória dosa a saída do minério de forma controlada e constante para a primeira correia.
 
 **Principais componentes modelados (`scripts/equipamentos/moega.py`):**
 - Pórtico metálico em 4 pilares de perfil H apoiados sobre blocos de concreto e contraventados com mãos francesas;
@@ -277,7 +277,7 @@ Coordenadas em metros conforme `renders/v04/fluxos.json` e `scripts/v04/montar.p
 **Entradas e saídas:**
 - **Entrada:** polpa pressurizada vinda da caixa de bombas (**Linha 10**).
 - **Saídas:**
-  - **Grossos (*underflow*):** descem por gravidade (`~27,2°`) de volta à alimentação do moinho (**Linha 11**).
+  - **Grossos (*underflow*):** descem por gravidade (`Ø 325 mm` constante, caimento mínimo de `25,30°` e adaptação no bocal de `204 mm`) de volta à alimentação do moinho (**Linha 11**).
   - **Finos (*overflow*):** descem por gravidade (`~20,6°`) em travessia alta até o tanque `CIL1` (**Linha 12**).
 
 ![Bateria radial de 6 hidrociclones](../renders/ciclones/r03/01_geral.png)
@@ -338,14 +338,14 @@ Coordenadas em metros conforme `renders/v04/fluxos.json` e `scripts/v04/montar.p
 
 ### 4.11 Tanque de Água de Processo
 
-**Função:** Reservatório intermediário incluído na montagem v04 r2 para centralizar toda a água reaproveitada da usina — somando a água clarificada que vem do espessador com a água devolvida pela balsa da barragem — e garantir abastecimento contínuo para a caixa de bombas na área de moagem, reduzindo o consumo de água nova.
+**Função:** Reservatório intermediário que centraliza toda a água reaproveitada da usina — somando a água clarificada que vem do espessador com a água devolvida pela balsa da barragem — e garante abastecimento contínuo para a caixa de bombas na área de moagem, reduzindo o consumo de água nova.
 
 **Principais componentes modelados (`scripts/v04/infra.py` e `scripts/v04/fluxo.py`):**
-- Radier circular de concreto (`Ø 8,72 m`);
+- Radier circular de concreto (`Ø 8,72 m`, altura `0,18 m`);
 - Casco cilíndrico metálico aberto no topo com 4 cintas externas de reforço, escada marinheiro lateral (`6,29 m`) e três conexões hidráulicas (entrada do espessador, chegada da barragem e saída para a moagem).
 
 **Dimensões:**
-- Casco cilíndrico: diâmetro externo `8,00 m` × altura `6,00 m`, posicionado em `X = 228,00 m, Y = 0,00 m, Z = 0,00 m`.
+- Casco cilíndrico: diâmetro externo `8,00 m` × altura `6,00 m`, posicionado em `X = 228,00 m, Y = 0,00 m, Z = 0,18 m`.
 
 **Entradas e saídas:**
 - **Entradas:** água clarificada do espessador (**Linha 21**) e água recuperada da bacia de rejeitos (**Linha 20**).
@@ -377,11 +377,11 @@ Coordenadas em metros conforme `renders/v04/fluxos.json` e `scripts/v04/montar.p
 
 ---
 
-## 5. Tabela das 22 Ligações do Circuito
+## 5. Tabela das 24 Ligações do Circuito
 
-A montagem **v04 r2** (`renders/v04/fluxos.json`) possui **22 linhas principais** interligando todos os equipamentos em circuito fechado de sólidos, polpa e água. As alturas **Z** estão em metros acima do pátio (`Z = 0`); inclinações descendentes operam por gravidade, enquanto linhas marcadas como **pressurizadas** sobem ou cruzam trechos longos impulsionadas por bombas.
+A montagem final da **v04** ([relatorio.md](../renders/v04/relatorio.md), [fluxos.json](../renders/v04/fluxos.json) e [verificacao.json](../renders/v04/verificacao.json)) fecha **24 ligações** com erro máximo de continuidade de **`0,0305 mm`**: são **22 linhas principais** interligando todos os equipamentos em circuito fechado de sólidos, polpa e água, mais **2 calhas abertas** levando os retidos da peneira (*oversize* e *middlings*) às suas caçambas. As alturas **Z** estão em metros acima do pátio (`Z = 0`); trechos descendentes operam por gravidade e linhas **pressurizadas** são impulsionadas por bombas.
 
-| Linha | Origem → Destino | O que transporta (em linguagem simples) | Cota Z inicial → final (m) | Ø inicial → final (m) | Compr. aprox. (m) | Regime |
+| Ligação | Origem → Destino | O que transporta (em linguagem simples) | Cota Z inicial → final (m) | Ø inicial → final (m) | Compr. aprox. (m) | Regime |
 |---:|---|---|---:|---:|---:|---|
 | **01** | `moega.saida` → `CT01.entrada` | Rocha bruta dosada pelo alimentador caindo na correia CT01 | `4,34 → 4,23` | `0,67 → 0,82` | `2,06` | Gravidade |
 | **02** | `CT01.saida` → `britador.entrada` | Rocha bruta da CT01 entrando na boca do britador | `7,81 → 6,69` | `0,54 → 1,09` | `2,55` | Gravidade |
@@ -391,22 +391,31 @@ A montagem **v04 r2** (`renders/v04/fluxos.json`) possui **22 linhas principais*
 | **06** | `CT03.saida` → `pilha.entrada` | Minério peneirado caindo quase na vertical sobre o topo da pilha | `6,19 → 4,74` | `0,54 → 0,80` | `1,45` | Gravidade |
 | **07** | `pilha.saida` → `CT04.entrada` | Minério retomado no túnel subterrâneo passando para a CT04 | `-2,06 → -2,22` | `0,54 → 0,82` | `1,29` | Gravidade |
 | **08** | `CT04.saida` → `moinho.alimentacao` | Minério da pilha entrando na bica inclinada do moinho de bolas | `8,31 → 6,21` | `0,54 → 0,86` | `2,54` | Gravidade |
-| **09** | `moinho.descarga_polpa` → `caixa_bombas.entrada` | Polpa recém-moída descendo do *trommel* direto para a caixa de bombas | `3,01 → 0,66` | `0,40 → 0,44` | `2,94` | Gravidade |
-| **10** | `caixa_bombas.recalque` → `ciclones.alimentacao` | Polpa bombeada sob pressão até o distribuidor dos 6 hidrociclones | `1,05 → 7,38` | `0,18 → 0,18` | `26,75` | Pressurizada |
-| **11** | `ciclones.underflow` → `moinho.retorno_underflow` | Partículas ainda grossas descendo dos ciclones de volta ao moinho | `10,75 → 5,92` | `0,33 → 0,20` | `10,92` | Gravidade |
+| **09** | `moinho.descarga_polpa` → `caixa_bombas.entrada` | Polpa recém-moída descendo do *trommel* direto para a caixa de bombas (caimento mín. `37,75°`) | `3,01 → 0,66` | `0,40 → 0,44` | `2,94` | Gravidade |
+| **10** | `caixa_bombas.recalque` → `ciclones.alimentacao` | Polpa bombeada sob pressão (3 curvas) até a entrada inferior da torre de ciclones | `1,05 → 7,38` | `0,18 → 0,18` | `26,75` | Pressurizada |
+| **11** | `ciclones.underflow` → `moinho.retorno_underflow` | Partículas ainda grossas descendo dos ciclones (`Ø 325 mm` constante, caimento mín. `25,30°`) de volta ao moinho | `10,75 → 5,92` | `0,33 → 0,20` | `10,87` | Gravidade |
 | **12** | `ciclones.overflow` → `CIL1.entrada` | Polpa fina pronta descendo da torre de ciclones ao 1º tanque CIL | `15,75 → 8,33` | `0,30 → 0,44` | `21,13` | Gravidade |
 | **13** | `CIL1.saida` → `CIL2.entrada` | Polpa em lixiviação passando do 1º para o 2º tanque CIL | `8,19 → 8,13` | `0,44 → 0,44` | `3,00` | Gravidade |
 | **14** | `CIL2.saida` → `CIL3.entrada` | Polpa em lixiviação passando do 2º para o 3º tanque CIL | `7,99 → 7,93` | `0,44 → 0,44` | `3,00` | Gravidade |
 | **15** | `CIL3.saida` → `CIL4.entrada` | Polpa em lixiviação passando do 3º para o 4º tanque CIL | `7,79 → 7,73` | `0,44 → 0,44` | `3,00` | Gravidade |
 | **16** | `CIL4.saida` → `CIL5.entrada` | Polpa em lixiviação passando do 4º para o 5º tanque CIL | `7,59 → 7,53` | `0,44 → 0,44` | `3,00` | Gravidade |
 | **17** | `CIL5.saida` → `CIL6.entrada` | Polpa em lixiviação passando do 5º para o 6º tanque CIL | `7,39 → 7,33` | `0,44 → 0,44` | `3,00` | Gravidade |
-| **18** | `CIL6.saida` → `espessador.alimentacao` | Polpa já lixiviada saindo do último CIL para o poço do espessador | `7,19 → 5,33` | `0,44 → 0,30` | `3,83` | Gravidade |
-| **19** | `espessador.underflow` → `barragem.entrada` | Rejeito adensado (lama espessa) bombeado em tubo PEAD até a barragem | `0,81 → 1,52` | `0,16 → 0,20` | `33,05` | Pressurizada |
+| **18** | `CIL6.saida` → `espessador.alimentacao` | Polpa já lixiviada saindo do último CIL para o poço do espessador | `7,19 → 6,83` | `0,44 → 0,30` | `3,37` | Gravidade |
+| **19** | `espessador.underflow` → `barragem.entrada` | Rejeito adensado (lama espessa) bombeado em tubo PEAD até o coletor da barragem | `1,64 → 1,52` | `0,16 → 0,20` | `32,89` | Pressurizada |
 | **20** | `barragem.agua_recuperada` → `processo.recuperada` | Água decantada bombeada pela balsa da barragem até o tanque de processo | `1,27 → 4,80` | `0,13 → 0,13` | `67,75` | Pressurizada |
-| **21** | `espessador.overflow` → `processo.entrada` | Água clarificada que transborda do espessador indo ao tanque de processo | `3,56 → 3,16` | `0,29 → 0,29` | `5,56` | Gravidade |
-| **22** | `processo.saida` → `caixa_bombas.agua` | Água de processo retornando em pipe-rack elevado ao sul até a caixa de bombas | `1,10 → 1,02` | `0,15 → 0,07` | `114,01` | Pressurizada |
+| **21** | `espessador.overflow` → `processo.entrada` | Água clarificada que transborda do espessador descendo ao tanque de processo | `5,06 → 3,16` | `0,29 → 0,29` | `5,86` | Gravidade |
+| **22** | `processo.saida` → `caixa_bombas.agua` | Água de processo retornando em pipe-rack elevado ao sul (`5,83 m` livres nos pórticos) até a caixa de bombas | `1,10 → 1,02` | `0,15 → 0,07` | `114,01` | Pressurizada |
+| **23** | `peneira.oversize` → `cacamba_oversize` | Calha lateral aberta levando a fração grossa retida no deck superior à caçamba sul (`X = 53,95; Y = -4,45`) | `4,71 → 1,42` | `1,02 → 0,50` | `5,73` | Gravidade |
+| **24** | `peneira.middlings` → `cacamba_middlings` | Calha lateral aberta levando a fração média retida no deck inferior à caçamba norte (`X = 54,55; Y = +4,45`) | `4,23 → 1,42` | `1,02 → 0,50` | `5,91` | Gravidade |
 
-> **Nota sobre as frações retidas da peneira:** Além das 22 ligações do fluxo principal, `fluxos.json` registra duas calhas laterais abertas saindo da peneira vibratória para coleta segregada de retidos: `peneira.oversize` → `cacamba_oversize` (em `X = 53,95 m, Y = -4,45 m, Z = 1,42 m`) e `peneira.middlings` → `cacamba_middlings` (em `X = 54,55 m, Y = +4,45 m, Z = 1,42 m`).
+### Resumo da verificação geométrica final (`verificacao.json` e `relatorio.md`)
+
+- **Apoio e cotas:** `0` malhas sem caminho de apoio ao piso (teste AABB); há `6.313` malhas abaixo de `Z = 0`, das quais **`0` fora das obras civis, do fosso das bombas e do túnel de retomada**.
+- **Colisões entre blocos principais:** `0` interseções equipamento–equipamento, `0` linha–linha e `0` equipamento–correia (a caixa de bombas encaixa-se sob a mesa de descarga do moinho). No total bruto constam `1.361` pares de malhas em contato ou sobreposição, incluindo flanges e fixadores.
+- **Alinhamento dos agitadores CIL:** desvio máximo de **`0,0011 mm`** entre as `310` peças girantes de cada tanque (`CIL2`–`CIL6`) e a referência do `CIL1`.
+- **Folgas e travessias:** `13,16 m` livres entre o moinho e o `CIL1`; `26,87 m` livres entre o espessador e a barragem; pórtico rodoviário da `CT04` com `8,11 m` de vão e `5,76 m` de altura livre; pórticos das linhas de água com `5,83 m` livres.
+- **Conexões auxiliares prontas para extensão:** bocais de ar, carvão, floculante, lavagem e água de selagem permanecem modelados e disponíveis nos equipamentos.
+- **Tempos de referência:** montagem até as ligações em `270,6 s`, verificação geométrica em `14,8 s` e renderização das 8 vistas Cycles OptiX `1920 × 1080` em `198,5 s`.
 
 ---
 
@@ -414,7 +423,7 @@ A montagem **v04 r2** (`renders/v04/fluxos.json`) possui **22 linhas principais*
 
 ### 6.1 Limitações conhecidas (itens adiados)
 
-O modelo v04 é uma **planta conceitual em 3D** voltada à visualização do processo principal e da geometria dos equipamentos. Embora a montagem v04 r2 já tenha corrigido itens críticos da revisão anterior (como a rampa de acesso ROM, o túnel enterrado da pilha pulmão, a bacia de contenção e passarela contínua dos CILs, o posicionamento correto dos agitadores de `CIL2`–`CIL6`, o pórtico rodoviário sob a `CT04` e o tanque de água de processo conectado ao *overflow* do espessador), permanecem **adiados para revisões futuras** (conforme `docs/REVISAO_GEMINI_v04.md`):
+O modelo v04 é uma **planta conceitual em 3D** voltada à visualização do processo principal e da geometria dos equipamentos. A revisão final da v04 (`f579e40`) já incorporou as correções estruturais prioritárias (rampa ROM em `9,59%`, túnel enterrado da pilha a `-3,50 m`, bacia de contenção e passarela contínua dos CILs, agitadores corrigidos em `CIL2`–`CIL6`, pórtico rodoviário sob a `CT04`, elevação do espessador `r03` e tanque de água de processo conectado ao *overflow* e à barragem), mas permanecem **adiados para revisões futuras** (conforme `docs/REVISAO_GEMINI_v04.md` e `renders/v04/relatorio.md`):
 
 - **Área de reagentes:** não foram modelados o silo/preparo de cal (controle de pH), a área segregada de dissolução e estocagem de cianeto de sódio (NaCN), o skid dedicado de preparo de floculante junto ao espessador nem a casa de sopradores de ar/planta de oxigênio para os tanques CIL.
 - **Módulo de eluição, regeneração de carvão e sala de ouro (ADR):** o processo visual termina na adsorção em carvão dentro dos tanques CIL; a etapa posterior que retira o ouro do carvão e produz as barras (*doré*) ainda não está modelada.
@@ -422,12 +431,12 @@ O modelo v04 é uma **planta conceitual em 3D** voltada à visualização do pro
 - **Drenagem superficial segregada:** as canaletas longitudinais do pátio são contínuas ao longo das vias e não separam fisicamente o escoamento de água de chuva limpa (área seca) da drenagem potencialmente contaminada com reagentes (área úmida), nem possuem bacia de sedimentação e lagoa de eventos impermeabilizada.
 - **Britagem secundária em circuito fechado:** a peneira vibratória desvia hoje o material retido (*oversize* e *middlings*) para duas caçambas laterais; numa usina real, esse material retornaria a um britador cônico secundário/terciário até atingir granulometria de alimentação do moinho de bolas.
 - **Destruição de cianeto (*detox*) e peneiras auxiliares:** não constam a peneira de lixo (*trash screen*) antes do `CIL1`, a peneira de segurança de carvão (*safety screen*) nem o tanque de destruição de cianeto (*detox*) entre o `CIL6` e o espessador.
-- **Escala esquemática da bacia de rejeitos e caráter conceitual:** a barragem de rejeitos está representada em porte compacto e próxima ao espessador para caber no mesmo pátio visual (em operações reais fica a centenas de metros ou quilômetros, em bacia topográfica própria). Além disso, o modelo não dimensiona bombas, pressões hidráulicas ou cálculo estrutural.
+- **Escala esquemática da bacia de rejeitos e revisão pré-detalhamento:** a barragem de rejeitos está representada em porte compacto e próxima ao espessador para caber no mesmo pátio visual (em operações reais fica a centenas de metros ou quilômetros, em bacia topográfica própria). Além disso, conforme registrado em [relatorio.md](../renders/v04/relatorio.md), a verificação é estritamente geométrica (sem dimensionamento hidráulico ou estrutural) e recomenda-se revisar as transições de sólidos, o pórtico da peneira e a interface da descarga com a lavagem da caixa antes de qualquer detalhamento para fabricação.
 
 ### 6.2 Arquivos para abrir no Blender
 
 Os arquivos do projeto foram gerados para **Blender 5.3** (ver `scripts/v04/LEIAME.md`):
 
-- **Planta completa v04 (arquivo principal):** [`planta.blend/planta_v04.blend`](../planta.blend/planta_v04.blend) — contém a montagem integrada atual com todos os equipamentos, as 4 correias, as 22 ligações, obras civis, rampa ROM, bacia CIL, passarela, tanque de água de processo e terreno.
+- **Planta completa v04 (arquivo principal):** [`planta.blend/planta_v04.blend`](../planta.blend/planta_v04.blend) — montagem integrada final (tag v04 · commit `f579e40`) com todos os equipamentos `r03`/`r06`, as 4 correias, as 24 ligações, obras civis, rampa ROM, bacia CIL, passarela, tanque de água de processo e terreno.
 - **Arquivo base inicial do projeto:** [`planta.blend/planta.blend`](../planta.blend/planta.blend) — arquivo original de referência (e versões anteriores `planta_v01.blend` a `planta_v03.blend` na mesma pasta `planta.blend/`).
 - **Biblioteca de equipamentos individuais:** pasta `equipamentos/` (`moega.blend`, `britador.blend`, `peneira.blend`, `correia.blend`, `pilha.blend`, `moinho.blend`, `caixa_bombas.blend`, `ciclones.blend`, `tanque_cil.blend`, `espessador.blend` e `barragem.blend`), útil para inspecionar cada máquina isoladamente em detalhe.
