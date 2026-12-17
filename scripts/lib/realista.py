@@ -94,6 +94,23 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
     p=nodes.get('Principled BSDF')
     for k,v in [('Base Color',(*c,1)),('Metallic',metal),('Roughness',rough)]:
         p.inputs[k].default_value=v
+    if metal==.06:
+        p.inputs['Coat Weight'].default_value=.18
+        p.inputs['Coat Roughness'].default_value=.35
+    geo=nodes.new('ShaderNodeNewGeometry')
+    clouds=nodes.new('ShaderNodeMixRGB')
+    clouds.inputs[0].default_value=.35
+    for i,scale in enumerate((3.5,22),1):
+        tex_noise=nodes.new('ShaderNodeTexNoise')
+        tex_noise.inputs['Scale'].default_value=scale
+        link(geo.outputs['Position'],tex_noise.inputs[0])
+        link(tex_noise.outputs[0],clouds.inputs[i])
+    roughness=nodes.new('ShaderNodeMapRange')
+    delta=.12 if metal==.55 else .14
+    for i,val in enumerate((.29,.71,max(.04,rough-delta),min(1,rough+delta)),1):
+        roughness.inputs[i].default_value=val
+    link(clouds.outputs[0],roughness.inputs[0])
+    link(roughness.outputs[0],p.inputs['Roughness'])
     if grain:
         tex=nodes.new('ShaderNodeTexCoord')
         noise=nodes.new('ShaderNodeTexNoise')
@@ -106,18 +123,21 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
         link(noise.outputs['Fac'],ramp.inputs[0])
         link(ramp.outputs[0],p.inputs['Base Color'])
         bump=nodes.new('ShaderNodeBump')
-        bump.inputs['Distance'].default_value=.003 if grain==88 else .00038
+        bump.inputs['Distance'].default_value=.0045 if grain==88 else .0022
         bump.inputs['Strength'].default_value=.55
         link(noise.outputs[0],bump.inputs['Height'])
         link(bump.outputs[0],p.inputs['Normal'])
         if grain in (3,4,6,8,88):
-            geo=nodes.new('ShaderNodeNewGeometry')
             sep=nodes.new('ShaderNodeSeparateXYZ')
             link(geo.outputs['Position'],sep.inputs[0])
             fine=nodes.new('ShaderNodeTexNoise')
-            fine.inputs['Scale'].default_value=185 if grain==88 else 97
+            fine.inputs['Scale'].default_value=45
             link(geo.outputs['Position'],fine.inputs[0])
-            link(fine.outputs[0],bump.inputs['Height'])
+            relief=nodes.new('ShaderNodeMixRGB')
+            relief.inputs[0].default_value=.35
+            link(noise.outputs[0],relief.inputs[1])
+            link(fine.outputs[0],relief.inputs[2])
+            link(relief.outputs[0],bump.inputs['Height'])
             height=nodes.new('ShaderNodeMapRange')
             height.inputs[1].default_value=0
             height.inputs[2].default_value=.9 if grain==88 else 1.7
@@ -148,15 +168,19 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
                 link(clouds.outputs[0],contrast.inputs[0])
                 link(contrast.outputs[0],dirt.inputs[1])
                 height.inputs[1].default_value=0 if grain==88 else .86
-                height.inputs[2].default_value=.85 if grain==88 else 2.65
+                height.inputs[2].default_value=1.90 if grain==88 else 4.35
                 height.inputs[3].default_value=.52 if grain==88 else .31
                 height.inputs[4].default_value=.012
                 mix.inputs[2].default_value=(.059,.04,.024,1) if grain==88 else (.115,.092,.071,1)
-                roughness=nodes.new('ShaderNodeMapRange')
-                link(dirt.outputs[0],roughness.inputs[0])
-                roughness.inputs[3].default_value=rough
-                roughness.inputs[4].default_value=.92
-                link(roughness.outputs[0],p.inputs['Roughness'])
+                if grain==88:
+                    stain=nodes.new('ShaderNodeMapRange')
+                    for i,val in enumerate((1.60,1.84,0,.42),1): stain.inputs[i].default_value=val
+                    link(sep.outputs['Z'],stain.inputs[0])
+                    add=nodes.new('ShaderNodeMath')
+                    add.operation='ADD'
+                    link(height.outputs[0],add.inputs[0])
+                    link(stain.outputs[0],add.inputs[1])
+                    link(add.outputs[0],dirt.inputs[0])
             if grain in (4,8):
                 wear=nodes.new('ShaderNodeValToRGB')
                 wear.color_ramp.elements[0].position=.519 if grain==8 else .536
@@ -172,27 +196,29 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
 def paleta():
     global paint, head, dark, steel, iron, zinc, rub, con, yellow, motor, white, bearing, gearbox, sheet, railpaint, pu, slurry, ore
     if materiais: return materiais
-    paint=mat('Esmalte | azul petróleo','384F5D',.34,.43,3)
-    head=mat('Fundido | azul ardósia','303F48',.48,.47,4)
-    dark=mat('Estrutura | grafite','313E4A',.54,.46,4)
+    paint=mat('Esmalte | azul petróleo','384F5D',.06,.43,3)
+    head=mat('Fundido | azul ardósia','303F48',.06,.47,4)
+    dark=mat('Estrutura | grafite','313E4A',.06,.46,4)
     steel=mat('Aço torneado','A9B1B5',.88,.28,22)
     iron=mat('Aço carbono','626E76',.78,.36,12)
     zinc=mat('Galvanizado','C5C8C6',.62,.55,36)
     rub=mat('Elastômero','23292F',.04,.68)
     con=mat('Concreto aparente','908D84',0,.86,88)
-    yellow=mat('Segurança','C0943D',.24,.55,8)
-    motor=mat('Motor | verde mineral','2D665F',.37,.43,6)
-    white=mat('Marfim','E1E3DA',.15,.47)
+    yellow=mat('Segurança','D99B1E',.06,.55,8)
+    motor=mat('Motor | verde mineral','2D665F',.06,.43,6)
+    white=mat('Marfim','E1E3DA',.06,.47)
     steel.node_tree.nodes.get('Principled BSDF').inputs['Anisotropic'].default_value=.25
     steel.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.25
-    bearing=mat('Mancais | grafite','3C4449',.53,.47,4)
-    gearbox=mat('Redutor | aço azulado','667882',.44,.44,3)
-    sheet=mat('Chapa | cinza basalto','646B6B',.39,.5,4)
-    railpaint=mat('Guarda-corpo | amarelo industrial','E3A126',.15,.47,2)
+    bearing=mat('Mancais | grafite','3C4449',.06,.47,4)
+    gearbox=mat('Redutor | aço azulado','667882',.06,.44,3)
+    sheet=mat('Chapa | cinza basalto','646B6B',.06,.5,4)
+    railpaint=yellow
+    global gear_grease
+    gear_grease=mat('Graxa grafitada','202326',.55,.30,22)
     pu=mat('Revestimento | poliuretano','854633',.04,.67,31)
     slurry=mat('Polpa | água turva','715A41',.05,.21,19)
     ore=mat('Minério | pilha','766254',.11,.81,26)
-    materiais.update(paint=paint, head=head, dark=dark, steel=steel, iron=iron, zinc=zinc, rub=rub, con=con, yellow=yellow, motor=motor, white=white, bearing=bearing, gearbox=gearbox, sheet=sheet, railpaint=railpaint, pu=pu, slurry=slurry, ore=ore)
+    materiais.update(paint=paint, head=head, dark=dark, steel=steel, iron=iron, zinc=zinc, rub=rub, con=con, yellow=yellow, motor=motor, white=white, bearing=bearing, gearbox=gearbox, sheet=sheet, railpaint=railpaint, pu=pu, slurry=slurry, ore=ore, gear_grease=gear_grease)
     return materiais
 
 def mesh(n,v,f,m,pos=(0,0,0),b=.004,q=None,key=None):

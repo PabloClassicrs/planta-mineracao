@@ -32,24 +32,37 @@ for s in (-1,1):
         v=[(s*x,t,r) for t in (-.028,.028) for x,r in [(2.626,1.463),(2.96,.649),(2.96,.856)]]
         mesh('Nervura radial',v,[(0,1,2),(3,4,5)]+strip(3,2,False),head,b=.008,q=Quaternion(X,a-pi/2))
     tube('Lábio de saída',(s*3.975,0,0),.496,.55,.09,head)
+    for radius in (.92,1.28):
+        for a,y,z in circle(16,radius,.5):
+            bolt((s*(2.61+(1.505-radius)*.35/.849),y,z),(s,.412*cos(a),.412*sin(a)),.027,True)
 # Fixações do revestimento e juntas soldadas
 for x in [-1.34,.56]:
     tube('Solda circunferencial',(x,0,0),1.555,1.565,.024,paint)
-for x in [-2.11,-1.55,-1.1,-.1,.34,.84,1.25]:
-    for a,y,z in circle(18,1.555,.5):
-        bolt((x,y,z),(0,y,z),.027,True)
 u=Vector((0,-cos(.51),sin(.51)))
 p=Vector((-.6,0,0))
-cyl('Pescoço da boca de visita',p+1.57*u,.36,.13,head,u,80)
-cyl('Junta da visita',p+1.641*u,.37,.012,rub,u,80)
-cyl('Tampa de inspeção',p+1.676*u,.375,.058,paint,u,80,.009)
-for a,y,z in circle(16,.316):
-    bolt(p+1.705*u+y*X+z*u.cross(X),u,.026,True)
-for t in (-.13,.13):
-    h=p+1.705*u+t*u.cross(X)
-    for a,b in [((- .11,0),(-.11,.073)),((-.11,.073),(.11,.073)),((.11,.073),(.11,0))]:
-        rod('Alça',h+a[0]*X+a[1]*u,h+b[0]*X+b[1]*u,.014,steel)
+v=u.cross(X)
+for i in range(10):
+    x=-2.20+4.4*i/9
+    if 1.55<x<1.92: continue
+    for a,y,z in circle(28,1.555,.5):
+        base=Vector((x,y,z))
+        if (base-p-u*1.555).length<.47: continue
+        normal=Vector((0,y,z)).normalized()
+        cyl('Vedação de revestimento',base+.006*normal,.037,.014,rub,normal,24)
+        bolt(base+.013*normal,normal,.027,True)
 
+def eye(pos,axis=X):
+    tube('Olhal de içamento',pos,.03,.064,.028,iron,N=40,axis=axis)
+
+for name,low,high,m in [('Colar curvo',None,1.61,head),('Junta da visita',1.61,1.62,rub),
+                        ('Tampa oval',1.62,1.675,paint)]:
+    verts=[p+.36*y*X+.28*z*v+u*(h or sqrt(1.554**2-(.28*z)**2))
+           for h in (low,high) for a,y,z in circle(80,1)]
+    mesh(name,verts,strip(80,2,False)+[list(range(80)),list(range(80,160))],m)
+for a,y,z in circle(12,1):
+    bolt(p+1.675*u+.305*y*X+.225*z*v,u,.029,True)
+for t in (-1,1): bolt(p+1.675*u+.135*t*X,u,.026,True)
+eye(p+1.724*u)
 
 # Evolventes, módulo 22 mm, pressão 20 graus.
 M=.022
@@ -98,7 +111,12 @@ def gear(n,y,z,N,bore,width,phase):
         profile=[(phase+side*pi+2*pi*j/N+a,h)
                  for j in range(N//2 if N==NC else N) for a,h in tooth]
         if N==NC: profile.append(((side+1)*pi,root))
-        part=annulus(n,profile,bore,width,y,z,steel,N==NC,.00075)
+        part=annulus(n,profile,bore,width,y,z,lib.gear_grease,N==NC,.00075)
+        part.data.materials.append(lib.mat('Flanco brunido','636567',.78,.23,22))
+        for face in part.data.polygons:
+            radii=[math.hypot(*part.data.vertices[i].co[1:]) for i in face.vertices]
+            if min(radii)>root+.002 and max(radii)<tip-.001 and max(radii)-min(radii)>.0001:
+                face.material_index=1
         bevel=part.modifiers[0]
         bevel.segments=3
         bevel.angle_limit=.68
@@ -158,7 +176,19 @@ for s in (-1,1):
     block('Pedestal',x,0,1.018,2.04,G+.28,-.91,con,.026)
     block('Graute',x,0,.96,1.91,-.91,-.86,iron)
     block('Placa de assentamento',x,0,.94,1.90,-.86,-.765,dark)
+    for t in (-1,1):
+        for j in (-1,0,1):
+            block('Placa arruela',x+j*.35,t*.88,.13,.13,-.765,-.745,iron)
+            bolt((x+j*.35,t*.88,-.745),Z,.047,True)
     lib.usar('Fixo')
+    for t in (-1,1):
+        block('Cárter inferior',x,t*.632,.66,.184,-.60,-.125,bearing,.032)
+        block('Junta bipartida',x,t*.72,.71,.29,-.006,.006,rub)
+        eye((x+t*.228,0,.73),Y)
+        cyl('Aro do visor',(x,t*.735,-.39),.052,.03,steel,Y)
+        cyl('Nível de óleo',(x,t*.752,-.39),.038,.007,lib.slurry,Y)
+        box('Caixa RTD',(x+.19,t*.763,-.29),(.135,.09,.15),gearbox)
+        cyl('Terminal RTD',(x+.19,t*.763,-.38),.024,.045,iron,Z,6)
     block('Pé da caixa',x,0,.79,1.63,-.765,-.6,head)
     for t in (-1,1):
         for j in (-1,1):
@@ -186,37 +216,42 @@ tube('Selo estacionário',(-4.068,0,0),.365,.511,.046,bearing)
 for a,y,z in circle(16,.456):
     bolt((-4.091,y,z),-X,.027,True)
 
-def bend():
-    v=[]
-    for i in range(25):
-        a=i*pi/48
-        for t,y,z in circle(64,.336):
-            v.append(( -4.55-(.5+z)*sin(a),y,.5-(.5+z)*cos(a)))
-    o=mesh('Curva de alimentação',v,strip(64,25,False),paint,b=0)
-    solid=o.modifiers.new('Parede','SOLIDIFY')
-    solid.thickness=.044
-    solid.offset=-1 if o.data.polygons[0].normal.y>0 else 1
-    o.modifiers.new('Bordas','BEVEL').width=.003
-bend()
-lathe('Moega',(-5.05,0,0),[(.5,.336),(.62,.336),(1.25,.722),(1.46,.722),(1.46,.691),(1.25,.691),(.62,.292),(.5,.292)],paint,.008,96,Z)
-for z,ri,ro in [(.56,.336,.43),(1.42,.722,.784)]:
-    tube('Aro da moega',(-5.05,0,z),ri,ro,.067,head,axis=Z)
+# Transição revestida da seção redonda à boca retangular.
+def chute(name,sections,wall,m):
+    verts=[]
+    for rows,d in [(sections,0),(sections[::-1],wall)]:
+        for x,z,w,h,angle,square in rows:
+            for a,y,k in circle(64,1):
+                scale=1/max(abs(y),abs(k)) if square else 1
+                verts.append((x+sin(angle)*k*(h-d)*scale,y*(w-d)*scale,z+cos(angle)*k*(h-d)*scale))
+    mesh(name,verts,strip(64,2*len(sections)),m,b=.003)
+
+feed=[(-4.55,0,.336,.336,0,False),(-4.85,.36,.43,.39,radians(50),True),
+      (-5.36,.97,.5,.435,radians(50),True),(-5.36,1.46,.5,.475,pi/2,True)]
+chute('Bica inclinada 50°',feed,.022,paint)
+chute('Revestimento de impacto',[(x,z,w-.022,h-.022,a,k) for x,z,w,h,a,k in feed],.022,rub)
 for t in (-1,1):
-    y=t*.62
-    block('Viga de apoio da moega',-5.05,y,1.31,.143,.43,.565,dark)
-    block('Console da moega',-5.05,t*.46,.292,.376,.459,.5265,iron)
-    for j in (-1,1):
-        x=-5.05+j*.515
-        block('Chapa de base',x,y,.296,.287,G+.20,G+.236,dark)
-        block('Perna da moega',x,y,.126,.126,G+.236,.43,dark)
-        for k in (-1,1): bolt((x+k*.102,y,G+.236),Z,.023,True)
-        beam('Diagonal lateral',(x,y,-2.27),(x-j*.515,y,-.81),.066,.066,iron)
-    beam('Travessa baixa',(-5.565,y,-.81),(-4.535,y,-.81),.085,.085,dark)
-    x=-5.05+t*.515
-    beam('Travessa superior',(x,-.62,.495),(x,.62,.495),.105,.113,dark)
-    beam('Travessa inferior',(x,-.62,-.81),(x,.62,-.81),.085,.085,dark)
-    beam('Diagonal',(x,-.62,-2.26),(x,.62,-.81),.067,.067,iron)
-block('Bloco da moega',-5.05,0,1.442,1.69,G,G+.20,con,.022)
+    y=t*.72
+    block('Base do trilho',-5.56,y,2.42,.32,G,G+.08,con)
+    lib.perfil('Trilho',(-6.75,y,G+.14),(-4.37,y,G+.14),'I',.11,.12,.016,iron)
+    lib.perfil('Chassi móvel',(-5.96,y,G+.54),(-4.41,y,G+.54),'H',.16,.16,.014)
+    for x in (-5.8,-4.57):
+        cyl('Roda do carro',(x,y,G+.33),.13,.121,iron,Y)
+        cyl('Friso da roda',(x,y-t*.067,G+.33),.15,.014,steel,Y)
+        block('Garfo da roda',x,y+t*.086,.145,.042,G+.28,G+.54,dark)
+        bolt((x,y+t*.107,G+.33),t*Y,.044,True)
+        block('Coluna móvel',x,y,.116,.116,G+.62,.39,dark)
+        beam('Diagonal do carro',(x,y,G+.63),(-5.18,y,-.5),.065,.065,iron)
+        eye((min(x,-4.93),t*.49,1.5),Y)
+    block('Longarina da bica',-5.19,y,1.39,.144,.39,.51,dark)
+    block('Console da bica',-4.96,t*.565,.24,.266,.41,.50,iron)
+    x=-5.8 if t<0 else -4.57
+    beam('Travessa móvel',(x,-.72,-.5),(x,.72,-.5),.107,.107,dark)
+    for z in (1.35,1.45):
+        box('Cinta da bica',(-5.36,t*.51,z),(1.012,.04,.038),head)
+        box('Cinta da bica',(-5.36+t*.487,0,z),(.038,1,.038),head)
+tube('Retorno lateral',(-5.34,.676,1.17),.102,.12,.355,iron,axis=Y)
+lib.flange('Entrada de polpa',(-5.34,.857,1.17),Y,.204,.335,.03,head,8,.016)
 
 def door(p,w,h,axis,m):
     # Painel sobreposto, dobradiças e fecho
@@ -233,6 +268,7 @@ def door(p,w,h,axis,m):
         bolt(place(w*.427,.047,j*h*.394),q@Y,.021)
     rod('Puxador',place(w*.31,.105,-.08),place(w*.31,.105,.08),.013,dark)
 
+door((-5.36,-.5,1.084),.41,.414,pi,gearbox)
 lib.usar('Descarga')
 # Carenagem do trommel: faces quadradas com passagem circular no centro.
 def throat(x,r):
@@ -259,9 +295,28 @@ for t in (-1,1):
     for j in range(7):
         bolt((4.233+j*.17,y,.831),Z,.023)
 box('Teto removível',(4.742,0,.809),(1.29,1.652,.044),gearbox)
-tube('Bocal frontal de seixos',(5.506,0,0),.416,.445,.308,iron)
-tube('Flange de seixos',(5.63,0,0),.445,.504,.06,head)
-for a,y,z in circle(20,.472): bolt((5.66,y,z),X,.018)
+chute('Calha fechada de seixos',[(5.352,0,.416,.416,0,False),
+      (5.84,-.488,.30,.30,pi/4,True),(7.08,-1.728,.30,.30,pi/4,True),
+      (7.08,-1.99,.30,.30,0.5*pi,True)],.014,sheet)
+door((6.18,-.30,-.828),.35,.38,pi,head)
+block('Fundo da caçamba',7.08,0,1.36,1.18,G,G+.07,head)
+for t in (-1,1):
+    block('Caçamba',7.08,t*.575,1.36,.03,G+.07,-2.065,paint)
+    block('Caçamba',7.08+t*.665,0,.03,1.12,G+.07,-2.065,paint)
+    block('Borda reforçada',7.08,t*.575,1.4,.07,-2.10,-2.045,head)
+    beam('Travamento',(4.54,.86*t,-1.75),(5.148,.86*t,-1.75),.07,.07,dark)
+    for j in (-1,1):
+        lib.perfil('Diagonal do capô',(4.54,.86*t,-1.68+j*.76),(5.148,.86*t,-1.68-j*.76),'L',.068,.068,.008)
+    beam('Cruzeta',(5.19,.86*t,-2.47),(5.19,-.86*t,-1.22),.062,.062,dark)
+rod('Água de lavagem',(5.26,1.07,G),(5.26,1.07,1.05),.038,iron)
+rod('Coletor',(5.26,1.07,1.05),(5.26,-.48,1.05),.038,iron)
+for y in (-.48,.48):
+    rod('Bico de lavagem',(5.26,y,1.05),(5.26,y,.819),.036,iron)
+    cyl('Luva',(5.26,y,1.05),.05,.096,steel,Y)
+cyl('Válvula de lavagem',(5.26,1.07,-.99),.088,.18,gearbox,Z,8)
+cyl('Haste',(5.35,1.07,-.99),.017,.18,steel)
+tube('Volante',(5.445,1.07,-.99),.107,.121,.026,yellow)
+for a,y,z in circle(4,.11): rod('Raio',(5.445,1.07,-.99),(5.445,1.07+y,-.99+z),.009,yellow)
 v=[]
 for h,inside in [(-.787,0),(-1.46,0),(-1.46,1),(-.787,1)]:
     for a,x,y in circle(96,1):
@@ -279,8 +334,20 @@ pin=gear('Pinhão | Z24',PY,PZ,NP,.129,.338,phi+pi+(phi*NC-2*pi)/NP)[0]
 MY=PY-.59
 BZ=-2.06
 lib.usar('Base')
-block('Radier da transmissão',-.31,-2.23,6.36,2.04,G,-2.4,con,.035)
+block('Radier da transmissão',-.31,-2.23,6.36,2.04,G,-2.44,con,.035)
+for t in (-1,1):
+    for i in range(8):
+        x=-3.14+.80*i
+        y=-3.02 if t<0 else -1.48
+        y+=t*.141
+        block('Graute do chumbador',x,y,.155,.15,-2.44,-2.40,con)
+        block('Orelha de ancoragem',x,y,.155,.15,-2.40,-2.36,dark)
+        bolt((x,y,-2.36),Z,.036,True)
 for y in [-3.02,-2.28,-1.48]:
+    block('Graute do skid',-.31,y,6.14,.23,-2.44,-2.4,con)
+    for x in (-3.368,2.748): block('Fechamento do perfil',x,y,.016,.19,-2.4,-2.13,dark)
+    for x in (-2.7,-1.78,-.97,-.24,.53,1.31,2.32):
+        block('Enrijecedor',x,y,.016,.18,-2.36,-2.17,dark)
     for z in [-2.38,-2.15]:
         block('Mesa do perfil',-.31,y,6.10,.19,z-.02,z+.02,dark)
     block('Alma do perfil',-.31,y,6.10,.028,-2.36,-2.17,dark)
@@ -302,7 +369,31 @@ for x in [1.31,2.32]:
             bolt((x+j*.122,PY+t*.281,PZ+.066),Z,.027,True)
             bolt((x+j*.127,PY+t*.317,-1.724),Z,.028,True)
     cyl('Graxeira',(x,PY,PZ+.283),.023,.034,steel,Z)
+tube('Copo de proteção',(2.536,PY,PZ),.141,.176,.044,bearing)
+cyl('Tampa cega',(2.568,PY,PZ),.177,.026,bearing)
+for a,y,z in circle(8,.157): bolt((2.581,PY+y,PZ+z),X,.015)
+
+tube('Guarda da extensão',(.991,PY,PZ),.151,.162,.257,yellow)
+tube('Fecho da extensão',(.86,PY,PZ),.151,.297,.012,yellow)
+tube('Fecho do motor',(-1.403,MY,PZ),.102,.237,.108,yellow)
+tube('Fecho da entrada',(-.872,MY,PZ),.111,.237,.111,yellow)
+tube('Fecho da saída',(.392,PY,PZ),.147,.297,.09,yellow)
 def coupling(x,y,rad):
+    # Duas meias-cascas com abas de união e pés no skid.
+    radius=rad+.043
+    for t in (-1,1):
+        vertices=[(dx,r*cos(a),r*sin(a)) for i in range(49) for a in [t*pi*i/48]
+                  for dx,r in [(-.215,radius),(-.215,radius+.005),(.215,radius+.005),(.215,radius)]]
+        mesh('Protetor bipartido',vertices,strip(4,49,False)+[(0,1,2,3),(192,193,194,195)],
+             yellow,(x,y,PZ),.001)
+        side=y+t*(radius+.026)
+        for j in (-1,1):
+            box('Aba do protetor',(x,side,PZ+j*.006),(.43,.052,.012),yellow)
+            bolt((x+j*.15,side,PZ+.012),Z,.014,True)
+        foot=x+(.17 if x<0 else -.12)
+        block('Suporte da proteção',foot,side,.064,.029,BZ,PZ-.012,yellow)
+        block('Pé de proteção',foot,side,.112,.089,BZ,BZ+.015,iron)
+        bolt((foot+.038,side,BZ+.015),Z,.014,True)
     for t in (-1,1):
         cyl('Cubo elástico',(x+t*.101,y,PZ),rad*.75,.098,iron)
         cyl('Flange do acoplamento',(x+t*.035,y,PZ),rad,.034,steel)
@@ -333,6 +424,23 @@ block('Inspeção do redutor',-.28,ry,.62,.57,-.928,-.89,head)
 for t in (-1,1):
     for j in (-1,1): bolt((-.28+t*.266,ry+j*.24,-.89),Z,.026)
 cyl('Respiro do óleo',(.124,ry,-.87),.055,.116,iron,Z)
+# Acionamento de posicionamento coaxial à entrada rápida.
+cyl('Embreagem auxiliar',(.438,MY,PZ),.132,.168,iron)
+cyl('Redução planetária',(.62,MY,PZ),.169,.203,gearbox)
+cyl('Motor de giro lento',(.913,MY,PZ),.121,.39,motor)
+for a,y,z in circle(16,.126):
+    box('Aleta auxiliar',(.91,MY+y,PZ+z),(.312,.021,.014),motor,.003,Quaternion(X,a))
+cyl('Defletor auxiliar',(1.116,MY,PZ),.14,.081,head)
+for a,y,z in circle(10,.151):
+    bolt((.722,MY+y,PZ+z),X,.012)
+fan_y=ry-.753
+cyl('Trocador óleo-ar',(-.27,ry-.706,PZ-.11),.211,.14,head,Y)
+cyl('Tela do trocador',(-.27,fan_y-.026,PZ-.11),.188,.01,rub,Y)
+for i in range(-8,9):
+    dx=i*.021
+    dz=sqrt(.18**2-dx**2)
+    rod('Grade do trocador',(-.27+dx,fan_y-.034,PZ-.11-dz),(-.27+dx,fan_y-.034,PZ-.11+dz),.005,zinc)
+tube('Aro do trocador',(-.27,fan_y-.035,PZ-.11),.177,.201,.029,iron,axis=Y)
 cyl('Eixo motor',(-1.385,MY,PZ),.082,.19)
 cyl('Estator',(-2.155,MY,PZ),.394,1.35,motor,X,96,.022)
 for a,y,z in circle(48,.421):
@@ -360,6 +468,8 @@ for t in (-1,1):
         for k in (-1,1): bolt((x+k*.106,y+j*.096,-1.974),Z,.031,True)
 
 
+cyl('Tampão sextavado',(-2.133,MY-.30,PZ+.491),.044,.03,steel,Y,6)
+for x in (-2.55,-1.68): eye((x,MY,PZ+.445),Y)
 lib.usar('Guarda')
 # Contorno comum da coroa e do pinhão com ombros tangentes.
 def guard_radius(a):
@@ -424,6 +534,18 @@ for y in [-.716,.716]:
         for j in (-1,1): bolt((x,y+j*.153,G+.19),Z,.03,True)
     block('Berço da guarda',1.805,y,.69,.15,-2.118,-2.082,iron)
 
+a=phi+.36
+q=Quaternion(X,a)
+center=q@Vector((1.805,2.28,0))
+box('Caixa de spray',center,(.395,.136,.206),head,.012,q)
+for dx in (-.13,0,.13):
+    cyl('Injetor de graxa',center+dx*X+.091*(q@Y),.027,.06,steel,q@Y,6)
+for t in (-1,1):
+    rod('Mangueira de graxa',center+t*.13*X+.12*(q@Y),center+.12*(q@Y),.011,rub)
+block('Poço de coleta',1.805,0,.51,.45,-2.431,-2.20,head)
+rod('Dreno',(1.57,0,-2.36),(1.27,0,-2.36),.037,iron)
+cyl('Válvula do dreno',(1.39,0,-2.36),.069,.108,gearbox)
+box('Alavanca do dreno',(1.35,0,-2.282),(.175,.026,.03),yellow)
 lib.usar('Plataforma')
 deck=-1.046
 def rail(a,b):
@@ -432,22 +554,22 @@ def post(x,y,z):
     rod('Montante',(x,y,z-.093),(x,y,z+1.10),.025,railpaint)
 
 for y in [2.55,3.55]:
-    block('Viga longitudinal',0,y,7.6,.104,deck-.23,deck-.039,dark)
+    block('Viga longitudinal',0,y,8.24,.104,deck-.23,deck-.039,dark)
     for x in [-3.58,-1.79,0,1.79,3.58]:
         block('Bloco',x,y,.399,.39,G,G+.145,con)
         block('Chapa',x,y,.28,.266,G+.145,G+.172,iron)
         block('Coluna',x,y,.115,.115,G+.172,deck-.23,dark)
         for t in (-1,1):
             bolt((x+t*.098,y,G+.172),Z,.022,True)
-            if abs(x+t*.61)<3.8:
+            if abs(x+t*.61)<4.12:
                 beam('Contraventamento',(x,y,deck-.913),(x+t*.61,y,deck-.23),.058,.066,iron)
-    length=7.50 if y>3 else 6.06
+    length=8.14 if y>3 else 5.98
     for j in (range(8) if y>3 else range(1,7)): post(-length/2+j*length/7,y,deck)
     for h in [.55,1.10]: rail((-length/2,y,deck+h),(length/2,y,deck+h))
     block('Rodapé',0,y,length,.024,deck,deck+.15,railpaint,.003)
-# Patamares sobre a borda das sapatas. Pontos de graxa prolongados.
+# Patamares sobre a borda das sapatas.
 for t in (-1,1):
-    for x in [3.03*t,3.75*t]:
+    for x in [2.99*t,4.07*t]:
         block('Longarina do patamar',x,1.858,.09,1.292,deck-.188,deck-.039,dark)
         block('Coluna curta',x,1.45,.096,.096,G+.28,deck-.188,dark)
         block('Bloco auxiliar',x,1.45,.20,.14,G,G+.28,con)
@@ -455,42 +577,47 @@ for t in (-1,1):
         for h in [.55,1.10]: rail((x,1.235,deck+h),(x,2.55,deck+h))
         block('Rodapé lateral',x,1.89,.024,1.315,deck,deck+.15,railpaint)
     for j in range(33):
-        block('Grade do patamar',3.39*t,1.225+j*.0398,.798,.006,deck-.039,deck,zinc)
+        block('Grade do patamar',3.53*t,1.225+j*.0398,1.158,.006,deck-.039,deck,zinc)
     for j in range(12):
-        block('Travessa do patamar',t*(3.03+j*.0655),1.86,.009,1.28,deck-.012,deck,zinc)
-    for h in [.55,1.10]: rail((3.03*t,1.235,deck+h),(3.75*t,1.235,deck+h))
-    block('Rodapé frontal',3.39*t,1.235,.72,.024,deck,deck+.15,railpaint)
+        block('Travessa do patamar',t*(2.99+j*.09818),1.86,.009,1.28,deck-.012,deck,zinc)
+    for h in [.55,1.10]: rail((2.99*t,1.235,deck+h),(4.07*t,1.235,deck+h))
+    block('Rodapé frontal',3.53*t,1.235,1.08,.024,deck,deck+.15,railpaint)
     # Aba dobrada sobre o topo de cada chapa de rodapé.
-    for x in [3.03*t,3.75*t]:
+    for x in [2.99*t,4.07*t]:
         block('Dobra da chapa',x,1.89,.044,1.315,deck+.14,deck+.15,railpaint)
-    block('Dobra frontal',3.39*t,1.235,.72,.044,deck+.14,deck+.15,railpaint)
-    rod('Linha de graxa',(3.5*t,.40,.503),(3.5*t,.933,.503),.015,steel)
-    cyl('Engraxadeira',(3.5*t,.951,.503),.031,.036,iron,Y,6)
+    block('Dobra frontal',3.53*t,1.235,1.08,.044,deck+.14,deck+.15,railpaint)
+    for i in range(1,33):
+        y=1.235+i*1.315/33
+        rod('Tela vertical',(t*2.99,y,deck+.15),(t*2.99,y,deck+1.10),.004,zinc)
+    for i in range(1,24):
+        z=deck+.15+i*.95/24
+        rod('Tela horizontal',(t*2.99,1.235,z),(t*2.99,2.55,z),.004,zinc)
 for i in range(11):
-    block('Barrote',-3.76+.752*i,3.05,.078,.896,deck-.19,deck-.039,iron)
+    block('Barrote',-4.08+.816*i,3.05,.078,.896,deck-.19,deck-.039,iron)
 for j in range(28):
-    block('Grade portante',0,2.51+j*.04,7.6,.006,deck-.039,deck,zinc)
+    block('Grade portante',0,2.51+j*.04,8.24,.006,deck-.039,deck,zinc)
 for j in range(77):
-    block('Travessa da grade',-3.795+j*.099875,3.05,.009,1.09,deck-.012,deck,zinc)
-for h in [.55,1.10]: rail((3.75,2.55,deck+h),(3.75,3.55,deck+h))
-block('Rodapé final',3.75,3.05,.024,.982,deck,deck+.15,railpaint)
+    block('Travessa da grade',-4.115+j*.10829,3.05,.009,1.09,deck-.012,deck,zinc)
+for h in [.55,1.10]: rail((4.07,2.55,deck+h),(4.07,3.55,deck+h))
+block('Rodapé final',4.07,3.05,.024,.982,deck,deck+.15,railpaint)
+block('Sapata da escada',-6.56,3.05,.44,1.32,G,G+.07,con)
 step=(deck-G)/10
 for j in range(1,10):
-    x=-3.8-(j-.5)*.268
+    x=-4.12-(j-.5)*.268
     z=deck-j*step
     for k in range(8):
         block('Degrau vazado',x-.119+k*.034,3.05,.013,.947,z-.042,z,zinc)
     block('Nariz antiderrapante',x-.126,3.05,.016,.947,z-.055,z,iron)
 for y in [2.55,3.55]:
-    block('Fecho no patamar da escada',-3.775,y,.05,.024,deck,deck+.15,railpaint)
-    beam('Rodapé inclinado',(-3.75,y,deck+.075),(-6.21,y,G+.215),.017,.15,railpaint)
-    beam('Longarina',(-3.78,y,deck-.112),(-6.244,y,G+.090),.067,.174,dark)
-    block('Pé da escada',-6.24,y,.28,.205,G,G+.035,iron)
+    block('Fecho no patamar da escada',-4.095,y,.05,.024,deck,deck+.15,railpaint)
+    beam('Rodapé inclinado',(-4.07,y,deck+.075),(-6.53,y,G+.215),.017,.15,railpaint)
+    beam('Longarina',(-4.10,y,deck-.112),(-6.564,y,G+.142),.067,.174,dark)
+    block('Pé da escada',-6.56,y,.28,.205,G+.07,G+.105,iron)
     for j in [3,6,9]:
-        post(-3.75-j*.268,y,deck-j*step)
+        post(-4.07-j*.268,y,deck-j*step)
     for h in [.55,1.10]:
-        rail((-3.75,y,deck+h),(-3.75-9*.268,y,deck+h-9*step))
-    rail((-6.162,y,G+step+.55),(-6.162,y,G+step+1.10))
+        rail((-4.07,y,deck+h),(-4.07-9*.268,y,deck+h-9*step))
+
 
 # Identificação e ligação à entrada de cabos na fundação.
 lib.usar('Acionamento')
@@ -592,13 +719,47 @@ for x in (-3.73,3.5):
 for x in (1.31,2.32):
     tx=x+(.136 if x>GX else -.136)
     oil('Lubrificação do pinhão',[(tx,trunk,tz),(tx,trunk,BZ+.058),
-                                  (tx,-2.347,BZ+.058),(tx,-2.347,-1.067),
-                                  (tx,PY,-1.067),(x,PY,-1.067),(x,PY,PZ+.30)],.014)
+                                  (tx,PY-.409,BZ+.058),(tx,PY-.409,-1.365),
+                                  (x,PY-.226,-1.208),(x,PY,-1.142),(x,PY,PZ+.30)],.014)
     box('Presilha na base',(tx,-3.276,G+.21),(.063,.147,.048),iron)
     for y in [-3.02,-2.42]:
         block('Presilha sobre o skid',tx,y,.049,.064,-2.13,BZ+.077,iron)
-    box('Abraçadeira do mancal',(tx,-2.282,-1.798),(.058,.162,.053),iron)
+    for z in (-1.798,-1.41):
+        box('Abraçadeira do mancal',(tx,PY-.37,z),(.058,.133,.053),iron)
+    box('Abraçadeira superior',(x,PY-.18,-1.234),(.054,.055,.139),iron)
     cyl('União roscada',(x,PY,PZ+.318),.026,.045,iron,Z,6)
+
+for x,y in [(tap,trunk),(-3.73,trunk),(3.5,trunk),(tap,-2.704),(-3.73,-1.266),(3.5,-1.266),
+            (1.174,trunk),(2.456,trunk)]:
+    block('Caixa de passagem',x,y,.227,.227,G,G+.065,iron,.023)
+    for t in (-1,1): block('Faixa de alerta',x+t*.078,y,.021,.17,G+.065,G+.068,yellow)
+
+glass=lib.mat('Visor âmbar','AF752E',0,.14)
+glass.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.58
+
+def drain(points,r):
+    for a,b in zip(points,points[1:]):
+        assert a[2]-b[2]>=.02*math.hypot(a[0]-b[0],a[1]-b[1])
+        rod('Retorno por gravidade',a,b,r,iron)
+    for p in points[1:-1]: cyl('Curva de retorno',p,r*1.18,r*2.1,iron,Z,12)
+    a,b=map(Vector,points[:2])
+    center=a.lerp(b,.68)
+    cyl('Visor de fluxo',center,r*1.42,.12,steel,b-a)
+    cyl('Janela do visor',center+X*r*1.35,r*.81,.018,glass,X)
+
+# Coletor de retorno em declive na borda externa do skid.
+for x in (1.31,2.32):
+    drain([(x,PY-.205,-1.607),(x,-2.40,-1.619),(x,-3.49,-1.697+.022*x)],.028)
+drain([(2.32,-3.49,-1.697+.022*2.32),(-4.16,-3.49,-1.697-.022*4.16),
+       (-4.16,-2.37,-1.87),(-4.16,-2.37,-1.95)],.033)
+drain([(3.31,-.71,-.51),(3.31,-1.14,-.58),(3.31,-1.14,-1.39),
+       (3.31,-3.62,-1.46),(-4.54,-3.62,-1.68),(-4.54,-2.38,-1.79),(-4.54,-2.38,-1.95)],.054)
+drain([(-3.34,-.71,-.51),(-3.34,-1.14,-.58),(-3.34,-1.14,-1.44),
+       (-4.38,-1.14,-1.62),(-4.38,-1.91,-1.78),(-4.38,-1.91,-1.95)],.054)
+for x in (-3.1,-1.4,.35,2.2):
+    block('Suporte de retorno',x,-3.56,.075,.24,G,-1.68+.022*x,dark)
+    block('Sela do coletor',x,-3.62,.072,.06,-1.69+.022*x,-1.58+.028*x,iron)
+
 
 def check_platform():
     graph=bpy.context.evaluated_depsgraph_get()
@@ -630,6 +791,9 @@ def check_platform():
                             result=max(result,math.hypot(v.y,v.z))
         return result
     sections=[(-6,-3.9),(-3.9,-3.14),(-3.14,-2.875),(-2.875,2.875),(2.875,3.14),(3.14,3.9),(3.9,6)]
+    # Subdivisões junto à cabeça evitam atribuir o raio do flange ao cone inteiro.
+    cuts=[-2.875,-2.84,-2.80,-2.75,2.75,2.80,2.84,2.875]
+    sections=sections[:3]+list(zip(cuts,cuts[1:]))+sections[4:]
     safe=10
     for lo,hi in sections:
         radius=radial_limit(lo,hi)
@@ -716,7 +880,7 @@ def verify():
     for c in ['Guarda','Descarga','Alimentação']: gap(c)
     obstacles=[]
     for j in range(1,10):
-        x=-3.8-(j-.5)*.268
+        x=-4.12-(j-.5)*.268
         z=deck-j*step
         for i,((a,b),(c,d),(e,f)) in enumerate(bounds):
             if b>x-.13 and a<x+.13 and c<3.495 and d>2.605 and f>z+.003 and e<z+2.10:
@@ -729,14 +893,15 @@ verify()
 # O deslocamento final só é aplicado às raízes, preservando o pivô do tambor.
 for o in scene.objects:
     if not o.parent: o.location.z-=G
-lib.conexao('alimentacao',(-5.205,0,1.46-G),Z,.86,'sólidos')
-lib.conexao('underflow',(-4.58,0,1.46-G),Z,.325)
+lib.conexao('alimentacao',(-5.36,0,1.46-G),Z,.86,'sólidos')
+for port in ('underflow','retorno_underflow'):
+    lib.conexao(port,(-5.34,.872,1.17-G),Y,.204)
 lib.conexao('descarga_polpa',(4.742,0,-1.736-G),-Z,.396)
-lib.conexao('rejeito',(5.66,0,-G),X,.832,'sólidos')
+lib.conexao('rejeito',(7.08,0,-1.99-G),-Z,.60,'sólidos')
 view=lib.close('a',(1.78,-1.84,-1.12-G),(.54,-1,.52),3.31,['Guarda'])
 view['luz']=(3.68,-3.16,.24-G)
 lib.close('b',(3.08,1.39,-.38-G),(.52,1,.72),5.7)
-lib.vazio('CAM_escala',(4.02,-3.12,0),'Referências')
+lib.vazio('CAM_escala',(4.26,-3.03,0),'Referências')
 bpy.context.view_layer.update()
 assert abs(rot.matrix_world.translation.z+G)<1e-5
 lib.salvar(Path(__file__).resolve().parents[2]/'equipamentos'/'moinho.blend')
