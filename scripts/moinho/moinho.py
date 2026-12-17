@@ -1,207 +1,20 @@
-"""Moinho 3 x 5 m. Origem no eixo. X positivo aponta para a descarga."""
-import bpy, bmesh, math
+"""Moinho 3 x 5 m. Referência interna no eixo, exportação com piso em Z=0."""
+import sys, math, bpy
 from math import pi, sin, cos, tan, acos, sqrt, atan2, radians
 from mathutils import Vector, Quaternion
 from mathutils.bvhtree import BVHTree
 from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'lib'))
+import realista as lib
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-scene=bpy.context.scene
-scene.unit_settings.system='METRIC'
-bpy.context.preferences.filepaths.save_version=0
+scene=lib.reset()
+from realista import (X,Y,Z,mesh,box,beam,cyl,rod,tube,lathe,strip,circle,bolt,objects,
+                      paint,head,dark,steel,iron,zinc,rub,con,yellow,motor,white,
+                      bearing,gearbox,sheet,railpaint,cols)
 G=-2.75
-cols={}
-for key in ['Girante','Fixo','Acionamento','Base','Plataforma','Guarda','Descarga','Alimentação','Lubrificação']:
-    cols[key]=bpy.data.collections.new(key)
-    scene.collection.children.link(cols[key])
-rot=bpy.data.objects.new('Conjunto_Girante',None)
-cols['Girante'].objects.link(rot)
-rot.empty_display_size=.65
-
-def mat(name,color,metal=.4,rough=.44,grain=0):
-    m=bpy.data.materials.new(name)
-    m.use_nodes=True
-    c=tuple((int(color[i:i+2],16)/255)**2.2 for i in (0,2,4))
-    m.diffuse_color=(*c,1)
-    nodes=m.node_tree.nodes
-    link=m.node_tree.links.new
-    p=nodes.get('Principled BSDF')
-    for k,v in [('Base Color',(*c,1)),('Metallic',metal),('Roughness',rough)]:
-        p.inputs[k].default_value=v
-    if grain:
-        tex=nodes.new('ShaderNodeTexCoord')
-        noise=nodes.new('ShaderNodeTexNoise')
-        link(tex.outputs['Object'],noise.inputs['Vector'])
-        noise.inputs['Scale'].default_value=grain
-        noise.inputs['Detail'].default_value=6
-        ramp=nodes.new('ShaderNodeValToRGB')
-        for e,f in zip(ramp.color_ramp.elements,[.79,1.16] if grain==88 else [.82,1.16]):
-            e.color=(*(a*f for a in c),1)
-        link(noise.outputs['Fac'],ramp.inputs[0])
-        link(ramp.outputs[0],p.inputs['Base Color'])
-        bump=nodes.new('ShaderNodeBump')
-        bump.inputs['Distance'].default_value=.003 if grain==88 else .00038
-        bump.inputs['Strength'].default_value=.55
-        link(noise.outputs[0],bump.inputs['Height'])
-        link(bump.outputs[0],p.inputs['Normal'])
-        if grain in (3,4,6,8,88):
-            geo=nodes.new('ShaderNodeNewGeometry')
-            sep=nodes.new('ShaderNodeSeparateXYZ')
-            link(geo.outputs['Position'],sep.inputs[0])
-            fine=nodes.new('ShaderNodeTexNoise')
-            fine.inputs['Scale'].default_value=175 if grain==88 else 38
-            link(geo.outputs['Position'],fine.inputs[0])
-            link(fine.outputs[0],bump.inputs['Height'])
-            height=nodes.new('ShaderNodeMapRange')
-            height.inputs[1].default_value=-2.76 if grain==88 else -2.1
-            height.inputs[2].default_value=-1.85 if grain==88 else .48
-            height.inputs[3].default_value=.81
-            height.inputs[4].default_value=.026
-            link(sep.outputs['Z'],height.inputs[0])
-            dirt=nodes.new('ShaderNodeMath')
-            dirt.operation='MULTIPLY'
-            link(height.outputs[0],dirt.inputs[0])
-            link(fine.outputs[0],dirt.inputs[1])
-            mix=nodes.new('ShaderNodeMixRGB')
-            link(dirt.outputs[0],mix.inputs[0])
-            link(ramp.outputs[0],mix.inputs[1])
-            mix.inputs[2].default_value=(.106,.078,.054,1)
-            link(mix.outputs[0],p.inputs['Base Color'])
-            if grain==88 or name.startswith('Esmalte'):
-                # Sujeira localizada: campo irregular amplo mais respingo fino.
-                macro=nodes.new('ShaderNodeTexNoise')
-                macro.inputs['Scale'].default_value=5.6 if grain==88 else 3.4
-                macro.inputs['Detail'].default_value=5
-                link(geo.outputs['Position'],macro.inputs[0])
-                clouds=nodes.new('ShaderNodeMixRGB')
-                clouds.inputs[0].default_value=.38
-                link(macro.outputs[0],clouds.inputs[1])
-                link(fine.outputs[0],clouds.inputs[2])
-                contrast=nodes.new('ShaderNodeMapRange')
-                for i,val in enumerate((.36,.61,.12,.96),1): contrast.inputs[i].default_value=val
-                link(clouds.outputs[0],contrast.inputs[0])
-                link(contrast.outputs[0],dirt.inputs[1])
-                height.inputs[1].default_value=-2.62 if grain==88 else -1.29
-                height.inputs[2].default_value=-1.89 if grain==88 else .17
-                height.inputs[3].default_value=.97 if grain==88 else .89
-                height.inputs[4].default_value=.012
-                mix.inputs[2].default_value=(.059,.04,.024,1) if grain==88 else (.206,.131,.077,1)
-                roughness=nodes.new('ShaderNodeMapRange')
-                link(dirt.outputs[0],roughness.inputs[0])
-                roughness.inputs[3].default_value=rough
-                roughness.inputs[4].default_value=.92
-                link(roughness.outputs[0],p.inputs['Roughness'])
-            if grain in (4,8):
-                wear=nodes.new('ShaderNodeValToRGB')
-                wear.color_ramp.elements[0].position=.519 if grain==8 else .536
-                wear.color_ramp.elements[1].position=.597 if grain==8 else .66
-                link(geo.outputs['Pointiness'],wear.inputs[0])
-                edge=nodes.new('ShaderNodeMixRGB')
-                link(wear.outputs[0],edge.inputs[0])
-                link(mix.outputs[0],edge.inputs[1])
-                edge.inputs[2].default_value=(.24,.22,.19,1)
-                link(edge.outputs[0],p.inputs['Base Color'])
-    return m
-
-paint=mat('Esmalte | azul petróleo','384F5D',.34,.43,3)
-head=mat('Fundido | azul ardósia','303F48',.48,.47,4)
-dark=mat('Estrutura | grafite','313E4A',.54,.46,4)
-steel=mat('Aço torneado','A9B1B5',.88,.28,22)
-iron=mat('Aço carbono','626E76',.78,.36,12)
-zinc=mat('Galvanizado','C5C8C6',.62,.55,36)
-rub=mat('Elastômero','23292F',.04,.68)
-con=mat('Concreto aparente','908D84',0,.86,88)
-yellow=mat('Segurança','C0943D',.24,.55,8)
-motor=mat('Motor | verde mineral','2D665F',.37,.43,6)
-white=mat('Marfim','E1E3DA',.15,.47)
-steel.node_tree.nodes.get('Principled BSDF').inputs['Anisotropic'].default_value=.25
-steel.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.25
-bearing=mat('Mancais | grafite','3C4449',.53,.47,4)
-gearbox=mat('Redutor | aço azulado','667882',.44,.44,3)
-sheet=mat('Chapa | cinza basalto','646B6B',.39,.5,4)
-cache={}
-objects=[]
-def mesh(n,v,f,m,pos=(0,0,0),b=.004,q=None,key=None):
-    k=(key,m.name)
-    if key and k in cache:
-        d=cache[k]
-    else:
-        d=bpy.data.meshes.new(n)
-        d.from_pydata(v,[],f)
-        d.materials.append(m)
-        bm=bmesh.new()
-        bm.from_mesh(d)
-        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
-        for face in bm.faces: face.smooth=True
-        for e in bm.edges: e.smooth=e.is_manifold and e.calc_face_angle()<.42
-        bm.to_mesh(d)
-        bm.free()
-        d.update()
-        if key: cache[k]=d
-    o=bpy.data.objects.new(n,d)
-    cols[C].objects.link(o)
-    objects.append(o)
-    if C=='Girante': o.parent=rot
-    o.location=pos
-    if q:
-        o.rotation_mode='QUATERNION'
-        o.rotation_quaternion=q
-    if b:
-        mod=o.modifiers.new('Raio de borda','BEVEL')
-        mod.width=b
-        mod.segments=3 if b>=.006 else 2
-        mod.limit_method='ANGLE'
-        mod.angle_limit=.42
-        mod.harden_normals=True
-    return o
-
-X=Vector((1,0,0))
-Z=Vector((0,0,1))
-Y=Vector((0,1,0))
-def box(n,p,d,m,b=.006,q=None):
-    x,y,z=[i/2 for i in d]
-    v=[(i*x,j*y,k*z) for k in (-1,1) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-    f=[(0,1,2,3),(4,5,6,7)]+[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)]
-    return mesh(n,v,f,m,p,min(b,min(d)*.23),q,('box',*d))
-
-def beam(n,a,b,w,h,m):
-    u=Vector(b)-Vector(a)
-    return box(n,(Vector(a)+Vector(b))/2,(u.length,w,h),m,.004,X.rotation_difference(u.normalized()))
-
-def strip(N,K,loop=True):
-    return [(j*N+i,j*N+(i+1)%N,((j+1)%K)*N+(i+1)%N,((j+1)%K)*N+i)
-            for j in range(K if loop else K-1) for i in range(N)]
-
-def lathe(n,p,profile,m,b=.004,N=128,axis=X,closed=True):
-    v=[(x,r*cos(i*2*pi/N),r*sin(i*2*pi/N)) for x,r in profile for i in range(N)]
-    f=strip(N,len(profile),closed)
-    if not closed: f.extend([list(range(N)),list(range(len(v)-N,len(v)))])
-    return mesh(n,v,f,m,p,b,X.rotation_difference(Vector(axis).normalized()),('rev',tuple(profile),N,closed))
-
-def cyl(n,p,r,l,m=steel,axis=X,N=48,b=.003):
-    return lathe(n,p,[(-l/2,r),(l/2,r)],m,min(b,l*.18,r*.25),N,axis,False)
-
-def tube(n,p,ri,ro,l,m,b=.004,N=128,axis=X):
-    t=l/2
-    return lathe(n,p,[(-t,ri),(-t,ro),(t,ro),(t,ri)],m,min(b,l*.22,(ro-ri)*.22),N,axis)
-
-def rod(n,a,b,r,m):
-    u=Vector(b)-Vector(a)
-    return cyl(n,(Vector(a)+Vector(b))/2,r,u.length,m,u,20,.001)
-
-def bolt(p,axis=X,r=.034,nut=False):
-    u=Vector(axis).normalized()
-    p=Vector(p)
-    cyl('Arruela',p+u*r*.1,r*1.24,r*.2,iron,u,24,.0008)
-    cyl('Porca' if nut else 'Cabeça sextavada',p+u*r*.56,r,r*.72,steel,u,6,.0016)
-    if nut: cyl('Ponta de prisioneiro',p+u*r*1.09,r*.54,r*.34,iron,u,16,.001)
-
-def circle(N,r,phase=0):
-    for i in range(N):
-        a=(i+phase)*2*pi/N
-        yield a,r*cos(a),r*sin(a)
-
-C='Girante'
+rot=lib.vazio('Conjunto_Girante',(0,0,0),'Girante',.65)
+lib.usar('Girante',rot)
 tube('Casco | chapa 55 mm',(0,0,0),1.5,1.555,5,paint,.006,192)
 for s in (-1,1):
     tube('Flange do casco',(2.44*s,0,0),1.555,1.735,.12,head)
@@ -335,17 +148,17 @@ for x in [4.41,4.89]:
 tube('Borda de descarga',(5.235,0,0),.47,.582,.09,paint)
 for a,y,z in circle(16,.453):
     bolt((4.11,y,z),X,.028)
-C='Base'
+lib.usar('Base')
 def block(n,x,y,l,w,z1,z2,m,b=.01):
     return box(n,(x,y,(z1+z2)/2),(l,w,z2-z1),m,b)
 for s in (-1,1):
     x=s*3.5
-    C='Base'
+    lib.usar('Base')
     block('Sapata',x,0,1.64,2.44,G,G+.28,con,.035)
     block('Pedestal',x,0,1.018,2.04,G+.28,-.91,con,.026)
     block('Graute',x,0,.96,1.91,-.91,-.86,iron)
     block('Placa de assentamento',x,0,.94,1.90,-.86,-.765,dark)
-    C='Fixo'
+    lib.usar('Fixo')
     block('Pé da caixa',x,0,.79,1.63,-.765,-.6,head)
     for t in (-1,1):
         for j in (-1,1):
@@ -366,7 +179,7 @@ for s in (-1,1):
     cyl('Filtro',(x,0,.78),.065,.038,dark,Z)
 
 # Alimentação fixa com selo radial e colar de labirinto
-C='Alimentação'
+lib.usar('Alimentação')
 tube('Bica de alimentação',(-4.13,0,0),.292,.336,.84,iron)
 tube('Anel labirinto',(-3.983,0,0),.336,.365,.204,rub)
 tube('Selo estacionário',(-4.068,0,0),.365,.511,.046,bearing)
@@ -420,7 +233,7 @@ def door(p,w,h,axis,m):
         bolt(place(w*.427,.047,j*h*.394),q@Y,.021)
     rod('Puxador',place(w*.31,.105,-.08),place(w*.31,.105,.08),.013,dark)
 
-C='Descarga'
+lib.usar('Descarga')
 # Carenagem do trommel: faces quadradas com passagem circular no centro.
 def throat(x,r):
     v=[]
@@ -461,11 +274,11 @@ for a,x,y in circle(12,.258):
     bolt((4.742+x,y,-1.68),Z,.022)
 
 # Unidade motriz
-C='Acionamento'
+lib.usar('Acionamento')
 pin=gear('Pinhão | Z24',PY,PZ,NP,.129,.338,phi+pi+(phi*NC-2*pi)/NP)[0]
 MY=PY-.59
 BZ=-2.06
-C='Base'
+lib.usar('Base')
 block('Radier da transmissão',-.31,-2.23,6.36,2.04,G,-2.4,con,.035)
 for y in [-3.02,-2.28,-1.48]:
     for z in [-2.38,-2.15]:
@@ -475,7 +288,7 @@ for x in [-3.29,-2.7,-1.78,-.97,-.24,.53,1.31,2.32,2.67]:
     block('Travessa do skid',x,-2.24,.16,1.73,-2.13,BZ,iron)
     for y in [-3.036,-1.46]:
         bolt((x,y,BZ),Z,.033,True)
-C='Acionamento'
+lib.usar('Acionamento')
 cyl('Eixo do pinhão',(1.67,PY,PZ),.129,1.74,steel)
 for x in [1.31,2.32]:
     block('Calço do mancal',x,PY,.404,.746,BZ,-1.81,head)
@@ -547,7 +360,7 @@ for t in (-1,1):
         for k in (-1,1): bolt((x+k*.106,y+j*.096,-1.974),Z,.031,True)
 
 
-C='Guarda'
+lib.usar('Guarda')
 # Contorno comum da coroa e do pinhão com ombros tangentes.
 def guard_radius(a):
     d=abs(a-phi)
@@ -611,8 +424,7 @@ for y in [-.716,.716]:
         for j in (-1,1): bolt((x,y+j*.153,G+.19),Z,.03,True)
     block('Berço da guarda',1.805,y,.69,.15,-2.118,-2.082,iron)
 
-railpaint=mat('Guarda-corpo | amarelo industrial','E3A126',.15,.47,2)
-C='Plataforma'
+lib.usar('Plataforma')
 deck=-1.046
 def rail(a,b):
     rod('Corrimão',a,b,.023,railpaint)
@@ -681,7 +493,7 @@ for y in [2.55,3.55]:
     rail((-6.162,y,G+step+.55),(-6.162,y,G+step+1.10))
 
 # Identificação e ligação à entrada de cabos na fundação.
-C='Acionamento'
+lib.usar('Acionamento')
 def nameplate(x,y,z):
     box('Plaqueta de identificação',(x,y,z),(.272,.012,.127),steel,.003)
     box('Campo gravado',(x,y-.0066,z),(.224,.0013,.094),dark,.0003)
@@ -712,7 +524,7 @@ cyl('Bucha de piso',(x,-3.178,-2.347),.048,.106,iron,Z,8)
 cyl('Vedação de entrada',(x,-3.178,-2.396),.065,.008,rub,Z)
 
 # Central de lubrificação junto à alimentação.
-C='Lubrificação'
+lib.usar('Lubrificação')
 lx,ly=-4.59,-2.14
 block('Base do grupo de óleo',lx,ly,1.49,.976,G,G+.138,con,.018)
 block('Skid de óleo',lx,ly,1.37,.848,G+.138,G+.226,dark)
@@ -744,103 +556,60 @@ def oil(n,pts,r=.016):
         rod(n,a,b,r,steel)
     for p in pts[1:-1]:
         cyl('União de óleo',p,r*1.56,r*2.94,iron,Z,8)
-def stand(x,y,z,bottom=G):
-    if bottom==G:
-        block('Sapata de linha',x,y,.22,.196,G,G+.063,con)
-        bottom+=.063
-    block('Base de tubo',x,y,.142,.136,bottom,bottom+.02,iron)
-    block('Suporte de tubo',x,y,.042,.042,bottom+.02,z-.023,dark)
-    box('Abraçadeira',(x,y,z),(.055,.055,.05),iron)
 
-trunk=-3.467
-tz=-2.233
+# Canaleta de piso baixa com tampas de bordas inclinadas e ramais verticais
+# abraçados ao lado externo das bases. Não há postes no corredor.
+trunk=-3.33
+tz=G+.030
 tap=lx+.276
+def canal(a,b):
+    start,end=Vector(a),Vector(b)
+    delta=end-start
+    length=delta.length
+    section=[(-.101,0),(-.046,.061),(.046,.061),(.101,0),
+             (.090,0),(.041,.052),(-.041,.052),(-.090,0)]
+    v=[(x,y,z) for x in (-length/2,length/2) for y,z in section]
+    mesh('Canaleta de óleo',v,strip(8,2,False)+[list(range(8)),list(range(8,16))],
+         iron,(start+end)/2,.0016,Quaternion(Z,atan2(delta.y,delta.x)))
+    for j in range(max(1,math.ceil(length/.95))):
+        p=start.lerp(end,(j+.5)/math.ceil(length/.95))
+        box('Berço da tubulação',p+Z*.008,(.056,.056,.016),rub,.002)
 oil('Saída pressurizada',[(tap,ly-.125,-1.733),(tap,-2.704,-1.733),
                          (tap,-2.704,tz),(tap,trunk,tz),(3.5,trunk,tz)],.019)
-for x in [tap,-3.73,-2.45,-1.21,.06,1.31,2.32,3.5]:
-    stand(x,trunk,tz)
-for x in [-3.73,3.5]:
+canal((tap,-2.704,G),(tap,trunk+.064,G))
+canal((tap,trunk,G),(3.5,trunk,G))
+for x in (-3.73,3.5):
     tx=math.copysign(3.5,x)
-    oil('Lubrificação de munhão',[(x,trunk,tz),(x,-1.128,tz),(x,-1.128,.49),
+    oil('Lubrificação de munhão',[(x,trunk,tz),(x,-1.266,tz),(x,-1.266,G+.35),
+                                   (x,-1.128,G+.35),(x,-1.128,.49),
                                    (tx,-.94,.49),(tx,-.443,.49)])
-    stand(x,-2.24,tz)
+    canal((x,trunk+.071,G),(x,-1.306,G))
+    box('Abraçadeira na sapata',(x,-1.247,G+.15),(.058,.079,.055),iron)
     for z in [-1.972,-1.08]:
         box('Presilha de pedestal',(x,-1.075,z),(.064,.124,.065),iron)
     box('Presilha da caixa',(x,-.986,.016),(.055,.336,.06),iron)
     cyl('Conexão de óleo',(tx,-.511,.49),.032,.125,iron,Y,6)
 for x in (1.31,2.32):
     tx=x+(.136 if x>GX else -.136)
-    oil('Lubrificação do pinhão',[(tx,trunk,tz),(tx,trunk,-1.60),
-                                  (tx,-2.433,-1.60),(tx,-2.433,-1.067),
+    oil('Lubrificação do pinhão',[(tx,trunk,tz),(tx,trunk,BZ+.058),
+                                  (tx,-2.347,BZ+.058),(tx,-2.347,-1.067),
                                   (tx,PY,-1.067),(x,PY,-1.067),(x,PY,PZ+.30)],.014)
-    stand(x,-2.774,-1.60,BZ)
-    box('Travessa do tubo',((x+tx)/2,-2.774,-1.615),(.194,.053,.039),iron)
+    box('Presilha na base',(tx,-3.276,G+.21),(.063,.147,.048),iron)
+    for y in [-3.02,-2.42]:
+        block('Presilha sobre o skid',tx,y,.049,.064,-2.13,BZ+.077,iron)
+    box('Abraçadeira do mancal',(tx,-2.282,-1.798),(.058,.162,.053),iron)
     cyl('União roscada',(x,PY,PZ+.318),.026,.045,iron,Z,6)
 
-# Operador em EPI, 1,75 m incluindo capacete
-C='Fixo'
-orange=mat('Alta visibilidade','D66224',.04,.64)
-cloth=mat('Sarja','223449',.02,.77)
-skin=mat('Pele','935F4A',0,.62)
-H=Vector((4.02,-3.12,G))
-def person(n,p,rows,m):
-    v=[(dx+rx*cos(t*pi/12),dy+ry*sin(t*pi/12),z) for z,rx,ry,dx,dy in rows for t in range(24)]
-    mesh(n,v,strip(24,len(rows),False)+[list(range(24)),list(range(len(v)-24,len(v)))],m,H+Vector(p),.003)
-def section(n,p,rows,m):
-    person(n,p,[(z,a,b,0,0) for z,a,b in rows],m)
-section('Jaqueta',(0,0,0),[(.855,.15,.114),(.95,.17,.128),(1.05,.16,.115),(1.31,.202,.137),(1.394,.212,.103),(1.46,.084,.077)],orange)
-for h,w,d in [(1.024,.171,.123),(1.237,.20,.139)]:
-    section('Refletivo',(0,0,0),[(h,w,d),(h+.04,w+.004,d+.003)],zinc)
-for s in (-1,1):
-    x=.114*s
-    y=.062*s
-    person('Calça',(0,0,0),[(.12,.078,.083,x,y),(.29,.069,.074,x,y),(.48,.078,.09,x*.94,y-.018),(.52,.082,.095,x*.91,y),(.76,.093,.101,x*.77,y*.5),(.932,.084,.11,x*.69,0)],cloth)
-    box('Botina',H+Vector((x,y-.038,.068)),(.158,.274,.136),rub,.03)
-    person('Manga',(0,0,0),[(.863,.05,.054,.282*s,-.085),(.94,.065,.063,.275*s,-.058),(1.106,.071,.07,.25*s,.017),(1.324,.081,.089,.196*s,0),(1.392,.043,.061,.17*s,0)],orange)
-    section('Luva',(.282*s,-.094,0),[(.719,.027,.044),(.79,.051,.064),(.873,.046,.047)],dark)
-cyl('Pescoço',H+1.477*Z,.067,.115,skin,Z)
-section('Rosto',(0,0,0),[(1.494,.055,.078),(1.564,.088,.109),(1.644,.092,.106),(1.69,.057,.079)],skin)
-section('Óculos',(0,-.022,0),[(1.571,.091,.101),(1.616,.097,.099)],dark)
-section('Capacete',(0,0,0),[(1.636,.121,.146),(1.654,.123,.148),(1.661,.112,.123),(1.713,.093,.105),(1.744,.056,.067),(1.75,.036,.038)],white)
-
 def check_platform():
-    # BVH das malhas depois dos modificadores. AABB elimina pares distantes.
     graph=bpy.context.evaluated_depsgraph_get()
-    cache={}
-    def geometry(o):
-        if o not in cache:
-            ev=o.evaluated_get(graph)
-            v=[ev.matrix_world@p.co for p in ev.data.vertices]
-            cache[o]=(v,BVHTree.FromPolygons(v,[p.vertices[:] for p in ev.data.polygons]))
-        return cache[o]
     def group(k):
-        for o in bpy.data.collections[k].objects:
-            if o.type!='MESH': continue
-            v=[o.matrix_world@Vector(pt) for pt in o.bound_box]
-            yield o,[(min(a),max(a)) for a in zip(*v)]
+        for o in cols[k].objects:
+            if o.type=='MESH':
+                pts=[o.matrix_world@Vector(v) for v in o.bound_box]
+                yield o,[(min(a),max(a)) for a in zip(*pts)]
     platform=list(group('Plataforma'))
-    for k,required in [('Guarda',.05),('Girante',.1)]:
-        best=.65
-        pair=None
-        hits=[]
-        lower=1.
-        for o,b in group(k):
-            for obj,box in platform:
-                dist=sum(max(0,x-t,u-y)**2 for (x,y),(u,t) in zip(b,box))
-                lower=min(lower,dist)
-                if dist>best*best: continue
-                v,tr=geometry(o)
-                w,st=geometry(obj)
-                if not dist and tr.overlap(st): hits.append((o.name,obj.name))
-                for pts,target in [(v,st),(w,tr)]:
-                    for point in pts:
-                        d=target.find_nearest(point,best)[-1]
-                        if d is not None:
-                            best=d
-                            pair=(o.name,obj.name)
-        print('BVH avaliado Plataforma x',k,'| interseções',hits,'| distância amostrada mm',
-              round(1000*best,3),pair,'| limite inferior AABB mm',round(1000*lower**.5,3))
-        assert not hits and best>=required
+    assert lib.folga('Plataforma','Guarda')>=.05
+    assert lib.folga('Plataforma','Girante')>=.1
 
     # Prova conservadora para uma volta: rotação em X preserva a abscissa e
     # a distância ao eixo. Recorta a cabeça cônica nas duas cotas críticas.
@@ -873,21 +642,12 @@ def check_platform():
 def verify():
     check_platform()
     bpy.context.view_layer.update()
-    # Grafo de contato conservador, incluindo encaixes com folga pequena
+    result=lib.verificar(piso=G)
+    assert not result['sem_apoio'] and not result['abaixo']
     bounds=[]
     for o in objects:
         pts=[o.matrix_world@Vector(c) for c in o.bound_box]
         bounds.append(tuple((min(k),max(k)) for k in zip(*pts)))
-    seen={i for i,b in enumerate(bounds) if abs(b[2][0]-G)<.008}
-    todo=list(seen)
-    left=set(range(len(objects)))-seen
-    while todo:
-        a=bounds[todo.pop()]
-        match=[j for j in left if all(u<=w+.006 and v>=t-.006 for (u,v),(t,w) in zip(a,bounds[j]))]
-        todo.extend(match)
-        left.difference_update(match)
-    print('CONTATO AABB 6 mm | objetos',len(objects),'| sem caminho ao solo',len(left),[objects[j].name for j in left][:30])
-    print('Abaixo do piso (>2 mm)',[objects[i].name for i,b in enumerate(bounds) if b[2][0]<G-.002][:20])
     assert abs(sqrt(PY**2+PZ**2)-D)<1e-7
     def bvh(o,a):
         q=Quaternion(X,a)
@@ -962,9 +722,21 @@ def verify():
             if b>x-.13 and a<x+.13 and c<3.495 and d>2.605 and f>z+.003 and e<z+2.10:
                 obstacles.append(objects[i].name)
     print('Escada | obstáculos nos 2,10 m livres',obstacles)
-    assert not errors and not left and not obstacles
+    assert not errors and not obstacles
     print('Hierarquia OK | filhos',len(rot.children))
 verify()
-out=Path(__file__).resolve().parents[2]/'equipamentos'/'moinho.blend'
-out.parent.mkdir(exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True)
+
+# O deslocamento final só é aplicado às raízes, preservando o pivô do tambor.
+for o in scene.objects:
+    if not o.parent: o.location.z-=G
+lib.conexao('alimentacao',(-5.205,0,1.46-G),Z,.86,'sólidos')
+lib.conexao('underflow',(-4.58,0,1.46-G),Z,.325)
+lib.conexao('descarga_polpa',(4.742,0,-1.736-G),-Z,.396)
+lib.conexao('rejeito',(5.66,0,-G),X,.832,'sólidos')
+view=lib.close('a',(1.78,-1.84,-1.12-G),(.54,-1,.52),3.31,['Guarda'])
+view['luz']=(3.68,-3.16,.24-G)
+lib.close('b',(3.08,1.39,-.38-G),(.52,1,.72),5.7)
+lib.vazio('CAM_escala',(4.02,-3.12,0),'Referências')
+bpy.context.view_layer.update()
+assert abs(rot.matrix_world.translation.z+G)<1e-5
+lib.salvar(Path(__file__).resolve().parents[2]/'equipamentos'/'moinho.blend')
