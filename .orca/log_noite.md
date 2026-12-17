@@ -23,3 +23,8 @@
 - 01:10 Cota Codex acabou de novo (planta v04 parou; Codex 1 também vai parar). Orca retoma sozinho às 05:33. Regra: esperar, sem comprar/trocar agente. Arquivos em disco preservados.
 - 01:11 INCIDENTE: planta_v03.blend sobrescrito às 01:07 pelo worker v04 (script auxiliar). Restaurado do Git; cópia em .orca/quarentena/. Worker avisado.
 - 05:40 C r03 + amarelo aprovados (9e22bca, push). B r03 enviado a ctx_13c6cab21660.
+- 05:50 v04 base aprovada (9e3bdd4, push). Remontagem com C r03 em ctx_45c8121a8669. Tag v04 só após B/D r03.
+- 06:00 Gemini v04: 10 itens. Aceitos 1,2(bug confirmado no render 06),3,9; parciais 4,5,8. Adiados (escopo novo, decisao do usuario): 6 reagentes/ADR, 7 eletrica, 10 drenagem segregada, britador conico, detox. Spec .orca/v04_r2.md, enviar apos remontagem C.
+- 06:15 B r03 aprovado (pilha com tunel). D r03 enviado a ctx_27659e231dbc. CX de B passadas a v04.
+- ~06:20-11:40 cota do Codex esgotada de novo; workers retomaram ~11:40. Nada parado.
+- 11:55 D r03 aprovado. Todos os equipamentos r03 prontos. v04 r2 = montagem final. Etapa 3 aguardando OK do usuario (cota).
