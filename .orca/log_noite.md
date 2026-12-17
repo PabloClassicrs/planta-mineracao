@@ -37,3 +37,5 @@
 - 12:24 Antigravity/Opus: cota de terceiros esgotada (reset ~99h). Parados ctx_ecd19aa63d90/ctx_6f6b972a9a3a; reiniciados com antigravity gemini-4-carbon.
 - 12:35 v05 otimizada aprovada visualmente (1436 obj, 0 modif, 17M tris). Pedido: salvar comprimido <95MB (limite GitHub).
 - 16:13 Usuario decidiu: apagar plantas antigas (v01-v04, rascunhos, .blend1); v05 vira PLANTA_FUNCIONAL.blend apos compressao. Export Unreal e otimizacao encerrados a pedido do usuario.
+- 16:16 Copilot CLI nao instalado (nao instalar). Compressao -> Codex medium (cota volta 16:42).
+- 16:41 Usuario saiu; pediu modelo barato. Compressao -> codex gpt-5.6-luna low. Proximo: usuario baixa Unreal mais tarde.
