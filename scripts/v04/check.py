@@ -17,6 +17,8 @@ exec(source,ctx)
 result=ctx['verificar']()
 graph=bpy.context.evaluated_depsgraph_get()
 bounds={o:R._bounds(o,graph) for o in R._meshes()}
+groups['processo']=staged['Água de processo']
+layout['processo']=(228,0,.18)
 buckets={}
 for n,c in groups.items():
     obs=R._meshes(c)
@@ -36,7 +38,7 @@ for a,b in itertools.combinations(groups,2):
         hits=R.intersecoes(A,B)
         if hits:pairs[a+' / '+b]=hits
 result['intersecoes']=pairs
-result['abaixo_fora_de_civis_e_fosso']=[n for n in result['abaixo'] if not n.startswith('caixa_bombas_') and not any(c in bpy.data.objects[n].users_collection for c in (staged['Obras civis'],staged['Pátio']))]
+result['abaixo_fora_de_civis_e_fosso']=[n for n in result['abaixo'] if not n.startswith(('caixa_bombas_','pilha_')) and not any(c in bpy.data.objects[n].users_collection for c in (groups['CT04'],groups['Linha 07'],staged['Via do guindaste'],staged['Bacia CIL'])) and not any(c in bpy.data.objects[n].users_collection for c in (staged['Obras civis'],staged['Pátio']))]
 result['cx_mm']={}
 for i,row in enumerate(report['links'],1):
     a,b=row[:2]
@@ -67,5 +69,18 @@ for a,b in itertools.combinations(layout,2):
     result['circulacao_m'][a+' / '+b]=round(gap,4)
 result['seconds']=time.time()-t
 print('CHECK',result['seconds'],flush=True)
+assert len(result['cx_mm'])==22 and all(max(errors)<5 for errors in result['cx_mm'].values())
+result['calhas_mm']={}
+for key,item in report.get('retidos',{}).items():
+    fraction=key.split('.')[1]
+    walls=[o for o in groups['Calha '+fraction].objects if o.name.startswith('Guia '+fraction)]
+    assert len(walls)==2
+    endpoints=[]
+    for choose in (min,max):
+        face=[o.matrix_world@V((choose(v.co.x for v in o.data.vertices),0,0)) for o in walls]
+        endpoints.append((face[0]+face[1])/2)
+    markers=[ports[key],bpy.data.objects['CX_'+item['recipiente']]]
+    result['calhas_mm'][key]=[1000*(o.matrix_world.translation-e).length for o,e in zip(markers,endpoints)]
+(out/'fluxos.json').write_text(json.dumps(report,indent=2),encoding='utf8')
 (out/'verificacao.json').write_text(json.dumps(result,indent=2))
-assert len(result['cx_mm'])==20 and all(max(errors)<5 for errors in result['cx_mm'].values())
+assert all(max(err)<5 for err in result['calhas_mm'].values())

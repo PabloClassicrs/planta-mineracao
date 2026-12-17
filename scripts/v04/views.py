@@ -1,4 +1,4 @@
-﻿s=bpy.context.scene
+s=bpy.context.scene
 s.render.engine='CYCLES'
 s.cycles.samples=12
 s.cycles.max_bounces=4
@@ -25,13 +25,13 @@ light=bpy.data.objects.new('Sol',sun)
 s.collection.objects.link(light)
 light.rotation_euler=V((-5,8,-11)).to_track_quat('-Z','Y').to_euler()
 shots=[
-('01_isometrica_geral',(-100,-260,200),(106,1,1),234),
-('02_topo',(106,1,260),(106,1,0),252),
-('03_aerea_britagem',(-16,-46,36),(36,0,3),81),
-('04_aerea_moagem_ciclones',(127,-32,29),(104,3,3),40),
-('05_close_circuito_moagem',(118,-16,10),(105,1,4),0),
-('06_cil',(97,-20,19),(138,10,4),59),
-('07_espessador_barragem',(224,-47,40),(193,2,2),66),
+('01_isometrica_geral',(-65,-260,200),(132,3,1),283),
+('02_topo',(132,3,330),(132,3,0),307),
+('03_aerea_britagem',(-19,-57,52),(41,5,3),105),
+('04_aerea_moagem_ciclones',(153,-35,32),(123,4,6),53),
+('05_close_circuito_moagem',(139,-18,12.5),(123,1,4.5),0),
+('06_cil',(134,-30,23),(170,10,4),64),
+('07_espessador_barragem',(277,-64,53),(237,3,2),85),
 ('08_perspectiva_baixa',(-12,-10.8,1.7),(9,-.5,5.4),0)]
 cams=[]
 for name,eye,target,size in shots:
@@ -42,9 +42,7 @@ for name,eye,target,size in shots:
     cam.rotation_euler=(V(target)-V(eye)).to_track_quat('-Z','Y').to_euler()
     data.clip_end=900
     if size:data.type='ORTHO';data.ortho_scale=size
-    else:data.lens=20 if name.startswith('08') else 38
+    else:data.lens=20 if name.startswith('08') else 35
     cams.append(cam)
 s.camera=cams[0]
 exec((here/'render4.py').read_text('utf-8-sig'))
-
-
