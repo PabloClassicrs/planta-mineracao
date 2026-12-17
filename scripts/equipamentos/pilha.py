@@ -181,8 +181,8 @@ def galeria():
             for k in (-1,1): R.bolt((x,s*1.85+k*.066,z+.0275),Z,.014,True)
         for h in (.55,1.10):
             R.tubo('Defensa',(start,s*1.85,level(start)+h),(edge-.08,s*1.85,level(edge-.08)+h),.047,R.railpaint)
-        R.beam('Rodapé da defensa',(start,s*1.85,level(start)+.071),
-               (edge-.08,s*1.85,level(edge-.08)+.071),.019,.141,R.yellow)
+        R.beam('Rodapé da defensa',(start,s*1.85,level(start)+.075),
+               (edge-.08,s*1.85,level(edge-.08)+.075),.019,.150,R.yellow)
         R.usar('Parede frontal' if s<0 else 'Galeria')
         for z in (1.96,2.1): R.tubo('Eletroduto',(-2.28,s*1.655,z),(2.61,s*1.655,z),.046,R.zinc)
         for x in (-2.1,-.91,.28,1.47,2.56):

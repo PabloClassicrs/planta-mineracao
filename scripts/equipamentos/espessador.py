@@ -65,10 +65,10 @@ def water():
 
 def gate(x0,x1,y,z):
     a=V((x0,y,z))
-    cyl('Mola de retorno',a+.78*Z,.048,.54,R.head)
-    for h in (.52,1.04):
+    cyl('Mola de retorno',a+.825*Z,.048,.58,R.head)
+    for h in (.55,1.10):
         pipe('Portinhola',a+h*Z,(x1,y,z+h),.042,R.yellow)
-    pipe('Batente',(x1,y,z+.52),(x1,y,z+1.04),.042,R.yellow)
+    pipe('Batente',(x1,y,z+.55),(x1,y,z+1.10),.042,R.yellow)
 
 def wheel(p,r):
     R.tube('Volante',p,r-.017,r,.024,R.yellow,axis=Z)
@@ -251,18 +251,18 @@ def bridge():
         # A treliça frontal contorna a plataforma de manutenção central.
         spans=[(-9.2,-1.65,6),(1.65,9.2,6)] if s<0 else [(-10,9.2,14)]
         for a,b,n in spans:
-            R.perfil('Banzo superior',(a,y,5.94),(b,y,5.94),'H',.15,.155,.012,R.dark)
-            R.guarda_corpo((a,y,top),(b,y,top),1.02)
+            R.perfil('Banzo superior',(a,y,6.04),(b,y,6.04),'H',.15,.155,.012,R.dark)
+            R.guarda_corpo((a,y,top),(b,y,top),1.10)
             for i in range(n+1):
                 x=a+(b-a)*i/n
-                R.perfil('Montante',(x,y,4.8),(x,y,5.863),'H',.096,.096,.009,R.head)
+                R.perfil('Montante',(x,y,4.8),(x,y,5.963),'H',.096,.096,.009,R.head)
                 if i<n:
-                    R.perfil('Diagonal',(x,y,4.8 if i%2 else 5.86),(x+(b-a)/n,y,5.86 if i%2 else 4.8),'U',.085,.095,.008,R.gearbox)
+                    R.perfil('Diagonal',(x,y,4.8 if i%2 else 5.96),(x+(b-a)/n,y,5.96 if i%2 else 4.8),'U',.085,.095,.008,R.gearbox)
         end=9.2 if s>0 else 10
         R.grade((s*(end+.85)/2,0,top),end-.85,1.62)
         R.perfil('Travesseiro',(s*.79,-.77,4.68),(s*.79,.77,4.68),'I',.16,.24,.015,R.head)
         R.guarda_corpo((s*1.65,-.77,top),(s*1.65,-2.17,top))
-        R.perfil('Retorno de banzo',(s*1.65,-.77,5.94),(s*1.65,-2.17,5.94),'H',.15,.155,.012,R.dark)
+        R.perfil('Retorno de banzo',(s*1.65,-.77,6.04),(s*1.65,-2.17,6.04),'H',.15,.155,.012,R.dark)
     for x in range(-9,10):
         if x:
             R.perfil('Transversina',(x,-.685,4.735),(x,.685,4.735),'I',.087,.13,.01,R.dark)
@@ -270,10 +270,10 @@ def bridge():
     R.guarda_corpo((-1.65,-2.17,top),(1.65,-2.17,top))
     for x in (-1.59,0,1.59):
         R.perfil('Console',(x,-.77,4.714),(x,-2.2,4.714),'I',.155,.17,.014,R.dark)
-        R.perfil('Pórtico',(x,-2.17,4.8),(x,-2.17,5.86),'H',.10,.11,.01,R.head)
+        R.perfil('Pórtico',(x,-2.17,4.8),(x,-2.17,5.96),'H',.10,.11,.01,R.head)
         if x:
-            R.perfil('Diagonal central',(x,-2.17,4.8),(0,-2.17,5.86),'U',.09,.10,.009,R.head)
-    R.perfil('Banzo central',(-1.65,-2.17,5.94),(1.65,-2.17,5.94),'H',.15,.155,.012,R.dark)
+            R.perfil('Diagonal central',(x,-2.17,4.8),(0,-2.17,5.96),'U',.09,.10,.009,R.head)
+    R.perfil('Banzo central',(-1.65,-2.17,6.04),(1.65,-2.17,6.04),'H',.15,.155,.012,R.dark)
     for x in (-9.98,9.17):
         R.guarda_corpo((x,-.77,top),(x,.77,top))
     gate(-9.98,-9.2,-.77,top)

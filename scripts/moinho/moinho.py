@@ -814,6 +814,33 @@ drain([(-3.34,-1.33,G+.258),(-3.80,-1.33,G+.245),
 print('Retorno de piso | declive mínimo 2% | altura máxima 300 mm | abraçadeiras <= 1,5 m')
 
 
+# Guarda sobre consoles na face dos pedestais, fora das prumadas de óleo.
+lib.usar('Proteção dos pedestais')
+for s in (-1,1):
+    x=3.5*s
+    for j in (-1,1):
+        u=x+.433*j
+        block('Platina de console',u,-1.034,.128,.028,-1.31,-.942,iron)
+        for z in (-1.26,-1.0):
+            bolt((u,-1.048,z),-Y,.017,True)
+        beam('Console frontal',(u,-1.048,-.955),(u,-1.374,-.955),.082,.09,dark)
+        beam('Escora do console',(u,-1.048,-1.244),(u,-1.32,-.99),.05,.055,dark)
+        lib.guarda_corpo((u,-1.35,-.91),(u,-1.035,-.91))
+    lib.guarda_corpo((x-.433,-1.35,-.91),(x+.433,-1.35,-.91))
+
+# Travessas em balanço sobre a canaleta. Fixação nas almas do skid,
+# sem montantes avulsos na circulação ou no retorno por gravidade.
+lib.usar('Proteção do acionamento')
+for i in range(7):
+    x=-3.29+i*.99
+    block('Console do guarda-corpo',x,-3.38,.083,.55,-2.29,-2.19,dark)
+    block('Platina de montante',x,-3.60,.125,.11,-2.19,-2.17,iron)
+    for j in (-1,1): bolt((x+j*.044,-3.60,-2.17),Z,.012,True)
+lib.guarda_corpo((-3.29,-3.60,-2.17),(2.65,-3.60,-2.17),passo=1.0)
+for x in (-3.29,2.65):
+    lib.guarda_corpo((x,-3.60,-2.17),(x,-3.13,-2.17))
+    block('Pé terminal',x,-3.13,.085,.05,-2.19,-2.17,iron)
+
 def check_platform():
     graph=bpy.context.evaluated_depsgraph_get()
     def group(k):
@@ -859,7 +886,9 @@ def check_platform():
 def verify():
     check_platform()
     bpy.context.view_layer.update()
-    result=lib.verificar(piso=G)
+    result=lib.verificar([(g,c) for g in ('Proteção dos pedestais','Proteção do acionamento')
+                          for c in ('Girante','Guarda','Acionamento','Lubrificação')],piso=G)
+    assert not result['intersecoes']
     assert not result['sem_apoio'] and not result['abaixo']
     bounds=[]
     for o in objects:

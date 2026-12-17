@@ -69,10 +69,10 @@ def hydrofoil(z, angle):
 
 def gate(x0,x1,y,z):
     a=V((x0,y,z))
-    cyl('Mola de retorno',a+.78*Z,.048,.54,R.head)
-    for h in (.52,1.04):
+    cyl('Mola de retorno',a+.825*Z,.048,.58,R.head)
+    for h in (.55,1.10):
         pipe('Portinhola',a+h*Z,(x1,y,z+h),.042,R.yellow)
-    pipe('Batente',(x1,y,z+.52),(x1,y,z+1.04),.042,R.yellow)
+    pipe('Batente',(x1,y,z+.55),(x1,y,z+1.10),.042,R.yellow)
 
 def wheel(p,r):
     R.tube('Volante',p,r-.017,r,.024,R.yellow,axis=Z)

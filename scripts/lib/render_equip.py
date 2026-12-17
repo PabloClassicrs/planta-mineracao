@@ -173,10 +173,52 @@ def frame(direction,ortho=False,alvo=None,largura=None):
 
 views=[('01_geral',(.68,-1,.55)),('02_frente',(0,-1,0)),('03_lado',(1,0,0)),
        ('04_topo',(0,0,1)),('05_close_a',(.54,-1,.52)),('06_close_b',(.52,1,.72))]
+# Vista adicional exclusivamente em memória. O arquivo fonte permanece inteiro.
+if '--corte-cil' in args:
+    if source.stem!='tanque_cil':
+        raise ValueError('O corte requer tanque_cil.blend')
+    import bmesh
+    for key in ('Costado sul','Acesso','Chicanas frontais','Escala humana'):
+        col=bpy.data.collections.get(key)
+        if col: col.hide_render=True
+    # Recorte da lâmina no plano vertical central e seção translúcida da polpa.
+    skin=s.objects['Polpa em lixiviação']
+    bm=bmesh.new()
+    bm.from_mesh(skin.data)
+    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                          plane_co=(0,0,0),plane_no=(0,1,0),clear_inner=True,dist=.00001)
+    bm.to_mesh(skin.data)
+    bm.free()
+    tint=skin.data.materials[0].copy()
+    nodes=tint.node_tree.nodes
+    link=tint.node_tree.links.new
+    mix=nodes.new('ShaderNodeMixShader')
+    mix.inputs[0].default_value=.28
+    link(nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1])
+    link(nodes.get('Principled BSDF').outputs[0],mix.inputs[2])
+    link(mix.outputs[0],nodes.get('Material Output').inputs['Surface'])
+    section=bpy.data.meshes.new('Polpa em seção')
+    section.from_pydata([(x,0,z) for x,z in [(-2.974,.34),(2.974,.34),(2.974,6.982),(-2.974,6.982)]],[],[(0,1,2,3)])
+    section.materials.append(tint)
+    s.collection.objects.link(bpy.data.objects.new('Polpa em seção',section))
+    graph=bpy.context.evaluated_depsgraph_get()
+    def heights(prefix):
+        for o in s.objects:
+            if o.type=='MESH' and o.name.split('.')[0]==prefix:
+                obj=o.evaluated_get(graph)
+                for v in obj.data.vertices: yield (obj.matrix_world@v.co).z
+    floor_top=max(heights('Fundo'))
+    for part in ('Pá hidrofoil','Anel estabilizador','Árvore'):
+        bottom=min(heights(part))
+        print('CIL',part,'z mínimo',bottom,'fundo',floor_top,'folga (m)',bottom-floor_top)
+        assert bottom>floor_top
+    views=[('07_corte',(.10,-1,.155))]
 for name,direction in views:
     hidden={}
     rim.hide_render=True
-    if 'close' in name:
+    if name=='07_corte':
+        frame(direction,True,Vector((0,0,4.94)),19.7)
+    elif 'close' in name:
         marker=s.objects.get('CAM_'+name[3:])
         target=marker.matrix_world.translation if marker else center.copy()
         width=marker.get('largura_m',span*.65) if marker else span*.65

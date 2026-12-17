@@ -16,7 +16,7 @@ def radial(a):
     return V((cos(a), sin(a), 0))
 
 def finish():
-    test = R.verificar([('Passarela','Serviços flutuantes'),('Distribuição','Rejeitos'),('Passarela','Retorno na margem')])
+    test = R.verificar([('Passarela','Serviços flutuantes'),('Distribuição','Rejeitos'),('Passarela','Retorno na margem'),('Rodapé frontal','Serviços flutuantes'),('Rodapé frontal','Recalque de bordo')])
     print(test)
     assert not any(test.values())
     bpy.context.preferences.filepaths.save_version = 0
@@ -219,10 +219,10 @@ def reservoir():
 
 def gate(x0,x1,y,z):
     a=V((x0,y,z))
-    cyl('Mola de retorno',a+.78*Z,.048,.54,R.head)
-    for h in (.52,1.04):
+    cyl('Mola de retorno',a+.825*Z,.048,.58,R.head)
+    for h in (.55,1.10):
         pipe('Portinhola',a+h*Z,(x1,y,z+h),.042,R.yellow)
-    pipe('Batente',(x1,y,z+.52),(x1,y,z+1.04),.042,R.yellow)
+    pipe('Batente',(x1,y,z+.55),(x1,y,z+1.10),.042,R.yellow)
 
 def wheel(p,r):
     R.tube('Volante',p,r-.017,r,.024,R.yellow,axis=Z)
@@ -308,6 +308,19 @@ def pontoon():
         R.guarda_corpo(p+s*1.06*X-1.31*Y,p+s*1.06*X+1.31*Y)
     R.guarda_corpo(p-1.06*X+1.31*Y,p+1.06*X+1.31*Y)
     R.guarda_corpo((.13,-6.70,p.z),(1.31,-6.70,p.z),rodape=False)
+    # Chapa de 150 mm com recorte circular e 10,5 mm de folga no recalque.
+    R.usar('Rodapé frontal')
+    half=(.09**2-(.208-.15)**2)**.5
+    profile=[(.13,.15)]
+    for i in range(25):
+        u=half*(i/12-1)
+        profile.append((p.x+.263+u,.208-(.09**2-u*u)**.5))
+    profile.append((1.31,.15))
+    v=[(x,-6.70+y,p.z+z) for x,h in profile
+       for y,z in ((-.009,0),(.009,0),(.009,h),(-.009,h))]
+    ends=[(3,2,1,0),tuple(range(len(v)-4,len(v)))]
+    R.mesh('Rodapé da balsa',v,R.strip(4,len(profile),False)+ends,R.yellow,b=.002)
+    R.usar('Estação flutuante')
     gate(-.81,.13,-6.70,p.z)
     # Passarela com roletes no convés e eixo de articulação na margem.
     R.usar('Passarela')
@@ -343,6 +356,7 @@ def pontoon():
     flange('Tampa',p+.371*Z,Z,.2,.586,.04,R.steel,12,.018)
     motor(p+.391*Z,.79)
     a=p+.208*Z+.263*X
+    R.usar('Recalque de bordo')
     pipe('Saída tangencial',a-.23*X,a,.159,R.paint)
     pipe('Recalque',a,a-1.48*Y,.159,R.paint)
     for y in (.38,.68,.88,1.135,1.43):
@@ -354,6 +368,7 @@ def pontoon():
     wheel(b+.31*Z,.145)
     dial(a-.777*Y)
     box('Suporte',a-1.228*Y-.144*Z,(.14,.12,.13),R.head)
+    R.usar('Estação flutuante')
     b=p+.9*X+.92*Y
     flange('Pé de lança',b+.025*Z,Z,.11,.245,.05,R.head,8,.014)
     pipe('Davit',b,b+2.23*Z,.106,R.head)
@@ -364,7 +379,7 @@ def pontoon():
     # A linha sobe acompanhando o talude até a conexão original.
     last=a-1.48*Y
     cable=p+.305*X+.73*Z
-    for v in (p+.58*X+.73*Z,p+.58*X+.11*Z,p+.58*X-1.48*Y+.11*Z):
+    for v in (p+.58*X+.73*Z,p+.58*X+.20*Z,p+.58*X-1.48*Y+.20*Z):
         pipe('Cabo elétrico',cable,v,.038,R.rub)
         cable=v
     points=[(.53,-7.07,1.06),(.54,-7.29,.77),(.54,-7.93,.77),(.48,-8.18,.84),(.54,-9.12,1.271),(.54,-9.40,1.271)]

@@ -189,9 +189,67 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
                 edge=nodes.new('ShaderNodeMixRGB')
                 link(wear.outputs[0],edge.inputs[0])
                 link(mix.outputs[0],edge.inputs[1])
-                edge.inputs[2].default_value=(.74,.325,.008,1) if name=='Segurança' else (.24,.22,.19,1)
+                edge.inputs[2].default_value=(.84,.437,.001,1) if name=='Segurança' else (.24,.22,.19,1)
                 link(edge.outputs[0],p.inputs['Base Color'])
     return m
+
+def concreto_formas(m):
+    # Máscaras métricas no espaço da cena. A mesma junta altera a cor e o
+    # relevo, para preservar a leitura também num bake apenas de albedo.
+    tree=m.node_tree
+    nodes,link=tree.nodes,tree.links.new
+    if nodes.get('Juntas e formas'): return
+    p=nodes.get('Principled BSDF')
+    geo=nodes.new('ShaderNodeNewGeometry')
+    def math_op(op,a,b=0):
+        n=nodes.new('ShaderNodeMath')
+        n.operation=op
+        for i,v in enumerate((a,b)):
+            if isinstance(v,(float,int)): n.inputs[i].default_value=v
+            else: link(v,n.inputs[i])
+        return n.outputs[0]
+    def xyz(socket):
+        n=nodes.new('ShaderNodeSeparateXYZ')
+        link(socket,n.inputs[0])
+        return n.outputs
+    def mul(a,b): return math_op('MULTIPLY',a,b)
+    def add(a,b): return math_op('ADD',a,b)
+    def dist(v,step,shift):
+        u=math_op('FRACT',mul(add(v,shift),1/step))
+        return mul(step,math_op('MINIMUM',u,math_op('SUBTRACT',1,u)))
+    def mark(d,r):
+        n=nodes.new('ShaderNodeMapRange')
+        for i,v in enumerate((r*.46,r,1,0),1): n.inputs[i].default_value=v
+        link(d,n.inputs[0])
+        return n.outputs[0]
+    x,y,z=xyz(geo.outputs['Position'])
+    nx,ny,nz=xyz(geo.outputs['True Normal'])
+    flat=math_op('GREATER_THAN',math_op('ABSOLUTE',nz),.72)
+    wall=math_op('SUBTRACT',1,flat)
+    # Projetar no plano dominante. Não deixar juntas horizontais em toda a face.
+    side=math_op('GREATER_THAN',math_op('ABSOLUTE',nx),math_op('ABSOLUTE',ny))
+    u=add(mul(side,y),mul(math_op('SUBTRACT',1,side),x))
+    saw=mark(math_op('MINIMUM',dist(x,3.4,.24),dist(y,3.4,.31)),.009)
+    seam=mark(math_op('MINIMUM',dist(u,2.4,1.06),dist(z,1.2,.12)),.008)
+    a,b=dist(u,1.2,.46),dist(z,.6,-.18)
+    tie=mark(math_op('SQRT',add(mul(a,a),mul(b,b))),.025)
+    mask=add(mul(flat,saw),mul(wall,math_op('MAXIMUM',mul(.67,seam),tie)))
+    panel=add(math_op('FLOOR',mul(add(u,1.06),1/2.4)),mul(13,math_op('FLOOR',mul(add(z,.12),1/1.2))))
+    tone=mul(wall,mul(.135,math_op('FRACT',mul(7.3,math_op('SINE',panel)))))
+    tint=nodes.new('ShaderNodeMixRGB')
+    tint.name='Juntas e formas'
+    tint.blend_type='MULTIPLY'
+    tint.inputs[2].default_value=(.20,.19,.18,1)
+    link(add(tone,mul(.84,mask)),tint.inputs[0])
+    link(p.inputs['Base Color'].links[0].from_socket,tint.inputs[1])
+    link(tint.outputs[0],p.inputs['Base Color'])
+    bump=nodes.new('ShaderNodeBump')
+    bump.invert=True
+    bump.inputs['Distance'].default_value=.010
+    bump.inputs['Strength'].default_value=.84
+    link(mask,bump.inputs['Height'])
+    link(p.inputs['Normal'].links[0].from_socket,bump.inputs['Normal'])
+    link(bump.outputs[0],p.inputs['Normal'])
 
 def paleta():
     global paint, head, dark, steel, iron, zinc, rub, con, yellow, motor, white, bearing, gearbox, sheet, railpaint, pu, slurry, ore
@@ -204,7 +262,7 @@ def paleta():
     zinc=mat('Galvanizado','C5C8C6',.62,.55,36)
     rub=mat('Elastômero','23292F',.04,.68)
     con=mat('Concreto aparente','908D84',0,.86,88)
-    yellow=mat('Segurança','F2A900',.025,.5,8)
+    yellow=mat('Segurança','F5B800',0,.5,8)
     motor=mat('Motor | verde mineral','2D665F',.06,.43,6)
     white=mat('Marfim','E1E3DA',.06,.47)
     steel.node_tree.nodes.get('Principled BSDF').inputs['Anisotropic'].default_value=.25
@@ -219,6 +277,13 @@ def paleta():
     slurry=mat('Polpa | água turva','715A41',.05,.21,19)
     ore=mat('Minério | pilha','766254',.11,.81,26)
     materiais.update(paint=paint, head=head, dark=dark, steel=steel, iron=iron, zinc=zinc, rub=rub, con=con, yellow=yellow, motor=motor, white=white, bearing=bearing, gearbox=gearbox, sheet=sheet, railpaint=railpaint, pu=pu, slurry=slurry, ore=ore, gear_grease=gear_grease)
+    concreto_formas(con)
+    for m in set(materiais.values()):
+        m.diffuse_color=m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value
+    shader=yellow.node_tree.nodes.get('Principled BSDF')
+    print('Segurança | Base Color',tuple(shader.inputs['Base Color'].default_value),
+          'diffuse_color',tuple(yellow.diffuse_color),'Metallic',shader.inputs['Metallic'].default_value,
+          'Roughness',shader.inputs['Roughness'].default_value)
     return materiais
 
 def mesh(n,v,f,m,pos=(0,0,0),b=.004,q=None,key=None):
