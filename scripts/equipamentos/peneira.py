@@ -32,6 +32,8 @@ def spring(p, height, radius=.11, wire=.022, turns=6):
     p = V(p)
     for dz in (0, height-.03):
         C('Assento da mola', p+Z*(dz+.015), radius+wire+.025, .03, R.head)
+    for dz in (.0675,height-.0675):
+        C('Guia da mola',p+dz*Z,radius-wire-.015,.075,R.head)
     v, f = [], []
     count = turns*32
     for i in range(count+1):
@@ -57,43 +59,6 @@ def foot(x, y, top, width=.62):
         for j in sides:
             bolt((x+i*(width/2-.12), y+j*(width/2-.12), .37), Z,.032,True)
 
-
-def vibrator(x, y, z, s, pivot):
-    """Unidade de massa excêntrica transversal com tampa removível."""
-    p = V((x,y,z))
-    u = s*Y
-    B('Flange do excitador',p+.04*u,(.58,.08,.56),R.head,.02)
-    for i in sides:
-        for j in sides:
-            bolt(p+.08*u+X*(i*.233)+Z*(j*.226),u,.026,True)
-    T('Motor de vibração',p+.08*u,p+.39*u,.38,R.motor,.138,64)
-    for i in range(24):
-        a = 2*pi*i/24
-        B('Aleta',p+.235*u+Q(Y,a)@(Z*.199),(.012,.24,.02),R.motor,.002,Q(Y,a))
-    T('Flange',p+.39*u,p+.424*u,.468,R.bearing,.18,64)
-    T('Proteção do excêntrico',p+.424*u,p+.578*u,.386,R.yellow,.018,64)
-    C('Tampa',p+.586*u,.193,.016,R.yellow,u)
-    R.tube('Nervura da tampa',p+.598*u,.122,.141,.008,R.yellow,.0015,64,u)
-    C('Inspeção',p+.599*u,.05,.01,R.yellow,u)
-    bolt(p+.604*u,u,.023)
-    for i in range(6):
-        a = 2*pi*i/6
-        bolt(p+.594*u+.165*(X*cos(a)+Z*sin(a)),u,.012)
-    B('Caixa de bornes',p+.228*u+.239*Z,(.198,.167,.087),R.motor,.011)
-    B('Tampa de bornes',p+.228*u+.29*Z,(.213,.179,.015),R.head)
-    for i in sides:
-        for j in sides:
-            bolt(p+(.228+i*.061)*u+.2975*Z+.078*j*X,Z,.01)
-    for i in range(10):
-        a = 2*pi*i/10
-        bolt(p+.424*u+.214*(X*cos(a)+Z*sin(a)),u,.013)
-    rotor = R.vazio('Rotor vibrador '+str(s),p,'Girante')
-    rotor.parent = pivot
-    rotor.matrix_parent_inverse = pivot.matrix_basis.inverted()
-    R.usar('Girante',rotor)
-    C('Eixo',p+.29*u,.045,.4,R.steel,u)
-    C('Massa excêntrica',p+.5*u-.062*Z,.104,.085,R.iron,u)
-    R.usar('Vibrante',pivot)
 
 
 # As cotas dos decks são medidas em x=0, inclinação de 30%.
@@ -138,17 +103,24 @@ for s in sides:
             for j in sides:
                 bolt((x+i*.357,y+j*.18,h),Z,.023,True)
     H('Travessa de base',(-1.68,y,.525),(1.68,y,.525),'U',.14,.2,.013,R.dark)
-    H('Diagonal',(-1.68,y,1.71),(.6,y,.625),'I',.106,.14,.012,R.head)
+    H('Diagonal',(-1.68,y,1.71),(1.68,y,.59),'I',.106,.14,.012,R.head)
 
+    for x,h in [(-1.68,1.71),(1.68,.59)]:
+        B('Chapa de nó',(x,1.774*s,h),(.31,.018,.295),R.head)
+        for t in sides:
+            for k in sides: bolt((x+t*.105,1.783*s,h+k*.089),s*Y,.02,True)
+    H('Pórtico',(1.8*s,-1.53,.525),(1.8*s,1.53,.525),'H',.2,.2,.014)
+    H('Cruzeta traseira',(-1.8+.05*s,1.53*s,.55),(-1.8+.05*s,-1.53*s,1.54),'L',.09,.09,.009)
 vib = R.vazio('Caixa vibratória',(0,0,2.62),'Vibrante')
 R.usar('Vibrante',vib)
 for s in sides:
     y = s*1.35
     plate('Costado',[(a,y,z-m*a) for a,z in
           [(-2.5,1.94),(2.5,1.94),(2.5,3.17),(2.21,3.37),(-2.5,3.37)]],Y*s*.036,R.paint)
-    for z,end in ((1.97,2.49),(3.34,2.2)):
-        run('Dobra de bordo',-2.49,end,1.442*s,z,.112,.048,R.head)
-    for x in (-2.31,-1.31,-.57,.57,1.31,2.14):
+    run('Dobra superior',-2.49,2.2,1.442*s,3.34,.112,.048,R.head)
+    for a,b in [(-2.49,-2.22),(-1.38,1.38),(2.22,2.49)]:
+        run('Dobra inferior',a,b,1.442*s,1.97,.112,.048,R.head)
+    for x in (-2.31,-1.31,-.57,.57,1.31,2.29):
         B('Tala de reforço',(x,1.401*s,2.65-m*x),(.132,.03,1.24),R.head)
         B('Alma',(x,1.451*s,2.65-m*x),(.022,.07,1.217),R.head)
         for j in range(6):
@@ -157,7 +129,7 @@ for s in sides:
     for z in decks:
         for j in range(25):
             x = -2.4+.20*j
-            if min(abs(x-r) for r in (-2.31,-1.31,-.57,.57,1.31,2.14))>.085:
+            if abs(abs(x)-1.80)>.35 and abs(x)>.32 and min(abs(x-r) for r in (-2.31,-1.31,-.57,.57,1.31,2.29))>.085:
                 bolt((x,1.386*s,z-.113-m*x),Y*s,.023,True)
     for x in (-1.8,1.8):
         h = 1.86-m*x
@@ -169,7 +141,40 @@ for s in sides:
         for dx in (-.181,0,.181):
             for dz in (.28,.61):
                 bolt((x+dx,1.458*s,h+dz),s*Y,.024,True)
-    vibrator(0,1.386*s,2.62,s,vib)
+    u=s*Y
+    P=V((0,0,2.55))
+    R.tube('Flange do excitador',P+1.42*u,.106,.338,.068,R.head,axis=u)
+    for a,x,z in R.circle(12,.301): bolt(P+1.454*u+x*X+z*Z,u,.022,True)
+    R.tube('Capô de contrapeso',P+1.569*u,.255,.27,.232,R.yellow,axis=u)
+    R.tube('Tampa do excitador',P+1.692*u,.092,.27,.018,R.yellow,axis=u)
+    if s>0: C('Fecho do excitador',P+1.71*u,.102,.02,R.head,Y)
+    for a,x,z in R.circle(10,.239): bolt(P+1.701*u+x*X+z*Z,u,.014)
+R.tube('Tubo de torque',P,.104,.17,2.70,R.head,axis=Y)
+shaft=R.vazio('Excitador transversal',P,'Girante')
+shaft.parent=vib
+shaft.matrix_parent_inverse=vib.matrix_basis.inverted()
+R.usar('Girante',shaft)
+C('Árvore interna',P,.069,3.396,R.steel,Y)
+for s in sides:
+    C('Massa excêntrica',P+s*1.566*Y-.084*Z,.146,.129,R.iron,Y)
+C('Acoplamento flexível',P-1.78*Y,.072,.182,R.iron,Y)
+R.usar('Acionamento')
+foot(0,-2.285,2.193,.683)
+B('Mesa motriz',(0,-2.285,2.225),(.79,.872,.064),R.dark)
+for s in sides:
+    B('Sapata motriz',(.17*s,-2.285,2.311),(.142,.515,.108),R.motor)
+    for t in sides: bolt((.21*s,-2.285+.17*t,2.365),Z,.02,True)
+C('Motor estacionário',P-2.258*Y,.231,.68,R.motor,Y)
+for a,x,z in R.circle(28,.238):
+    B('Aleta de motor',P-2.258*Y+x*X+z*Z,(.028,.57,.013),R.motor,.002,Q(Y,-a))
+C('Defletor',P-2.674*Y,.245,.153,R.head,Y)
+C('Grade de admissão',P-2.757*Y,.201,.014,R.rub,Y)
+for i in range(-7,8):
+    h=sqrt(.20**2-(.025*i)**2)
+    T('Tela do motor',(i*.025,-2.77,2.55-h),(i*.025,-2.77,2.55+h),.009,R.iron)
+R.tube('Guarda de acoplamento',P-1.829*Y,.107,.139,.209,R.yellow,axis=Y)
+B('Bornes',(.17,-2.26,2.747),(.19,.243,.162),R.motor)
+R.usar('Vibrante',vib)
 
 for i,z in enumerate(decks):
     for j in range(10):
@@ -181,13 +186,37 @@ for i,z in enumerate(decks):
             screen('Módulo PU',x,(k-2.5)*.45,z,6 if i else 10,R.pu if i else R.rub)
     for j in range(7):
         run('Trilho de encaixe',-2.49,2.49,(j-3)*.44,z-.071,.055,.044,R.iron)
-    for k in range(1,10):
+    for s in sides:
+        run('Barra prensora',-2.49,2.49,s*1.294,z+.033,.077,.063,R.rub)
+        for a,b in ([(-2.49,-.18),(.18,2.49)] if i==0 else [(-2.49,2.49)]):
+            run('Revestimento do costado',a,b,s*1.338,z+.149,.024,.28,R.rub)
+        for j in range(10):
+            x=-2.25+.5*j
+            bolt((x,s*1.297,z+.066-m*x),q@Z,.018)
+        B('Régua de arremate',(2.48*s,0,z-.056-m*2.48*s),(.032,2.68,.105),R.head,.003,q)
+    for k in range(11):
         x = -2.5+k*.5
         for j in range(7):
             C('Pino de travamento',(x,(j-3)*.44,z-m*x),.019,.014,R.bearing,q@Z,16)
 
+# Furar ambos os costados para a árvore de sincronização.
+R.usar('Fixo')
+tool=C('Mandril',P,.104,3.4,R.iron,Y,80,0)
+for obj in list(R.cols['Vibrante'].objects):
+    if not obj.name.startswith('Costado'): continue
+    bpy.context.view_layer.objects.active=obj
+    mod=obj.modifiers.new('Passagem da árvore','BOOLEAN')
+    mod.object=tool
+    obj.modifiers.move(len(obj.modifiers)-1,0)
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+R.objects.remove(tool)
+bpy.data.objects.remove(tool,do_unlink=True)
+R.usar('Vibrante',vib)
 # Espelho e mesa de impacto na alimentação.
 run('Mesa de impacto',-3.15,-2.5,0,2.95,2.7,.076,R.head)
+for i in range(6):
+    run('Placa de impacto',-3.14,-2.51,(i-2.5)*.45,3.018,.441,.06,R.rub)
+    for x in (-3.045,-2.605): bolt((x,(i-2.5)*.45,3.049-m*x),q@Z,.017)
 B('Fechamento de entrada',(-3.17,0,4.197),(.055,2.78,.66),R.paint)
 B('Espelho traseiro',(-2.526,0,3.18),(.052,2.70,1.035),R.head)
 for s in sides:
@@ -198,43 +227,73 @@ for s in sides:
         x = -3.08+j*.126
         bolt((x,1.386*s,3.054-m*x),s*Y,.021)
 
-# Os dois retidos convergem na bica comum acima do coletor de finos.
-run('Bica de retidos',2.5,3.18,0,2.26,2.7,.063,R.head)
-for s in sides:
-    plate('Guia lateral',[(x,s*1.35,h-m*x) for x,h in
-          [(2.5,2.23),(3.18,2.23),(3.18,2.59),(2.5,3.17)]],s*.036*Y,R.paint)
-    for j in range(5):
-        x = 2.56+j*.134
-        bolt((x,1.386*s,2.33-m*x),s*Y,.018)
-run('Coletor de passante',-2.5,2.65,0,1.613,2.70,.065,R.sheet)
-for s in sides:
-    plate('Avental de finos',[(x,1.31*s,z-m*x) for x,z in
-          [(-2.49,1.646),(2.65,1.646),(2.65,1.872),(2.49,1.977),(-2.49,1.977)]],
-          .04*s*Y,R.head)
-    run('Cantoneira',-2.5,2.65,1.289*s,1.56,.116,.05,R.dark)
-B('Fecho inferior',(-2.48,0,2.54),(.04,2.62,.32),R.sheet)
+# Lábios escalonados e independentes para os dois cortes.
+for name,z,end in [('middlings',2.29,2.87),('oversize',2.95,3.46)]:
+    run('Bica '+name,2.50,end,0,z-.056,2.70,.064,R.head)
+    run('Desgaste '+name,2.50,end,0,z-.012,2.70,.024,R.iron)
+    for s in sides:
+        run('Guia '+name,2.50,end,s*1.366,z+.112,.032,.368,R.paint)
+        for j in range(4):
+            x=2.55+j*(end-2.60)/3
+            bolt((x,1.382*s,z+.075-m*x),s*Y,.017)
+    R.conexao(name,(end,0,z-m*end+.15),X,2*sqrt(2.70*.30/pi),'sólidos')
 
+# Funil fixo com flange de saída horizontal e boca paralela aos decks.
+R.usar('Coletor fixo')
+def ring(a,b,h,slope):
+    return [V((x,y,h-slope*x)) for x,y in [(-a,-b),(a,-b),(a,b),(-a,b)]]
+def transition(name,top,bottom,mat,t):
+    for i in range(4):
+        j=(i+1)%4
+        plate(name,[top[i],top[j],bottom[j],bottom[i]],(Y*-1,X,Y,-X)[i]*t,mat)
+rim=ring(2.45,1.304,1.73,m)
+transition('Coletor de finos',rim,ring(.475,.65,.739,0),R.sheet,.018)
+transition('Bocal de finos',ring(.475,.65,.739,0),ring(.475,.65,.65,0),R.head,.037)
+for s in sides:
+    run('Longarina do funil',-2.49,2.49,s*1.352,1.69,.072,.08,R.head)
+    for x in (-1.8,1.8):
+        H('Console fixo',(x,1.64*s,1.18-m*x),(x,1.355*s,1.18-m*x),'H',.093,.105,.009)
+        B('Apoio do funil',(x,1.353*s,1.434-m*x),(.101,.068,.445),R.head)
+R.usar('Vedação')
+transition('Saia de borracha',ring(2.45,1.35,1.955,m),rim,R.rub,.014)
+for s in sides:
+    run('Prensor da saia',-2.45,2.45,1.327*s,1.752,.024,.039,R.iron)
+
+# Acessos em dois níveis nos dois costados, com patamar livre junto ao motor.
 R.usar('Plataforma')
-for x in (-1.8,1.8):
-    for y in (2.23,2.97):
-        foot(x,y,1.69,.48)
-    H('Travessa',(x,2.12,1.75),(x,3.08,1.75),'I',.12,.12,.01,R.dark)
-for y in (2.2,3):
-    H('Longarina',(-2.27,y,1.886),(2.27,y,1.886),'U',.1,.152,.012,R.head)
-R.grade((0,2.6,2),4.54,.96)
-R.guarda_corpo((-2.24,3.05,2),(2.24,3.05,2))
-R.guarda_corpo((-2.24,2.15,2),(-2.24,3.0,2))
-R.guarda_corpo((-2.19,2.15,2),(2.24,2.15,2))
-R.escada((3.86,2.60,0),(2.27,2.60,2),.90,10)
-
+for y in (2.85,-3.38):
+    for a,b,z in [(-2.55,-.57,2.72),(.55,2.27,2.)]:
+        for x in (a+.27,b-.27):
+            for k in sides: foot(x,y+k*.371,z-.31,.457)
+            H('Travessa',(x,y-.48,z-.25),(x,y+.48,z-.25),'I',.12,.12,.01)
+        for k in sides:
+            H('Longarina',(a,y+k*.40,z-.114),(b,y+k*.40,z-.114),'U',.10,.152,.012)
+            R.guarda_corpo((a,y+k*.45,z),(b,y+k*.45,z))
+        R.grade(((a+b)/2,y,z),b-a,.96)
+    R.guarda_corpo((-2.55,y-.45,2.72),(-2.55,y+.45,2.72))
+    R.escada((.55,y,2.),(-.57,y,2.72),.9,4)
+    R.escada((5.15,y,.138),(2.27,y,2.),.9,11)
+    B('Sapata da escada',(5.12,y,.057),(.43,1.18,.114),R.con)
+    for k in sides:
+        B('Chapa de pé',(5.1,y+k*.45,.126),(.219,.173,.024),R.dark)
+        for t in sides: bolt((5.1+t*.076,y+k*.45,.138),Z,.016,True)
 R.conexao('entrada',(-2.825,0,4.525),Z,2*sqrt(.65*2.7/pi),'sólidos')
-R.conexao('oversize',(3.18,0,1.519),X,2*sqrt(2.7*.30/pi),'sólidos')
-R.conexao('undersize',(2.65,0,.939),X,2*sqrt(2.62*.18/pi),'sólidos')
-R.close('a',(-.96,-1.54,2.63),(.49,-1,.31),3.86)
+R.conexao('undersize',(0,0,.65),-Z,2*sqrt(.95*1.30/pi),'sólidos')
+R.close('a',(-.96,-1.54,2.63),(.21,-1,.47),3.86,ocultar=["Plataforma"])
 R.close('b',(1.79,-.49,2.21),(1,-.34,.76),3.15)
 R.vazio('CAM_escala',(3.19,-1.87,0),'Referências')
 
-test = R.verificar([('Vibrante','Plataforma'),('Girante','Base'),
+# A dobra e os consoles pertencem ao mesmo conjunto vibrante.
+for name,prefix in [('Bordos',('Dobra inferior',)),('Consoles',('Espelho','Nervura do console','Suporte suspenso'))]:
+    group=R.colecao(name)
+    for o in R.cols['Vibrante'].objects:
+        if o.name.startswith(prefix): group.objects.link(o)
+assert R.folga('Bordos','Consoles')>.005
+for name in ('Bordos','Consoles'):
+    bpy.data.collections.remove(R.cols.pop(name))
+assert R.folga('Acionamento','Vibrante')>.009
+test = R.verificar([('Vibrante','Acionamento'),('Girante','Acionamento'),('Coletor fixo','Vibrante'),
+                   ('Acionamento','Plataforma'),('Coletor fixo','Plataforma'),('Vibrante','Plataforma'),('Girante','Base'),
                    ('Girante','Plataforma'),('Girante','Vibrante')])
 assert not any(test.values()), test
 bounds = [o.matrix_world @ V(c) for o in R.objects if o.type == 'MESH' for c in o.bound_box]

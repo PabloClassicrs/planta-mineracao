@@ -32,6 +32,8 @@ def spring(p, height, radius=.11, wire=.022, turns=6):
     p = V(p)
     for dz in (0, height-.03):
         C('Assento da mola', p+Z*(dz+.015), radius+wire+.025, .03, R.head)
+    for dz in (.0675,height-.0675):
+        C('Guia da mola',p+dz*Z,radius-wire-.015,.075,R.head)
     v, f = [], []
     count = turns*32
     for i in range(count+1):
@@ -58,7 +60,7 @@ def foot(x, y, top, width=.62):
             bolt((x+i*(width/2-.12), y+j*(width/2-.12), .37), Z,.032,True)
 
 
-def vibrator(x, y, z, s, pivot):
+def vibrator(x, y, z, s, pivot, k):
     """Unidade de massa excêntrica transversal com tampa removível."""
     p = V((x,y,z))
     u = s*Y
@@ -87,7 +89,8 @@ def vibrator(x, y, z, s, pivot):
     for i in range(10):
         a = 2*pi*i/10
         bolt(p+.424*u+.214*(X*cos(a)+Z*sin(a)),u,.013)
-    rotor = R.vazio('Rotor vibrador '+str(s),p,'Girante')
+    rotor = R.vazio('Rotor vibrador '+str((s,k)),p,'Girante')
+    rotor['sentido']=k
     rotor.parent = pivot
     rotor.matrix_parent_inverse = pivot.matrix_basis.inverted()
     R.usar('Girante',rotor)
@@ -109,8 +112,10 @@ for s in sides:
     H('Longarina',(-2.345,2.215*s,4.15),(2.345,2.215*s,4.15),'H',.26,.30,.018,R.head)
     for t in sides:
         # Duas diagonais em V deixam o corredor de descarga livre.
-        H('Mão francesa',(2.02*t,2.15*s,1.6),(.46*t,2.15*s,4),'H',.14,.15,.012,R.dark)
+        H('Mão francesa',(2.15*t,2.15*s,1.6),(.46*t,2.15*s,4),'H',.14,.15,.012,R.dark)
         H('Mão francesa',(2.15*s,2.02*t,2.24),(2.15*s,.74*t,4),'H',.14,.15,.012,R.dark)
+        B('Chapa de nó',(2.055*t,2.293*s,1.67),(.36,.016,.36),R.head)
+        for k in sides: bolt((2.15*t,2.301*s,1.67+.09*k),s*Y,.02)
         for h in (1.6,2.24):
             B('Colar de ligação',(2.15*t,2.15*s,h),(.27,.27,.24),R.head)
     H('Trava inferior',(-2.03,2.15*s,.76),(2.03,2.15*s,.76),'U',.14,.23,.014,R.dark)
@@ -144,29 +149,54 @@ for side in range(4):
               q@(Y*.026),R.head)
     for z in (1.82,2.65,3.5,4.32,5.17):
         a = .73+slope*(z-1.8)
-        B('Cinta perimetral',face(0,z,.115),(.16,2*a+.23,.045),R.head,.005,q)
-    B('Aro superior',q@V((2.58,0,5.22)),(.17,5.16,.04),R.dark,.005,q)
-    for i in range(-7,8):
-        bolt(q@V((2.622,.33*i,5.24)),Z,.026,True)
-
+        B('Cinta perimetral',face(0,z,.092 if z==1.82 else .115),(.128 if z==1.82 else .16,2*a+.23,.045),R.head,.005,q)
+    B('Aro superior',q@V((2.58,0,5.22)),(.17,5.33 if side%2==0 else 4.99,.04),R.dark,.005,q)
+    if side:
+        # Três abas inclinadas. A borda +X permanece livre para a carga.
+        plate('Guarda-pedras',[q@V((r,t*r,z)) for r,t,z in
+              [(2.61,-1,5.24),(2.61,1,5.24),(2.80,1,6.19),(2.80,-1,6.19)]],q@(.022*X),R.paint)
+        B('Arremate da aba',q@V((2.811,0,6.19)),(.08,5.62,.065),R.head,.007,q)
+        for i in range(-2,3):
+            R.beam('Nervura da aba',q@V((2.65,i*1.21,5.24)),q@V((2.846,i*1.21,6.18)),.062,.065,R.head)
 R.usar('Grelha')
 for x in (-1.3,0,1.3):
     H('Porta-trilhos',(x,-2.51,5.13),(x,2.51,5.13),'I',.14,.22,.015,R.dark)
-for i in range(-10,11):
-    y = i*.233
-    H('Trilho grizzly',(-2.56,y,5.307),(2.56,y,5.307),'I',.105,.134,.018,R.iron)
-    B('Cabeça de trilho',(0,y,5.387),(5.12,.08,.026),R.steel,.008)
+for i in range(8):
+    y = (i-3.5)*.66
+    plate('Barra trapezoidal',[(-2.56,y+dy,z) for dy,z in
+          [(-.04,5.24),(.04,5.24),(.07,5.50),(-.07,5.50)]],5.12*X,R.iron,.009)
+    B('Capa de desgaste',(0,y,5.51),(5.12,.14,.02),R.steel)
     for s in sides:
-        bolt((s*2.524,y,5.4),Z,.019)
+        for t in sides:
+            B('Grampo de trilho',(s*2.525,y+t*.072,5.274),(.12,.058,.068),R.head)
+            bolt((s*2.525,y+t*.101,5.274),Y*t,.019,True)
+
 R.usar('Fixo')
+pitch = radians(6)
+drop = sin(pitch)/cos(pitch)
+for s in sides:
+    plate('Saia flexível',[(x,s*.745,z) for x,z in
+          [(-.76,1.325),(.76,1.183),(.76,1.54),(-.76,1.54)]],s*.026*Y,R.rub)
+    B('Barra prensora',(0,s*.785,1.51),(1.51,.028,.064),R.iron)
+    for i in range(7): bolt((-.69+i*.23,s*.799,1.51),s*Y,.016)
+    H('Guia da comporta',(.814,s*.717,1.259),(.814,s*.717,1.807),'U',.076,.089,.009,R.iron)
+B('Saia traseira',(-.751,0,1.436),(.026,1.491,.225),R.rub)
+B('Prensor traseiro',(-.78,0,1.51),(.035,1.51,.069),R.iron)
+for i in range(7): bolt((-.7975,-.69+i*.23,1.51),-X,.016)
+B('Comporta de garganta',(.812,0,1.536),(.036,1.42,.422),R.gearbox)
+B('Faca de desgaste',(.841,0,1.342),(.026,1.34,.074),R.iron)
+for s in sides:
+    for j in range(4): bolt((.859,.717*s,1.32+j*.122),X,.019,True)
+
 for s in sides:
     B('Saia da boca',(0,.749*s,1.64),(1.46,.038,.32),R.head)
     B('Aba da boca',(s*.749,0,1.64),(.038,1.536,.32),R.head)
     for x in (-.96,2.15):
-        y = 1.103*s
-        foot(x,y,.69,.53)
-        B('Berço de mola',(x,y,.72),(.39,.4,.06),R.dark)
-        spring((x,y,.75),.44,.122,.026)
+        y = 1.18*s
+        dz = -x*drop
+        foot(x,y,.69+dz,.53)
+        B('Berço de mola',(x,y,.72+dz),(.39,.4,.06),R.dark)
+        spring((x,y,.75+dz),.44,.122,.026)
 
 tray = R.vazio('Alimentador vibratório',(.95,0,1.15),'Vibrante')
 R.usar('Vibrante',tray)
@@ -176,24 +206,43 @@ B('Espelho traseiro',(-1.195,0,1.415),(.05,1.76,.51),R.paint)
 for s in sides:
     plate('Lateral do alimentador',[(x,.89*s,z) for x,z in
           [(-1.22,1.03),(3.1,1.03),(3.1,1.36),(2.5,1.67),(-1.22,1.67)]],s*Y*.046,R.paint)
-    B('Borda',(.64,.945*s,1.69),(3.72,.115,.04),R.head)
+    B('Borda',(.64,.963*s,1.69),(3.72,.078,.04),R.head)
     B('Longarina do cocho',(.94,.94*s,1.015),(4.32,.108,.045),R.head)
     for i in range(15):
         bolt((-1.12+i*.29,.936*s,1.11),Y*s,.02,True)
+    # Consoles horizontais, independentemente do ângulo do cocho.
     for x in (-.96,2.15):
-        B('Mesa superior',(x,1.125*s,1.22),(.42,.378,.06),R.head)
+        dz = -x*drop
+        R.usar('Consoles',tray)
+        B('Mesa superior',(x,1.169*s,1.22+dz),(.42,.466,.06),R.head)
         for dx in (-.165,.165):
-            plate('Orelha de apoio',[(x+dx,s*y,z) for y,z in [(.936,1.25),(1.299,1.25),(.936,1.609)]],X*.025,R.head)
-    vibrator(.57,.936*s,1.35,s,tray)
+            plate('Orelha de apoio',[(x+dx,s*y,z+dz) for y,z in [(.936,1.25),(1.378,1.25),(.936,1.609)]],X*.025,R.head)
+    R.usar('Vibrante',tray)
+    # Dois eixos por lado, linha de centros inclinada 40° no referencial do piso.
+    for k in sides:
+        x=.53+k*.39*cos(radians(34))
+        z=1.29-k*.39*sin(radians(34))
+        vibrator(x,.936*s,z,s,tray,k)
+B('Travessa de excitação',(.53,0,.956),(.96,1.91,.149),R.head)
+# Rotação rígida do conjunto, mantendo as mesas horizontais.
+tilt=Q(Y,pitch)
+origin=V((0,0,1.16))
+for o in list(tray.children):
+    if o.users_collection[0].name=='Consoles': continue
+    o.location=origin+tilt@(o.location-origin)
+    rotation=o.matrix_basis.to_quaternion()
+    o.rotation_mode='QUATERNION'
+    o.rotation_quaternion=tilt@rotation
 
-R.conexao('entrada',(0,0,5.4),Z,10/sqrt(pi),'sólidos')
-R.conexao('saida',(3.1,0,1.26),X,2*sqrt(1.78*.20/pi),'sólidos')
+
+R.conexao('entrada',(0,0,5.52),Z,10/sqrt(pi),'sólidos')
+R.conexao('saida',(3.1*cos(pitch),0,1.26-3.1*sin(pitch)),tilt@X,2*sqrt(1.78*.20/pi),'sólidos')
 R.close('a',(.86,-1.05,1.29),(.48,-1,.32),3.62)
 R.close('b',(1.52,-1.52,4.44),(.75,-1,1.25),3.85)
 R.vazio('CAM_escala',(3.33,-2.24,0),'Referências')
 
 test = R.verificar([('Vibrante','Funil'),('Vibrante','Base'),
-                   ('Girante','Fixo'),('Girante','Vibrante')])
+                   ('Vibrante','Fixo'),('Girante','Base'),('Girante','Fixo'),('Girante','Vibrante')])
 assert not any(test.values()), test
 bounds = [o.matrix_world @ V(c) for o in R.objects if o.type == 'MESH' for c in o.bound_box]
 print('Limites XYZ', [(round(min(p[k] for p in bounds),4),round(max(p[k] for p in bounds),4)) for k in range(3)])
