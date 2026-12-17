@@ -1,0 +1,15 @@
+MOINHO r05 — aplicar a revisão independente docs/REVISAO_GEMINI.md (leia o arquivo inteiro). Projeto D:\Projetos\planta-mineracao, nesta pasta. Não faça git commit. Outro worker Codex está no Grupo D usando scripts/lib em paralelo: em scripts/lib/realista.py você pode mudar VALORES de materiais e adicionar funções/materiais, mas NÃO mude assinaturas nem remova nada (API v1 congelada). Edite também scripts/moinho/moinho.py. Renders: scripts/lib/render_equip.py -- equipamentos/moinho.blend renders/r05.
+
+Decisão do coordenador sobre os 10 itens:
+1. ACEITO: protetores bipartidos nos dois acoplamentos, tampa cega na ponta livre do eixo do pinhão, acionamento auxiliar (inching drive) pequeno no eixo de entrada do redutor, ventoinha/trocador de resfriamento no redutor. Redutor mais alongado (2 estágios) se couber sem colisão.
+2. ACEITO: remover a linha de graxa em balanço; tubos de retorno de óleo por gravidade com caimento e visor; tubos do pinhão rentes com abraçadeiras; caixa de spray de graxa na guarda da coroa e dreno no ponto baixo da guarda.
+3. ACEITO SIMPLIFICADO: troque funil + curva 90° por bica de alimentação inclinada (~50°) revestida, com porta de inspeção e bocal lateral para água/underflow, montada sobre carrinho com 4 rodas em 2 trilhos no piso. Mantenha CX_alimentacao e CX_retorno_underflow na bica.
+4. ACEITO: malha de parafusos de revestimento densa e uniforme no casco (28 por anel, ~10 anéis), omitindo só os que colidem com a boca de visita/flange da coroa; 2 anéis de parafusos nas cabeças cônicas entre as nervuras.
+5. ACEITO (vale para a lib inteira): Metallic das TINTAS 0,04–0,08 com coat leve; variação de roughness em todos os materiais; bump corrigido; gradiente de sujeira do concreto até o topo dos pedestais; novo material gear_grease (escuro, flancos polidos) na coroa e pinhão; amarelo segurança unificado (#D99B1E envelhecido) — guarda da coroa, protetores e guarda-corpos com o MESMO amarelo.
+6. ACEITO: contraventamento das pernas da caixa de descarga; trocar bocal horizontal de seixos por calha fechada inclinada 45° para baixo até uma caçamba no piso; linha de água de lavagem do trommel com válvula.
+7. ACEITO: chumbadores nas placas dos mancais e no skid, chapas de fechamento nas pontas das vigas, enrijecedores, graute.
+8. REJEITADO a engrenagem helicoidal e a mudança de posição da coroa (dentes retos são comuns; não mexa no engrenamento validado). ACEITO só a caixa do mancal do munhão com linha de bipartição visível, cárter inferior, visor de nível, caixa RTD e olhais.
+9. ACEITO: boca de visita oval com colar curvo, prisioneiros e olhal (sem alças de gaveta); segundo prensa-cabo fechado com tampão ou eletroduto; olhais no motor.
+10. ACEITO: cantos da canaleta fechados; patamares dos mancais com ≥1,0 m livre e tela na face voltada ao girante; sapata de concreto no pé da escada.
+
+Rode todas as verificações (incluindo engrenamento 49 poses, folgas girante/guarda/plataforma) e entregue com worker_done: arquivos, verificação, tempo, e lista do que não conseguiu.

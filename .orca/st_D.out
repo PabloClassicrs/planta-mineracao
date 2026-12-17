@@ -1,0 +1,2 @@
+dispatchId=ctx_f649681eb1e8 taskId=task_930021db506f runId=run_7efeb5aa594c state=ready agent=codex model=gpt-6.3-astra effort=medium mode=structured terminal=structworker_d0c672da-08c2-4140-9fc7-7a4bc778f444 workspace=86c9e2bd-a2fa-4ed1-85ac-f0bc9a6da041::D:\Projetos\planta-mineracao keptOpen=true
+Next: Orca wakes you when workers report; end your turn when you're done.

@@ -1,0 +1,2 @@
+delivery=follow_up followUpOf=ctx_9924b0371c73 dispatchId=ctx_8a1ea0b5573e taskId=task_8c466b718447 runId=run_7efeb5aa594c state=ready terminal=structworker_04c9763e-ab4c-48ad-9518-5a4101952302 workspace=86c9e2bd-a2fa-4ed1-85ac-f0bc9a6da041::D:\Projetos\planta-mineracao
+Next: Orca wakes you when workers report; end your turn when you're done.
