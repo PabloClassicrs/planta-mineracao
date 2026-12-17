@@ -106,7 +106,7 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
         link(geo.outputs['Position'],tex_noise.inputs[0])
         link(tex_noise.outputs[0],clouds.inputs[i])
     roughness=nodes.new('ShaderNodeMapRange')
-    delta=.12 if metal==.55 else .14
+    delta=.05 if name=='Segurança' else (.12 if metal==.55 else .14)
     for i,val in enumerate((.29,.71,max(.04,rough-delta),min(1,rough+delta)),1):
         roughness.inputs[i].default_value=val
     link(clouds.outputs[0],roughness.inputs[0])
@@ -141,8 +141,8 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
             height=nodes.new('ShaderNodeMapRange')
             height.inputs[1].default_value=0
             height.inputs[2].default_value=.9 if grain==88 else 1.7
-            height.inputs[3].default_value=.36
-            height.inputs[4].default_value=.026
+            height.inputs[3].default_value=0 if name=='Segurança' else .36
+            height.inputs[4].default_value=0 if name=='Segurança' else .026
             link(sep.outputs['Z'],height.inputs[0])
             dirt=nodes.new('ShaderNodeMath')
             dirt.operation='MULTIPLY'
@@ -183,13 +183,13 @@ def mat(name,color,metal=.4,rough=.44,grain=0):
                     link(add.outputs[0],dirt.inputs[0])
             if grain in (4,8):
                 wear=nodes.new('ShaderNodeValToRGB')
-                wear.color_ramp.elements[0].position=.519 if grain==8 else .536
-                wear.color_ramp.elements[1].position=.597 if grain==8 else .66
+                wear.color_ramp.elements[0].position=.55 if name=='Segurança' else (.519 if grain==8 else .536)
+                wear.color_ramp.elements[1].position=.68 if name=='Segurança' else (.597 if grain==8 else .66)
                 link(geo.outputs['Pointiness'],wear.inputs[0])
                 edge=nodes.new('ShaderNodeMixRGB')
                 link(wear.outputs[0],edge.inputs[0])
                 link(mix.outputs[0],edge.inputs[1])
-                edge.inputs[2].default_value=(.24,.22,.19,1)
+                edge.inputs[2].default_value=(.74,.325,.008,1) if name=='Segurança' else (.24,.22,.19,1)
                 link(edge.outputs[0],p.inputs['Base Color'])
     return m
 
@@ -204,7 +204,7 @@ def paleta():
     zinc=mat('Galvanizado','C5C8C6',.62,.55,36)
     rub=mat('Elastômero','23292F',.04,.68)
     con=mat('Concreto aparente','908D84',0,.86,88)
-    yellow=mat('Segurança','D99B1E',.06,.55,8)
+    yellow=mat('Segurança','F2A900',.025,.5,8)
     motor=mat('Motor | verde mineral','2D665F',.06,.43,6)
     white=mat('Marfim','E1E3DA',.06,.47)
     steel.node_tree.nodes.get('Principled BSDF').inputs['Anisotropic'].default_value=.25
