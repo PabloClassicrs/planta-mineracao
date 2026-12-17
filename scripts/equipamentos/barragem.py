@@ -16,7 +16,7 @@ def radial(a):
     return V((cos(a), sin(a), 0))
 
 def finish():
-    test = R.verificar()
+    test = R.verificar([('Passarela','Serviços flutuantes'),('Distribuição','Rejeitos'),('Passarela','Retorno na margem')])
     print(test)
     assert not any(test.values())
     bpy.context.preferences.filepaths.save_version = 0
@@ -216,6 +216,26 @@ def reservoir():
                 f.append((k-nx-1,k-nx,k,k-1))
     R.mesh('Praia de deposição',v,f,sand,b=0)
 
+
+def gate(x0,x1,y,z):
+    a=V((x0,y,z))
+    cyl('Mola de retorno',a+.78*Z,.048,.54,R.head)
+    for h in (.52,1.04):
+        pipe('Portinhola',a+h*Z,(x1,y,z+h),.042,R.yellow)
+    pipe('Batente',(x1,y,z+.52),(x1,y,z+1.04),.042,R.yellow)
+
+def wheel(p,r):
+    R.tube('Volante',p,r-.017,r,.024,R.yellow,axis=Z)
+    for d in (X,Y):
+        pipe('Raio',p-r*d,p+r*d,.014,R.yellow)
+
+
+def dial(p):
+    pipe('Tomada',p,p+.26*Z,.026,R.zinc)
+    cyl('Manômetro',p+.26*Z,.074,.059,R.head,Y)
+    cyl('Mostrador',p+.26*Z-.031*Y,.064,.007,R.white,Y)
+    pipe('Agulha',p+.26*Z-.036*Y,p+.30*Z-.036*Y+.02*X,.008,R.dark)
+
 def header():
     R.usar('Distribuição')
     p = V((0,9.26,1.52))
@@ -229,21 +249,44 @@ def header():
         box('Berço',a-.252*Z,(.31,.39,.264),R.con)
         R.tube('Abraçadeira',a,.12,.132,.078,R.zinc,axis=X)
         for s in [-1,1]:
-            R.parafuso(a+s*.151*Y-.12*Z,Z,.019,.06)
+            box('Orelha',a+s*.148*Y-.102*Z,(.081,.086,.036),R.zinc)
+            box('Nervura da sela',a+s*.113*Y-.066*Z,(.078,.04,.065),R.zinc)
+            R.parafuso(a+s*.151*Y-.084*Z,-Z,.019,.076)
     for x in [-2.25,-.75,.75,2.25]:
         a=p+x*X
-        pipe('Ramificação',a,a-.83*Y,.132,R.rub)
-        for t in [.305,.443]:
+        cyl('Tê de distribuição',a,.14,.31,R.rub,X)
+        pipe('Derivação',a,a-.72*Y,.132,R.rub)
+        for t in (.162,.305,.50):
             flange('União',a-t*Y,Y,.132,.239,.026,R.steel,6,.015)
-        b=a-.374*Y
-        cyl('Borboleta',b,.096,.114,R.paint,Y)
-        pipe('Haste',b,b+.207*Z,.051,R.head)
-        pipe('Alavanca',b+.207*Z,b+.207*Z+.31*X,.038,R.yellow)
-        d=V((0,-.91,-.4146))
-        b=a-.83*Y
-        cyl('Joelho',b,.074,.138,R.rub,X)
-        pipe('Spigot',b,b+.842*d,.132,R.rub,.012)
-        flange('Ponta',b+.793*d,d,.132,.157,.045,R.yellow)
+        b=a-.4025*Y
+        cyl('Válvula mangote',b,.122,.169,R.head,Y)
+        box('Castelo',b+.17*Z,(.16,.128,.20),R.paint)
+        pipe('Fuso',b+.27*Z,b+.39*Z,.03,R.steel)
+        wheel(b+.39*Z,.128)
+        box('Ancoragem de borda',a+.113*Y-.318*Z,(.27,.25,.132),R.con)
+        R.perfil('Braço de borda',a+.20*Y-.21*Z,a-.72*Y-.21*Z,'U',.12,.084,.009,R.dark)
+        for t in (-1,1):
+            R.parafuso(a+.132*Y-.252*Z+t*.045*X,-Z,.018,.062)
+        R.perfil('Console de borda',a-.623*Y-.166*Z,a-.78*Y-.10*Z,'U',.073,.074,.008,R.iron)
+        R.tube('Cinta de ramal',a-.704*Y,.066,.078,.05,R.zinc,axis=Y)
+        b=a-.72*Y
+        for j in range(1,13):
+            t=.47*j/12
+            c=a-(.72+.26*sin(t))*Y-.26*(1-cos(t))*Z
+            pipe('Curva de PEAD',b,c,.132,R.rub)
+            b=c
+        end=V((x,7.06,1.094))
+        for j in range(16):
+            t=(j+1)/16
+            c=V((x,8.54-.26*sin(.47),1.52-.26*(1-cos(.47)))).lerp(end,t)-.034*sin(pi*t)*Z
+            pipe('Spigot flexível',b,c,.132,R.rub,.012)
+            if j in (1,14):
+                flange('Cinta de mangote',c,c-b,.132,.158,.039,R.zinc)
+            b=c
+    dial(p+2.54*X)
+    a=p+2.8*X
+    pipe('Purga',a,a+.31*Z,.055,R.zinc)
+    cyl('Ventosa',a+.32*Z,.069,.16,R.paint)
 
 def pontoon():
     R.usar('Estação flutuante')
@@ -264,39 +307,115 @@ def pontoon():
         R.grade(p+s*.73*X,.76,.70)
         R.guarda_corpo(p+s*1.06*X-1.31*Y,p+s*1.06*X+1.31*Y)
     R.guarda_corpo(p-1.06*X+1.31*Y,p+1.06*X+1.31*Y)
-    for s in [-1,1]:
-        R.guarda_corpo(p+s*.39*X-1.31*Y,p+s*1.06*X-1.31*Y)
+    R.guarda_corpo((.13,-6.70,p.z),(1.31,-6.70,p.z),rodape=False)
+    gate(-.81,.13,-6.70,p.z)
+    # Passarela com roletes no convés e eixo de articulação na margem.
+    R.usar('Passarela')
+    box('Encontro',(-.34,-9.39,1.164),(1.20,.32,.056),R.con)
+    cyl('Articulação',(-.34,-9.38,1.205),.059,1.16,R.head,X)
+    for x in (-.81,.13):
+        a=V((x,-9.38,1.262))
+        b=V((x,-6.70,p.z+.055))
+        R.guarda_corpo(a,b)
+        R.perfil('Viga de passarela',a-.094*Z,b-.094*Z,'U',.092,.112,.011,R.dark)
+        cyl('Pino',a-.058*Z,.036,.16,R.steel,X)
+        cyl('Rolete',b-.085*Z,.048,.13,R.iron,X)
+    for j in range(40):
+        t=(j+.5)/40
+        box('Piso drenante',(-.34,-9.38+2.68*t,1.243+.066*t),(.97,.061,.038),R.zinc,.003)
+    R.usar('Estação flutuante')
+    orange=R.mat('Laranja de resgate','F4490C',.02,.52,5)
+    a=p-.53*X+1.266*Y+.744*Z
+    R.tube('Boia salva-vidas',a,.21,.32,.098,orange,.026,axis=Y)
+    for i in range(4):
+        d=Q(Y,i*pi/2) @ X
+        box('Faixa refletiva',a+.265*d,(.116,.104,.071),R.white,.01,Q(Y,i*pi/2))
     box('Mesa',p+.034*Z,(.82,.86,.068),R.head)
-    cyl('Sucção',p-.36*Z,.119,.72,R.iron)
-    cyl('Voluta',p+.209*Z,.267,.285,R.paint,bevel=.035)
+    pipe('Coluna vertical',p-.65*Z,p+.08*Z,.204,R.iron)
+    # Perfil baixo para a lâmina de 168 mm sobre o revestimento.
+    a=V((p.x,p.y,.563))
+    for i in range(48):
+        cyl('Barra de crivo',a+.235*radial(i*tau/48),.007,.051,R.zinc)
+    for h in (.531,.591):
+        cyl('Aro de crivo',(p.x,p.y,h),.247,.014,R.zinc)
+    cyl('Voluta submersa',(p.x,p.y,.63),.209,.068,R.paint,bevel=.014)
+    cyl('Cabeçote de descarga',p+.209*Z,.267,.285,R.paint,bevel=.035)
     flange('Tampa',p+.371*Z,Z,.2,.586,.04,R.steel,12,.018)
     motor(p+.391*Z,.79)
-    a=p+.208*Z
+    a=p+.208*Z+.263*X
+    pipe('Saída tangencial',a-.23*X,a,.159,R.paint)
     pipe('Recalque',a,a-1.48*Y,.159,R.paint)
-    flange('Acoplamento',a-1.43*Y,Y,.159,.266,.047,R.steel,8,.016)
-    box('Suporte',p-1.17*Y+.067*Z,(.14,.14,.134),R.head)
-    # Mangote em segmentos curtos acompanhando a flecha entre balsa e margem.
+    for y in (.38,.68,.88,1.135,1.43):
+        flange('Acoplamento',a-y*Y,Y,.159,.266,.047,R.steel,8,.016)
+    cyl('Retenção',a-.53*Y,.128,.257,R.head,Y)
+    b=a-1.008*Y
+    cyl('Registro',b,.115,.209,R.head,Y)
+    pipe('Haste',b,b+.31*Z,.042,R.zinc)
+    wheel(b+.31*Z,.145)
+    dial(a-.777*Y)
+    box('Suporte',a-1.228*Y-.144*Z,(.14,.12,.13),R.head)
+    b=p+.9*X+.92*Y
+    flange('Pé de lança',b+.025*Z,Z,.11,.245,.05,R.head,8,.014)
+    pipe('Davit',b,b+2.23*Z,.106,R.head)
+    pipe('Lança',b+2.23*Z,p+2.23*Z,.094,R.head)
+    pipe('Diagonal',b+1.73*Z,p+2.23*Z+.31*(X+Y),.054,R.head)
+    R.tube('Olhal',p+2.157*Z,.047,.068,.028,R.yellow,axis=Y)
+    R.usar('Serviços flutuantes')
+    # A linha sobe acompanhando o talude até a conexão original.
     last=a-1.48*Y
-    for j in range(1,33):
-        t=j/32
-        end=a-(1.48+2.53*t)*Y-(.21*t+.444*sin(pi*t))*Z
+    cable=p+.305*X+.73*Z
+    for v in (p+.58*X+.73*Z,p+.58*X+.11*Z,p+.58*X-1.48*Y+.11*Z):
+        pipe('Cabo elétrico',cable,v,.038,R.rub)
+        cable=v
+    points=[(.53,-7.07,1.06),(.54,-7.29,.77),(.54,-7.93,.77),(.48,-8.18,.84),(.54,-9.12,1.271),(.54,-9.40,1.271)]
+    for i,v in enumerate(points):
+        end=V(v)
         pipe('Mangote',last,end,.159,R.rub)
-        if j%4==0:
-            cyl('Cinta inox',end,.084,.031,R.zinc,end-last)
-        last=end
-    box('Apoio de margem',last-.1075*Z,(.44,.32,.055),R.con)
-    cyl('Curva',last,.091,.17,R.rub,Z)
-    pipe('Retorno',last,last+3.09*X,.159,R.rub,.013)
-    for x in [1.15,2.87]:
-        box('Apoio',last+x*X-.1075*Z,(.24,.31,.055),R.con)
-    flange('Retorno flangeado',last+3.07*X,X,.159,.271,.04,R.steel,8,.018)
-    R.conexao('agua_recuperada',last+3.09*X,X,.133,'água')
-    for s in [-1,1]:
+        cyl('União flexível',end,.086,.121,R.rub,end-last,bevel=.016)
+        w=end+.345*X+(.164 if i>=4 else -.051)*Z
+        pipe('Alimentação elétrica',cable,w,.038,R.rub)
+        if i==2:
+            for j in range(3):
+                c=last-(.103+.211*j)*Y
+                for offset,r in ((0,.155),(.345,.096)):
+                    d=c+offset*X-(.051 if offset else 0)*Z
+                    R.tube('Flutuador PEAD',d,.08 if not offset else .019,r,.177,R.yellow,.015,axis=Y)
+                    R.tube('Cinta inox',d,r,r+.004,.023,R.zinc,axis=Y)
+        cable,last=w,end
+    box('Apoio de margem',last-.1075*Z,(.30,.32,.055),R.con)
+    R.usar('Retorno na margem')
+    pipe('Retorno',last,last+2.80*X,.159,R.rub,.013)
+    for x in (.86,2.58):
+        b=last+x*X
+        box('Apoio',b-.1075*Z,(.24,.31,.055),R.con)
+        R.tube('Abraçadeira U',b,.08,.092,.05,R.zinc,axis=X)
+        for t in (-1,1):
+            pipe('Grampo',b+t*.086*Y,b+t*.086*Y-.118*Z,.013,R.zinc)
+    flange('Retorno flangeado',last+2.78*X,X,.159,.271,.04,R.steel,8,.018)
+    R.conexao('agua_recuperada',last+2.80*X,X,.133,'água')
+    R.usar('Serviços flutuantes')
+    b=V((1.16,-9.91,1.136))
+    box('Base elétrica',b+.048*Z,(.51,.42,.096),R.con)
+    R.perfil('Pedestal',b+.096*Z,b+.59*Z,'H',.125,.14,.011,R.dark)
+    box('Painel local',b+1.03*Z,(.58,.34,.88),R.gearbox,.021)
+    box('Porta',b+1.03*Z-.18*Y,(.55,.026,.843),R.head)
+    box('IHM',b+1.22*Z-.198*Y,(.34,.015,.21),R.dark)
+    cyl('Emergência',b+.93*Z-.216*Y,.057,.064,orange,Y)
+    pipe('Eletroduto',cable,b+.205*Z,.042,R.rub)
+    for s in (-1,1):
         a=V((4.25*s,-5.39,1.136))
         cyl('Cabeço',a+.12*Z,.067,.24,R.yellow)
         cyl('Colar',a+.24*Z,.098,.034,R.dark)
-        for t in [-1,1]:
-            pipe('Amarra',p+s*1.06*X+t*1.31*Y+.09*Z,a+.19*Z,.018,R.iron)
+        for t in (-1,1):
+            b=p+s*1.093*X+t*1.25*Y-.166*Z
+            R.tube('Olhal de amarra',b,.036,.063,.08,R.iron,axis=Y)
+            b+=s*.05*X
+            v=a+.19*Z
+            for i in range(12):
+                u=i/12
+                w=(i+1)/12
+                pipe('Amarra',b.lerp(v,u)-.061*sin(pi*u)*Z,b.lerp(v,w)-.061*sin(pi*w)*Z,.018,R.iron)
+            cyl('Esticador',b.lerp(v,.88)-.022*Z,.037,.29,R.zinc,v-b)
 
 if __name__=='__main__':
     R.reset()
@@ -304,6 +423,6 @@ if __name__=='__main__':
     header()
     pontoon()
     R.vazio('CAM_escala',(5.18,-4.46,1.136),'Referências')
-    R.close('a',(.25,-5.39,1.44),(.58,-1,.72),6.8)
-    R.close('b',(6.03,-3.2,.77),(.55,-1,1.15),8.3)
+    R.close('a',(.25,-7.16,1.31),(.84,-.65,.80),8.65)
+    R.close('b',(-.22,8.67,1.34),(.32,-1,.72),8.65)
     finish()
