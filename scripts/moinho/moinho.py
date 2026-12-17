@@ -737,28 +737,81 @@ for x,y in [(tap,trunk),(-3.73,trunk),(3.5,trunk),(tap,-2.704),(-3.73,-1.266),(3
 glass=lib.mat('Visor âmbar','AF752E',0,.14)
 glass.node_tree.nodes.get('Principled BSDF').inputs['Transmission Weight'].default_value=.58
 
-def drain(points,r):
-    for a,b in zip(points,points[1:]):
-        assert a[2]-b[2]>=.02*math.hypot(a[0]-b[0],a[1]-b[1])
-        rod('Retorno por gravidade',a,b,r,iron)
-    for p in points[1:-1]: cyl('Curva de retorno',p,r*1.18,r*2.1,iron,Z,12)
-    a,b=map(Vector,points[:2])
-    center=a.lerp(b,.68)
-    cyl('Visor de fluxo',center,r*1.42,.12,steel,b-a)
-    cyl('Janela do visor',center+X*r*1.35,r*.81,.018,glass,X)
+# O tanque começa a 226 mm do piso. A linha longa chega abaixo dessa
+# cota, por isso a recuperação é bombeada só após a caixa coletora.
+rx,ry0=-4.56,-2.81
+block('Caixa coletora de retorno',rx,ry0,.40,.35,G,G+.236,sheet,.014)
+block('Tampa da coleta',rx,ry0,.415,.36,G+.236,G+.255,head)
+cyl('Bomba de recuperação',(rx,ry0,G+.336),.098,.165,motor,Z)
+cyl('União da bomba',(rx,ry0,G+.433),.061,.05,iron,Z,8)
+oil('Recalque ao tanque',[(rx,ry0,G+.452),(rx,ry0,G+.66),(rx,-2.49,G+.66)],.027)
+for t in (-1,1):
+    for j in (-1,1): bolt((rx+t*.164,ry0+j*.138,G+.255),Z,.014)
 
-# Coletor de retorno em declive na borda externa do skid.
+def drain(points,r,low=False):
+    # Uma abraçadeira em cada extremidade de trecho e passo máximo 1,5 m.
+    for a,b in zip(points,points[1:]):
+        a,b=Vector(a),Vector(b)
+        length=(b-a).length
+        assert a.z-b.z>=.02*math.hypot(a.x-b.x,a.y-b.y)
+        rod('Retorno por gravidade',a,b,r,iron)
+        if low:
+            assert b.z-G>r+.008 and a.z-G+r+.008<=.30
+        if length<.34: continue
+        count=math.ceil((length-.26)/1.5)
+        for j in range(count+1):
+            p=a.lerp(b,(.13+(length-.26)*j/count)/length)
+            tube('Abraçadeira de retorno',p,r,r+.007,.042,steel,N=24,axis=b-a)
+            if low:
+                # Presilhas diagonais na borda da canaleta, sem montantes no piso.
+                if p.y< -3.45 and p.x>=tap:
+                    anchor=(p.x,trunk-.039,G+.053)
+                elif p.x>3:
+                    anchor=(3.46,p.y,G+.053)
+                elif p.x< -4.4:
+                    anchor=(tap,p.y if p.y>trunk else trunk,G+.053)
+                elif p.y> -1.40:
+                    anchor=(p.x,-1.22,p.z)
+                elif p.x< -3.7:
+                    anchor=(-3.73,p.y,G+.053)
+                else:
+                    anchor=(p.x,-3.25,p.z)
+                beam('Console da canaleta',anchor,p,.043,.022,dark)
+            elif abs(a.z-b.z)>.34:
+                face=-1.02 if abs(p.x)>3 else -3.25
+                if abs(p.x)>3 and p.z<G+.30: face=-1.22
+                if abs(p.x)<3 and p.z>G+.35: face=-3.115
+                box('Fixação lateral',(p.x,(p.y+face)/2,p.z),(.04,abs(p.y-face),.038),dark)
+            elif abs(p.x)<3 and p.y< -2.45:
+                block('Berço no skid',p.x,p.y,.045,.046,BZ,p.z-r,iron)
+    for p in points[1:-1]: cyl('Curva de retorno',p,r*1.18,r*2.1,iron,Z,12)
+    if not low:
+        a,b=map(Vector,points[:2])
+        center=a.lerp(b,.56)
+        cyl('Visor de fluxo',center,r*1.42,.12,steel,b-a)
+        cyl('Janela do visor',center+X*r*1.35,r*.81,.018,glass,X)
+
+# Percurso junto à canaleta de alimentação, com derivações na face do radier.
+edge=-3.49
+grade=.0202
+def level(x):
+    return G+.266-grade*(3.31-x+abs(edge+1.33))
+join=level(3.31)
+end=level(rx)
+drain([(3.31,-.71,-.51),(3.31,-1.15,-.58),(3.31,-1.15,G+.39),
+       (3.31,-1.33,G+.31),(3.31,-1.33,G+.266)],.024)
+drain([(3.31,-1.33,G+.266),(3.31,edge,join),(rx,edge,end),
+       (rx,ry0-.17,end-grade*(ry0-.17-edge))],.024,True)
 for x in (1.31,2.32):
-    drain([(x,PY-.205,-1.607),(x,-2.40,-1.619),(x,-3.49,-1.697+.022*x)],.028)
-drain([(2.32,-3.49,-1.697+.022*2.32),(-4.16,-3.49,-1.697-.022*4.16),
-       (-4.16,-2.37,-1.87),(-4.16,-2.37,-1.95)],.033)
-drain([(3.31,-.71,-.51),(3.31,-1.14,-.58),(3.31,-1.14,-1.39),
-       (3.31,-3.62,-1.46),(-4.54,-3.62,-1.68),(-4.54,-2.38,-1.79),(-4.54,-2.38,-1.95)],.054)
-drain([(-3.34,-.71,-.51),(-3.34,-1.14,-.58),(-3.34,-1.14,-1.44),
-       (-4.38,-1.14,-1.62),(-4.38,-1.91,-1.78),(-4.38,-1.91,-1.95)],.054)
-for x in (-3.1,-1.4,.35,2.2):
-    block('Suporte de retorno',x,-3.56,.075,.24,G,-1.68+.022*x,dark)
-    block('Sela do coletor',x,-3.62,.072,.06,-1.69+.022*x,-1.58+.028*x,iron)
+    h=level(x)
+    drain([(x,PY-.205,-1.607),(x,-2.376,-1.626),(x,-2.376,BZ+.129),
+           (x,-3.302,BZ+.10),(x,-3.302,h+.012)],.021)
+    drain([(x,-3.302,h+.012),(x,edge,h)],.021,True)
+drain([(-3.34,-.71,-.51),(-3.34,-1.15,-.58),(-3.34,-1.15,G+.39),
+       (-3.34,-1.33,G+.31),(-3.34,-1.33,G+.258)],.026)
+drain([(-3.34,-1.33,G+.258),(-3.80,-1.33,G+.245),
+       (-3.80,-2.92,G+.191),(rx+.19,-2.92,G+.169)],.026,True)
+print('Retorno de piso | declive mínimo 2% | altura máxima 300 mm | abraçadeiras <= 1,5 m')
 
 
 def check_platform():
