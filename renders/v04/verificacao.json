@@ -1,0 +1,7220 @@
+{
+  "sem_apoio": [],
+  "abaixo": [
+    "Funda\u00e7\u00e3o moinho",
+    "Funda\u00e7\u00e3o ciclones",
+    "Funda\u00e7\u00e3o espessador",
+    "Funda\u00e7\u00e3o moega",
+    "Radier",
+    "Funda\u00e7\u00e3o pilha",
+    "Funda\u00e7\u00e3o britador",
+    "Funda\u00e7\u00e3o CIL1",
+    "Funda\u00e7\u00e3o CIL2",
+    "Funda\u00e7\u00e3o CIL3",
+    "Funda\u00e7\u00e3o CIL4",
+    "Funda\u00e7\u00e3o CIL5",
+    "Funda\u00e7\u00e3o CIL6",
+    "caixa_bombas_3 Parede lateral.001",
+    "caixa_bombas_63 Prote\u00e7\u00e3o bipartida",
+    "caixa_bombas_64 Nervura",
+    "caixa_bombas_65 Nervura.001",
+    "caixa_bombas_66 Aba de fechamento",
+    "caixa_bombas_67 Aba de fechamento.001",
+    "caixa_bombas_68 Arruela.274",
+    "caixa_bombas_69 Cabe\u00e7a sextavada.137",
+    "caixa_bombas_70 Haste.138",
+    "caixa_bombas_71 Arruela.275",
+    "caixa_bombas_72 Porca.137",
+    "caixa_bombas_73 Ponta de prisioneiro.137",
+    "caixa_bombas_74 Arruela.276",
+    "caixa_bombas_75 Cabe\u00e7a sextavada.138",
+    "caixa_bombas_76 Haste.139",
+    "caixa_bombas_77 Arruela.277",
+    "caixa_bombas_78 Porca.138",
+    "caixa_bombas_79 Ponta de prisioneiro.138",
+    "caixa_bombas_80 Arruela.278",
+    "caixa_bombas_81 Cabe\u00e7a sextavada.139",
+    "caixa_bombas_82 Haste.140",
+    "caixa_bombas_83 Arruela.279",
+    "caixa_bombas_84 Porca.139",
+    "caixa_bombas_85 Ponta de prisioneiro.139",
+    "caixa_bombas_86 Aba de fechamento.002",
+    "caixa_bombas_87 Aba de fechamento.003",
+    "caixa_bombas_88 Arruela.280",
+    "caixa_bombas_89 Cabe\u00e7a sextavada.140",
+    "caixa_bombas_90 Haste.141",
+    "caixa_bombas_91 Arruela.281",
+    "caixa_bombas_92 Porca.140",
+    "caixa_bombas_93 Ponta de prisioneiro.140",
+    "caixa_bombas_94 Arruela.282",
+    "caixa_bombas_95 Cabe\u00e7a sextavada.141",
+    "caixa_bombas_96 Haste.142",
+    "caixa_bombas_97 Arruela.283",
+    "caixa_bombas_98 Porca.141",
+    "caixa_bombas_99 Ponta de prisioneiro.141",
+    "caixa_bombas_100 Arruela.284",
+    "caixa_bombas_101 Cabe\u00e7a sextavada.142",
+    "caixa_bombas_102 Haste.143",
+    "caixa_bombas_103 Arruela.285",
+    "caixa_bombas_104 Porca.142",
+    "caixa_bombas_105 Ponta de prisioneiro.142",
+    "caixa_bombas_106 Friso",
+    "caixa_bombas_107 Friso.001",
+    "caixa_bombas_108 Friso.002",
+    "caixa_bombas_109 Friso.003",
+    "caixa_bombas_110 Friso.004",
+    "caixa_bombas_111 Friso.005",
+    "caixa_bombas_112 Friso.006",
+    "caixa_bombas_113 P\u00e9 da guarda",
+    "caixa_bombas_114 Apoio da guarda",
+    "caixa_bombas_115 Ponte",
+    "caixa_bombas_116 P\u00e9 da guarda.001",
+    "caixa_bombas_117 Apoio da guarda.001",
+    "caixa_bombas_118 Ponte.001",
+    "caixa_bombas_119 Prote\u00e7\u00e3o bipartida.001",
+    "caixa_bombas_120 Nervura.002",
+    "caixa_bombas_121 Nervura.003",
+    "caixa_bombas_122 Aba de fechamento.004",
+    "caixa_bombas_123 Aba de fechamento.005",
+    "caixa_bombas_124 Arruela.558",
+    "caixa_bombas_125 Cabe\u00e7a sextavada.279",
+    "caixa_bombas_126 Haste.282",
+    "caixa_bombas_127 Arruela.559",
+    "caixa_bombas_128 Porca.279",
+    "caixa_bombas_129 Ponta de prisioneiro.279",
+    "caixa_bombas_130 Arruela.560",
+    "caixa_bombas_131 Cabe\u00e7a sextavada.280",
+    "caixa_bombas_132 Haste.283",
+    "caixa_bombas_133 Arruela.561",
+    "caixa_bombas_134 Porca.280",
+    "caixa_bombas_135 Ponta de prisioneiro.280",
+    "caixa_bombas_136 Arruela.562",
+    "caixa_bombas_137 Cabe\u00e7a sextavada.281",
+    "caixa_bombas_138 Haste.284",
+    "caixa_bombas_139 Arruela.563",
+    "caixa_bombas_140 Porca.281",
+    "caixa_bombas_141 Ponta de prisioneiro.281",
+    "caixa_bombas_142 Aba de fechamento.006",
+    "caixa_bombas_143 Aba de fechamento.007",
+    "caixa_bombas_144 Arruela.564",
+    "caixa_bombas_145 Cabe\u00e7a sextavada.282",
+    "caixa_bombas_146 Haste.285",
+    "caixa_bombas_147 Arruela.565",
+    "caixa_bombas_148 Porca.282",
+    "caixa_bombas_149 Ponta de prisioneiro.282",
+    "caixa_bombas_150 Arruela.566",
+    "caixa_bombas_151 Cabe\u00e7a sextavada.283",
+    "caixa_bombas_152 Haste.286",
+    "caixa_bombas_153 Arruela.567",
+    "caixa_bombas_154 Porca.283",
+    "caixa_bombas_155 Ponta de prisioneiro.283",
+    "caixa_bombas_156 Arruela.568",
+    "caixa_bombas_157 Cabe\u00e7a sextavada.284",
+    "caixa_bombas_158 Haste.287",
+    "caixa_bombas_159 Arruela.569",
+    "caixa_bombas_160 Porca.284",
+    "caixa_bombas_161 Ponta de prisioneiro.284",
+    "caixa_bombas_162 Friso.007",
+    "caixa_bombas_163 Friso.008",
+    "caixa_bombas_164 Friso.009",
+    "caixa_bombas_165 Friso.010",
+    "caixa_bombas_166 Friso.011",
+    "caixa_bombas_167 Friso.012",
+    "caixa_bombas_168 Friso.013",
+    "caixa_bombas_169 P\u00e9 da guarda.002",
+    "caixa_bombas_170 Apoio da guarda.002",
+    "caixa_bombas_171 Ponte.002",
+    "caixa_bombas_172 P\u00e9 da guarda.003",
+    "caixa_bombas_173 Apoio da guarda.003",
+    "caixa_bombas_174 Ponte.003",
+    "caixa_bombas_182 Eixo",
+    "caixa_bombas_183 Luva el\u00e1stica",
+    "caixa_bombas_184 Meia luva",
+    "caixa_bombas_185 Disco do rotor",
+    "caixa_bombas_186 Meia luva.001",
+    "caixa_bombas_187 Disco do rotor.001",
+    "caixa_bombas_188 P\u00e1",
+    "caixa_bombas_189 P\u00e1.001",
+    "caixa_bombas_190 P\u00e1.002",
+    "caixa_bombas_191 P\u00e1.003",
+    "caixa_bombas_192 P\u00e1.004",
+    "caixa_bombas_194 Cubo.001",
+    "caixa_bombas_195 Aro.001",
+    "caixa_bombas_196 Raio.003",
+    "caixa_bombas_197 Raio.004",
+    "caixa_bombas_198 Raio.005",
+    "caixa_bombas_200 Cubo.002",
+    "caixa_bombas_201 Aro.002",
+    "caixa_bombas_202 Raio.006",
+    "caixa_bombas_203 Raio.007",
+    "caixa_bombas_204 Raio.008",
+    "caixa_bombas_206 Eixo.001",
+    "caixa_bombas_207 Luva el\u00e1stica.001",
+    "caixa_bombas_208 Meia luva.002",
+    "caixa_bombas_209 Disco do rotor.002",
+    "caixa_bombas_210 Meia luva.003",
+    "caixa_bombas_211 Disco do rotor.003",
+    "caixa_bombas_212 P\u00e1.005",
+    "caixa_bombas_213 P\u00e1.006",
+    "caixa_bombas_214 P\u00e1.007",
+    "caixa_bombas_215 P\u00e1.008",
+    "caixa_bombas_216 P\u00e1.009",
+    "caixa_bombas_218 Cubo.003",
+    "caixa_bombas_219 Aro.004",
+    "caixa_bombas_220 Raio.009",
+    "caixa_bombas_221 Raio.010",
+    "caixa_bombas_222 Raio.011",
+    "caixa_bombas_224 Cubo.004",
+    "caixa_bombas_225 Aro.005",
+    "caixa_bombas_226 Raio.012",
+    "caixa_bombas_227 Raio.013",
+    "caixa_bombas_228 Raio.014",
+    "caixa_bombas_229 Parede longa",
+    "caixa_bombas_304 Meia voluta",
+    "caixa_bombas_305 Meia voluta.001",
+    "caixa_bombas_306 Arruela.148",
+    "caixa_bombas_307 Cabe\u00e7a sextavada.074",
+    "caixa_bombas_308 Haste.075",
+    "caixa_bombas_309 Arruela.149",
+    "caixa_bombas_310 Porca.074",
+    "caixa_bombas_311 Ponta de prisioneiro.074",
+    "caixa_bombas_312 Arruela.150",
+    "caixa_bombas_313 Cabe\u00e7a sextavada.075",
+    "caixa_bombas_314 Haste.076",
+    "caixa_bombas_315 Arruela.151",
+    "caixa_bombas_316 Porca.075",
+    "caixa_bombas_317 Ponta de prisioneiro.075",
+    "caixa_bombas_318 Arruela.152",
+    "caixa_bombas_319 Cabe\u00e7a sextavada.076",
+    "caixa_bombas_320 Haste.077",
+    "caixa_bombas_321 Arruela.153",
+    "caixa_bombas_322 Porca.076",
+    "caixa_bombas_323 Ponta de prisioneiro.076",
+    "caixa_bombas_324 Arruela.154",
+    "caixa_bombas_325 Cabe\u00e7a sextavada.077",
+    "caixa_bombas_326 Haste.078",
+    "caixa_bombas_327 Arruela.155",
+    "caixa_bombas_328 Porca.077",
+    "caixa_bombas_329 Ponta de prisioneiro.077",
+    "caixa_bombas_330 Arruela.156",
+    "caixa_bombas_331 Cabe\u00e7a sextavada.078",
+    "caixa_bombas_332 Haste.079",
+    "caixa_bombas_333 Arruela.157",
+    "caixa_bombas_334 Porca.078",
+    "caixa_bombas_335 Ponta de prisioneiro.078",
+    "caixa_bombas_336 Arruela.158",
+    "caixa_bombas_337 Cabe\u00e7a sextavada.079",
+    "caixa_bombas_338 Haste.080",
+    "caixa_bombas_339 Arruela.159",
+    "caixa_bombas_340 Porca.079",
+    "caixa_bombas_341 Ponta de prisioneiro.079",
+    "caixa_bombas_342 Arruela.160",
+    "caixa_bombas_343 Cabe\u00e7a sextavada.080",
+    "caixa_bombas_344 Haste.081",
+    "caixa_bombas_345 Arruela.161",
+    "caixa_bombas_346 Porca.080",
+    "caixa_bombas_347 Ponta de prisioneiro.080",
+    "caixa_bombas_348 Arruela.162",
+    "caixa_bombas_349 Cabe\u00e7a sextavada.081",
+    "caixa_bombas_350 Haste.082",
+    "caixa_bombas_351 Arruela.163",
+    "caixa_bombas_352 Porca.081",
+    "caixa_bombas_353 Ponta de prisioneiro.081",
+    "caixa_bombas_354 Arruela.164",
+    "caixa_bombas_355 Cabe\u00e7a sextavada.082",
+    "caixa_bombas_356 Haste.083",
+    "caixa_bombas_357 Arruela.165",
+    "caixa_bombas_358 Porca.082",
+    "caixa_bombas_359 Ponta de prisioneiro.082",
+    "caixa_bombas_360 Arruela.166",
+    "caixa_bombas_361 Cabe\u00e7a sextavada.083",
+    "caixa_bombas_362 Haste.084",
+    "caixa_bombas_363 Arruela.167",
+    "caixa_bombas_364 Porca.083",
+    "caixa_bombas_365 Ponta de prisioneiro.083",
+    "caixa_bombas_366 Arruela.168",
+    "caixa_bombas_367 Cabe\u00e7a sextavada.084",
+    "caixa_bombas_368 Haste.085",
+    "caixa_bombas_369 Arruela.169",
+    "caixa_bombas_370 Porca.084",
+    "caixa_bombas_371 Ponta de prisioneiro.084",
+    "caixa_bombas_372 Arruela.170",
+    "caixa_bombas_373 Cabe\u00e7a sextavada.085",
+    "caixa_bombas_374 Haste.086",
+    "caixa_bombas_375 Arruela.171",
+    "caixa_bombas_376 Porca.085",
+    "caixa_bombas_377 Ponta de prisioneiro.085",
+    "caixa_bombas_378 Tampa de inspe\u00e7\u00e3o",
+    "caixa_bombas_379 Arruela.172",
+    "caixa_bombas_380 Cabe\u00e7a sextavada.086",
+    "caixa_bombas_381 Haste.087",
+    "caixa_bombas_382 Arruela.173",
+    "caixa_bombas_383 Porca.086",
+    "caixa_bombas_384 Ponta de prisioneiro.086",
+    "caixa_bombas_385 Arruela.174",
+    "caixa_bombas_386 Cabe\u00e7a sextavada.087",
+    "caixa_bombas_387 Haste.088",
+    "caixa_bombas_388 Arruela.175",
+    "caixa_bombas_389 Porca.087",
+    "caixa_bombas_390 Ponta de prisioneiro.087",
+    "caixa_bombas_391 Arruela.176",
+    "caixa_bombas_392 Cabe\u00e7a sextavada.088",
+    "caixa_bombas_393 Haste.089",
+    "caixa_bombas_394 Arruela.177",
+    "caixa_bombas_395 Porca.088",
+    "caixa_bombas_396 Ponta de prisioneiro.088",
+    "caixa_bombas_397 Arruela.178",
+    "caixa_bombas_398 Cabe\u00e7a sextavada.089",
+    "caixa_bombas_399 Haste.090",
+    "caixa_bombas_400 Arruela.179",
+    "caixa_bombas_401 Porca.089",
+    "caixa_bombas_402 Ponta de prisioneiro.089",
+    "caixa_bombas_403 Arruela.180",
+    "caixa_bombas_404 Cabe\u00e7a sextavada.090",
+    "caixa_bombas_405 Haste.091",
+    "caixa_bombas_406 Arruela.181",
+    "caixa_bombas_407 Porca.090",
+    "caixa_bombas_408 Ponta de prisioneiro.090",
+    "caixa_bombas_409 Arruela.182",
+    "caixa_bombas_410 Cabe\u00e7a sextavada.091",
+    "caixa_bombas_411 Haste.092",
+    "caixa_bombas_412 Arruela.183",
+    "caixa_bombas_413 Porca.091",
+    "caixa_bombas_414 Ponta de prisioneiro.091",
+    "caixa_bombas_415 Arruela.184",
+    "caixa_bombas_416 Cabe\u00e7a sextavada.092",
+    "caixa_bombas_417 Haste.093",
+    "caixa_bombas_418 Arruela.185",
+    "caixa_bombas_419 Porca.092",
+    "caixa_bombas_420 Ponta de prisioneiro.092",
+    "caixa_bombas_421 Arruela.186",
+    "caixa_bombas_422 Cabe\u00e7a sextavada.093",
+    "caixa_bombas_423 Haste.094",
+    "caixa_bombas_424 Arruela.187",
+    "caixa_bombas_425 Porca.093",
+    "caixa_bombas_426 Ponta de prisioneiro.093",
+    "caixa_bombas_427 Arruela.188",
+    "caixa_bombas_428 Cabe\u00e7a sextavada.094",
+    "caixa_bombas_429 Haste.095",
+    "caixa_bombas_430 Arruela.189",
+    "caixa_bombas_431 Porca.094",
+    "caixa_bombas_432 Ponta de prisioneiro.094",
+    "caixa_bombas_433 Arruela.190",
+    "caixa_bombas_434 Cabe\u00e7a sextavada.095",
+    "caixa_bombas_435 Haste.096",
+    "caixa_bombas_436 Arruela.191",
+    "caixa_bombas_437 Porca.095",
+    "caixa_bombas_438 Ponta de prisioneiro.095",
+    "caixa_bombas_439 Arruela.192",
+    "caixa_bombas_440 Cabe\u00e7a sextavada.096",
+    "caixa_bombas_441 Haste.097",
+    "caixa_bombas_442 Arruela.193",
+    "caixa_bombas_443 Porca.096",
+    "caixa_bombas_444 Ponta de prisioneiro.096",
+    "caixa_bombas_445 Arruela.194",
+    "caixa_bombas_446 Cabe\u00e7a sextavada.097",
+    "caixa_bombas_447 Haste.098",
+    "caixa_bombas_448 Arruela.195",
+    "caixa_bombas_449 Porca.097",
+    "caixa_bombas_450 Ponta de prisioneiro.097",
+    "caixa_bombas_451 Cubo fundido",
+    "caixa_bombas_452 Tampa de inspe\u00e7\u00e3o.001",
+    "caixa_bombas_453 Arruela.196",
+    "caixa_bombas_454 Cabe\u00e7a sextavada.098",
+    "caixa_bombas_455 Haste.099",
+    "caixa_bombas_456 Arruela.197",
+    "caixa_bombas_457 Porca.098",
+    "caixa_bombas_458 Ponta de prisioneiro.098",
+    "caixa_bombas_459 Arruela.198",
+    "caixa_bombas_460 Cabe\u00e7a sextavada.099",
+    "caixa_bombas_461 Haste.100",
+    "caixa_bombas_462 Arruela.199",
+    "caixa_bombas_463 Porca.099",
+    "caixa_bombas_464 Ponta de prisioneiro.099",
+    "caixa_bombas_465 Arruela.200",
+    "caixa_bombas_466 Cabe\u00e7a sextavada.100",
+    "caixa_bombas_467 Haste.101",
+    "caixa_bombas_468 Arruela.201",
+    "caixa_bombas_469 Porca.100",
+    "caixa_bombas_470 Ponta de prisioneiro.100",
+    "caixa_bombas_471 Arruela.202",
+    "caixa_bombas_472 Cabe\u00e7a sextavada.101",
+    "caixa_bombas_473 Haste.102",
+    "caixa_bombas_474 Arruela.203",
+    "caixa_bombas_475 Porca.101",
+    "caixa_bombas_476 Ponta de prisioneiro.101",
+    "caixa_bombas_477 Arruela.204",
+    "caixa_bombas_478 Cabe\u00e7a sextavada.102",
+    "caixa_bombas_479 Haste.103",
+    "caixa_bombas_480 Arruela.205",
+    "caixa_bombas_481 Porca.102",
+    "caixa_bombas_482 Ponta de prisioneiro.102",
+    "caixa_bombas_483 Arruela.206",
+    "caixa_bombas_484 Cabe\u00e7a sextavada.103",
+    "caixa_bombas_485 Haste.104",
+    "caixa_bombas_486 Arruela.207",
+    "caixa_bombas_487 Porca.103",
+    "caixa_bombas_488 Ponta de prisioneiro.103",
+    "caixa_bombas_489 Arruela.208",
+    "caixa_bombas_490 Cabe\u00e7a sextavada.104",
+    "caixa_bombas_491 Haste.105",
+    "caixa_bombas_492 Arruela.209",
+    "caixa_bombas_493 Porca.104",
+    "caixa_bombas_494 Ponta de prisioneiro.104",
+    "caixa_bombas_495 Arruela.210",
+    "caixa_bombas_496 Cabe\u00e7a sextavada.105",
+    "caixa_bombas_497 Haste.106",
+    "caixa_bombas_498 Arruela.211",
+    "caixa_bombas_499 Porca.105",
+    "caixa_bombas_500 Ponta de prisioneiro.105",
+    "caixa_bombas_501 Arruela.212",
+    "caixa_bombas_502 Cabe\u00e7a sextavada.106",
+    "caixa_bombas_503 Haste.107",
+    "caixa_bombas_504 Arruela.213",
+    "caixa_bombas_505 Porca.106",
+    "caixa_bombas_506 Ponta de prisioneiro.106",
+    "caixa_bombas_507 Arruela.214",
+    "caixa_bombas_508 Cabe\u00e7a sextavada.107",
+    "caixa_bombas_509 Haste.108",
+    "caixa_bombas_510 Arruela.215",
+    "caixa_bombas_511 Porca.107",
+    "caixa_bombas_512 Ponta de prisioneiro.107",
+    "caixa_bombas_513 Arruela.216",
+    "caixa_bombas_514 Cabe\u00e7a sextavada.108",
+    "caixa_bombas_515 Haste.109",
+    "caixa_bombas_516 Arruela.217",
+    "caixa_bombas_517 Porca.108",
+    "caixa_bombas_518 Ponta de prisioneiro.108",
+    "caixa_bombas_519 Arruela.218",
+    "caixa_bombas_520 Cabe\u00e7a sextavada.109",
+    "caixa_bombas_521 Haste.110",
+    "caixa_bombas_522 Arruela.219",
+    "caixa_bombas_523 Porca.109",
+    "caixa_bombas_524 Ponta de prisioneiro.109",
+    "caixa_bombas_525 Cubo fundido.001",
+    "caixa_bombas_526 Bocal tangente",
+    "caixa_bombas_527 Flange",
+    "caixa_bombas_528 Flange.001",
+    "caixa_bombas_529 Junta",
+    "caixa_bombas_530 Arruela.220",
+    "caixa_bombas_531 Cabe\u00e7a sextavada.110",
+    "caixa_bombas_532 Haste.111",
+    "caixa_bombas_533 Arruela.221",
+    "caixa_bombas_534 Porca.110",
+    "caixa_bombas_535 Ponta de prisioneiro.110",
+    "caixa_bombas_536 Arruela.222",
+    "caixa_bombas_537 Cabe\u00e7a sextavada.111",
+    "caixa_bombas_538 Haste.112",
+    "caixa_bombas_539 Arruela.223",
+    "caixa_bombas_540 Porca.111",
+    "caixa_bombas_541 Ponta de prisioneiro.111",
+    "caixa_bombas_542 Arruela.224",
+    "caixa_bombas_543 Cabe\u00e7a sextavada.112",
+    "caixa_bombas_544 Haste.113",
+    "caixa_bombas_545 Arruela.225",
+    "caixa_bombas_546 Porca.112",
+    "caixa_bombas_547 Ponta de prisioneiro.112",
+    "caixa_bombas_548 Arruela.226",
+    "caixa_bombas_549 Cabe\u00e7a sextavada.113",
+    "caixa_bombas_550 Haste.114",
+    "caixa_bombas_551 Arruela.227",
+    "caixa_bombas_552 Porca.113",
+    "caixa_bombas_553 Ponta de prisioneiro.113",
+    "caixa_bombas_554 Arruela.228",
+    "caixa_bombas_555 Cabe\u00e7a sextavada.114",
+    "caixa_bombas_556 Haste.115",
+    "caixa_bombas_557 Arruela.229",
+    "caixa_bombas_558 Porca.114",
+    "caixa_bombas_559 Ponta de prisioneiro.114",
+    "caixa_bombas_560 Arruela.230",
+    "caixa_bombas_561 Cabe\u00e7a sextavada.115",
+    "caixa_bombas_562 Haste.116",
+    "caixa_bombas_563 Arruela.231",
+    "caixa_bombas_564 Porca.115",
+    "caixa_bombas_565 Ponta de prisioneiro.115",
+    "caixa_bombas_566 Arruela.232",
+    "caixa_bombas_567 Cabe\u00e7a sextavada.116",
+    "caixa_bombas_568 Haste.117",
+    "caixa_bombas_569 Arruela.233",
+    "caixa_bombas_570 Porca.116",
+    "caixa_bombas_571 Ponta de prisioneiro.116",
+    "caixa_bombas_572 Arruela.234",
+    "caixa_bombas_573 Cabe\u00e7a sextavada.117",
+    "caixa_bombas_574 Haste.118",
+    "caixa_bombas_575 Arruela.235",
+    "caixa_bombas_576 Porca.117",
+    "caixa_bombas_577 Ponta de prisioneiro.117",
+    "caixa_bombas_578 Suc\u00e7\u00e3o",
+    "caixa_bombas_579 Flange.002",
+    "caixa_bombas_580 Flange.003",
+    "caixa_bombas_581 Junta.001",
+    "caixa_bombas_582 Arruela.334",
+    "caixa_bombas_583 Cabe\u00e7a sextavada.167",
+    "caixa_bombas_584 Haste.168",
+    "caixa_bombas_585 Arruela.335",
+    "caixa_bombas_586 Porca.167",
+    "caixa_bombas_587 Ponta de prisioneiro.167",
+    "caixa_bombas_588 Arruela.336",
+    "caixa_bombas_589 Cabe\u00e7a sextavada.168",
+    "caixa_bombas_590 Haste.169",
+    "caixa_bombas_591 Arruela.337",
+    "caixa_bombas_592 Porca.168",
+    "caixa_bombas_593 Ponta de prisioneiro.168",
+    "caixa_bombas_594 Arruela.338",
+    "caixa_bombas_595 Cabe\u00e7a sextavada.169",
+    "caixa_bombas_596 Haste.170",
+    "caixa_bombas_597 Arruela.339",
+    "caixa_bombas_598 Porca.169",
+    "caixa_bombas_599 Ponta de prisioneiro.169",
+    "caixa_bombas_600 Arruela.340",
+    "caixa_bombas_601 Cabe\u00e7a sextavada.170",
+    "caixa_bombas_602 Haste.171",
+    "caixa_bombas_603 Arruela.341",
+    "caixa_bombas_604 Porca.170",
+    "caixa_bombas_605 Ponta de prisioneiro.170",
+    "caixa_bombas_606 Arruela.342",
+    "caixa_bombas_607 Cabe\u00e7a sextavada.171",
+    "caixa_bombas_608 Haste.172",
+    "caixa_bombas_609 Arruela.343",
+    "caixa_bombas_610 Porca.171",
+    "caixa_bombas_611 Ponta de prisioneiro.171",
+    "caixa_bombas_612 Arruela.344",
+    "caixa_bombas_613 Cabe\u00e7a sextavada.172",
+    "caixa_bombas_614 Haste.173",
+    "caixa_bombas_615 Arruela.345",
+    "caixa_bombas_616 Porca.172",
+    "caixa_bombas_617 Ponta de prisioneiro.172",
+    "caixa_bombas_618 Arruela.346",
+    "caixa_bombas_619 Cabe\u00e7a sextavada.173",
+    "caixa_bombas_620 Haste.174",
+    "caixa_bombas_621 Arruela.347",
+    "caixa_bombas_622 Porca.173",
+    "caixa_bombas_623 Ponta de prisioneiro.173",
+    "caixa_bombas_624 Arruela.348",
+    "caixa_bombas_625 Cabe\u00e7a sextavada.174",
+    "caixa_bombas_626 Haste.175",
+    "caixa_bombas_627 Arruela.349",
+    "caixa_bombas_628 Porca.174",
+    "caixa_bombas_629 Ponta de prisioneiro.174",
+    "caixa_bombas_630 Flange.004",
+    "caixa_bombas_631 Flange.005",
+    "caixa_bombas_632 Junta.002",
+    "caixa_bombas_633 Arruela.350",
+    "caixa_bombas_634 Cabe\u00e7a sextavada.175",
+    "caixa_bombas_635 Haste.176",
+    "caixa_bombas_636 Arruela.351",
+    "caixa_bombas_637 Porca.175",
+    "caixa_bombas_638 Ponta de prisioneiro.175",
+    "caixa_bombas_639 Arruela.352",
+    "caixa_bombas_640 Cabe\u00e7a sextavada.176",
+    "caixa_bombas_641 Haste.177",
+    "caixa_bombas_642 Arruela.353",
+    "caixa_bombas_643 Porca.176",
+    "caixa_bombas_644 Ponta de prisioneiro.176",
+    "caixa_bombas_645 Arruela.354",
+    "caixa_bombas_646 Cabe\u00e7a sextavada.177",
+    "caixa_bombas_647 Haste.178",
+    "caixa_bombas_648 Arruela.355",
+    "caixa_bombas_649 Porca.177",
+    "caixa_bombas_650 Ponta de prisioneiro.177",
+    "caixa_bombas_651 Arruela.356",
+    "caixa_bombas_652 Cabe\u00e7a sextavada.178",
+    "caixa_bombas_653 Haste.179",
+    "caixa_bombas_654 Arruela.357",
+    "caixa_bombas_655 Porca.178",
+    "caixa_bombas_656 Ponta de prisioneiro.178",
+    "caixa_bombas_657 Arruela.358",
+    "caixa_bombas_658 Cabe\u00e7a sextavada.179",
+    "caixa_bombas_659 Haste.180",
+    "caixa_bombas_660 Arruela.359",
+    "caixa_bombas_661 Porca.179",
+    "caixa_bombas_662 Ponta de prisioneiro.179",
+    "caixa_bombas_663 Arruela.360",
+    "caixa_bombas_664 Cabe\u00e7a sextavada.180",
+    "caixa_bombas_665 Haste.181",
+    "caixa_bombas_666 Arruela.361",
+    "caixa_bombas_667 Porca.180",
+    "caixa_bombas_668 Ponta de prisioneiro.180",
+    "caixa_bombas_669 Arruela.362",
+    "caixa_bombas_670 Cabe\u00e7a sextavada.181",
+    "caixa_bombas_671 Haste.182",
+    "caixa_bombas_672 Arruela.363",
+    "caixa_bombas_673 Porca.181",
+    "caixa_bombas_674 Ponta de prisioneiro.181",
+    "caixa_bombas_675 Arruela.364",
+    "caixa_bombas_676 Cabe\u00e7a sextavada.182",
+    "caixa_bombas_677 Haste.183",
+    "caixa_bombas_678 Arruela.365",
+    "caixa_bombas_679 Porca.182",
+    "caixa_bombas_680 Ponta de prisioneiro.182",
+    "caixa_bombas_681 Corpo faca.001",
+    "caixa_bombas_682 Contraflange.002",
+    "caixa_bombas_683 Contraflange.003",
+    "caixa_bombas_684 Arruela.366",
+    "caixa_bombas_685 Cabe\u00e7a sextavada.183",
+    "caixa_bombas_686 Haste.184",
+    "caixa_bombas_687 Arruela.367",
+    "caixa_bombas_688 Porca.183",
+    "caixa_bombas_689 Ponta de prisioneiro.183",
+    "caixa_bombas_690 Arruela.368",
+    "caixa_bombas_691 Cabe\u00e7a sextavada.184",
+    "caixa_bombas_692 Haste.185",
+    "caixa_bombas_693 Arruela.369",
+    "caixa_bombas_694 Porca.184",
+    "caixa_bombas_695 Ponta de prisioneiro.184",
+    "caixa_bombas_696 Arruela.370",
+    "caixa_bombas_697 Cabe\u00e7a sextavada.185",
+    "caixa_bombas_698 Haste.186",
+    "caixa_bombas_699 Arruela.371",
+    "caixa_bombas_700 Porca.185",
+    "caixa_bombas_701 Ponta de prisioneiro.185",
+    "caixa_bombas_702 Arruela.372",
+    "caixa_bombas_703 Cabe\u00e7a sextavada.186",
+    "caixa_bombas_704 Haste.187",
+    "caixa_bombas_705 Arruela.373",
+    "caixa_bombas_706 Porca.186",
+    "caixa_bombas_707 Ponta de prisioneiro.186",
+    "caixa_bombas_708 Arruela.374",
+    "caixa_bombas_709 Cabe\u00e7a sextavada.187",
+    "caixa_bombas_710 Haste.188",
+    "caixa_bombas_711 Arruela.375",
+    "caixa_bombas_712 Porca.187",
+    "caixa_bombas_713 Ponta de prisioneiro.187",
+    "caixa_bombas_714 Arruela.376",
+    "caixa_bombas_715 Cabe\u00e7a sextavada.188",
+    "caixa_bombas_716 Haste.189",
+    "caixa_bombas_717 Arruela.377",
+    "caixa_bombas_718 Porca.188",
+    "caixa_bombas_719 Ponta de prisioneiro.188",
+    "caixa_bombas_720 Arruela.378",
+    "caixa_bombas_721 Cabe\u00e7a sextavada.189",
+    "caixa_bombas_722 Haste.190",
+    "caixa_bombas_723 Arruela.379",
+    "caixa_bombas_724 Porca.189",
+    "caixa_bombas_725 Ponta de prisioneiro.189",
+    "caixa_bombas_726 Arruela.380",
+    "caixa_bombas_727 Cabe\u00e7a sextavada.190",
+    "caixa_bombas_728 Haste.191",
+    "caixa_bombas_729 Arruela.381",
+    "caixa_bombas_730 Porca.190",
+    "caixa_bombas_731 Ponta de prisioneiro.190",
+    "caixa_bombas_732 Castelo.001",
+    "caixa_bombas_733 Sobreposta.001",
+    "caixa_bombas_734 L\u00e2mina.001",
+    "caixa_bombas_735 Guia.002",
+    "caixa_bombas_736 Guia.003",
+    "caixa_bombas_737 Travessa.007",
+    "caixa_bombas_738 Haste.192",
+    "caixa_bombas_739 Bucha.001",
+    "caixa_bombas_740 Recalque",
+    "caixa_bombas_741 Corpo faca.002",
+    "caixa_bombas_742 Contraflange.004",
+    "caixa_bombas_743 Contraflange.005",
+    "caixa_bombas_744 Arruela.382",
+    "caixa_bombas_745 Cabe\u00e7a sextavada.191",
+    "caixa_bombas_746 Haste.193",
+    "caixa_bombas_747 Arruela.383",
+    "caixa_bombas_748 Porca.191",
+    "caixa_bombas_749 Ponta de prisioneiro.191",
+    "caixa_bombas_750 Arruela.384",
+    "caixa_bombas_751 Cabe\u00e7a sextavada.192",
+    "caixa_bombas_752 Haste.194",
+    "caixa_bombas_753 Arruela.385",
+    "caixa_bombas_754 Porca.192",
+    "caixa_bombas_755 Ponta de prisioneiro.192",
+    "caixa_bombas_756 Arruela.386",
+    "caixa_bombas_757 Cabe\u00e7a sextavada.193",
+    "caixa_bombas_758 Haste.195",
+    "caixa_bombas_759 Arruela.387",
+    "caixa_bombas_760 Porca.193",
+    "caixa_bombas_761 Ponta de prisioneiro.193",
+    "caixa_bombas_762 Arruela.388",
+    "caixa_bombas_763 Cabe\u00e7a sextavada.194",
+    "caixa_bombas_764 Haste.196",
+    "caixa_bombas_765 Arruela.389",
+    "caixa_bombas_766 Porca.194",
+    "caixa_bombas_767 Ponta de prisioneiro.194",
+    "caixa_bombas_768 Arruela.390",
+    "caixa_bombas_769 Cabe\u00e7a sextavada.195",
+    "caixa_bombas_770 Haste.197",
+    "caixa_bombas_771 Arruela.391",
+    "caixa_bombas_772 Porca.195",
+    "caixa_bombas_773 Ponta de prisioneiro.195",
+    "caixa_bombas_774 Arruela.392",
+    "caixa_bombas_775 Cabe\u00e7a sextavada.196",
+    "caixa_bombas_776 Haste.198",
+    "caixa_bombas_777 Arruela.393",
+    "caixa_bombas_778 Porca.196",
+    "caixa_bombas_779 Ponta de prisioneiro.196",
+    "caixa_bombas_780 Arruela.394",
+    "caixa_bombas_781 Cabe\u00e7a sextavada.197",
+    "caixa_bombas_782 Haste.199",
+    "caixa_bombas_783 Arruela.395",
+    "caixa_bombas_784 Porca.197",
+    "caixa_bombas_785 Ponta de prisioneiro.197",
+    "caixa_bombas_786 Arruela.396",
+    "caixa_bombas_787 Cabe\u00e7a sextavada.198",
+    "caixa_bombas_788 Haste.200",
+    "caixa_bombas_789 Arruela.397",
+    "caixa_bombas_790 Porca.198",
+    "caixa_bombas_791 Ponta de prisioneiro.198",
+    "caixa_bombas_792 Castelo.002",
+    "caixa_bombas_793 Sobreposta.002",
+    "caixa_bombas_794 L\u00e2mina.002",
+    "caixa_bombas_795 Guia.004",
+    "caixa_bombas_796 Guia.005",
+    "caixa_bombas_797 Travessa.008",
+    "caixa_bombas_798 Haste.201",
+    "caixa_bombas_799 Bucha.002",
+    "caixa_bombas_932 Montante.022",
+    "caixa_bombas_933 Base de apoio",
+    "caixa_bombas_934 Arruela.430",
+    "caixa_bombas_935 Cabe\u00e7a sextavada.215",
+    "caixa_bombas_936 Haste.218",
+    "caixa_bombas_937 Arruela.431",
+    "caixa_bombas_938 Porca.215",
+    "caixa_bombas_939 Ponta de prisioneiro.215",
+    "caixa_bombas_942 Meia voluta.002",
+    "caixa_bombas_943 Meia voluta.003",
+    "caixa_bombas_944 Arruela.432",
+    "caixa_bombas_945 Cabe\u00e7a sextavada.216",
+    "caixa_bombas_946 Haste.219",
+    "caixa_bombas_947 Arruela.433",
+    "caixa_bombas_948 Porca.216",
+    "caixa_bombas_949 Ponta de prisioneiro.216",
+    "caixa_bombas_950 Arruela.434",
+    "caixa_bombas_951 Cabe\u00e7a sextavada.217",
+    "caixa_bombas_952 Haste.220",
+    "caixa_bombas_953 Arruela.435",
+    "caixa_bombas_954 Porca.217",
+    "caixa_bombas_955 Ponta de prisioneiro.217",
+    "caixa_bombas_956 Arruela.436",
+    "caixa_bombas_957 Cabe\u00e7a sextavada.218",
+    "caixa_bombas_958 Haste.221",
+    "caixa_bombas_959 Arruela.437",
+    "caixa_bombas_960 Porca.218",
+    "caixa_bombas_961 Ponta de prisioneiro.218",
+    "caixa_bombas_962 Arruela.438",
+    "caixa_bombas_963 Cabe\u00e7a sextavada.219",
+    "caixa_bombas_964 Haste.222",
+    "caixa_bombas_965 Arruela.439",
+    "caixa_bombas_966 Porca.219",
+    "caixa_bombas_967 Ponta de prisioneiro.219",
+    "caixa_bombas_968 Arruela.440",
+    "caixa_bombas_969 Cabe\u00e7a sextavada.220",
+    "caixa_bombas_970 Haste.223",
+    "caixa_bombas_971 Arruela.441",
+    "caixa_bombas_972 Porca.220",
+    "caixa_bombas_973 Ponta de prisioneiro.220",
+    "caixa_bombas_974 Arruela.442",
+    "caixa_bombas_975 Cabe\u00e7a sextavada.221",
+    "caixa_bombas_976 Haste.224",
+    "caixa_bombas_977 Arruela.443",
+    "caixa_bombas_978 Porca.221",
+    "caixa_bombas_979 Ponta de prisioneiro.221",
+    "caixa_bombas_980 Arruela.444",
+    "caixa_bombas_981 Cabe\u00e7a sextavada.222",
+    "caixa_bombas_982 Haste.225",
+    "caixa_bombas_983 Arruela.445",
+    "caixa_bombas_984 Porca.222",
+    "caixa_bombas_985 Ponta de prisioneiro.222",
+    "caixa_bombas_986 Arruela.446",
+    "caixa_bombas_987 Cabe\u00e7a sextavada.223",
+    "caixa_bombas_988 Haste.226",
+    "caixa_bombas_989 Arruela.447",
+    "caixa_bombas_990 Porca.223",
+    "caixa_bombas_991 Ponta de prisioneiro.223",
+    "caixa_bombas_992 Arruela.448",
+    "caixa_bombas_993 Cabe\u00e7a sextavada.224",
+    "caixa_bombas_994 Haste.227",
+    "caixa_bombas_995 Arruela.449",
+    "caixa_bombas_996 Porca.224",
+    "caixa_bombas_997 Ponta de prisioneiro.224",
+    "caixa_bombas_998 Arruela.450",
+    "caixa_bombas_999 Cabe\u00e7a sextavada.225",
+    "caixa_bombas_1000 Haste.228",
+    "caixa_bombas_1001 Arruela.451",
+    "caixa_bombas_1002 Porca.225",
+    "caixa_bombas_1003 Ponta de prisioneiro.225",
+    "caixa_bombas_1004 Arruela.452",
+    "caixa_bombas_1005 Cabe\u00e7a sextavada.226",
+    "caixa_bombas_1006 Haste.229",
+    "caixa_bombas_1007 Arruela.453",
+    "caixa_bombas_1008 Porca.226",
+    "caixa_bombas_1009 Ponta de prisioneiro.226",
+    "caixa_bombas_1010 Arruela.454",
+    "caixa_bombas_1011 Cabe\u00e7a sextavada.227",
+    "caixa_bombas_1012 Haste.230",
+    "caixa_bombas_1013 Arruela.455",
+    "caixa_bombas_1014 Porca.227",
+    "caixa_bombas_1015 Ponta de prisioneiro.227",
+    "caixa_bombas_1016 Tampa de inspe\u00e7\u00e3o.002",
+    "caixa_bombas_1017 Arruela.456",
+    "caixa_bombas_1018 Cabe\u00e7a sextavada.228",
+    "caixa_bombas_1019 Haste.231",
+    "caixa_bombas_1020 Arruela.457",
+    "caixa_bombas_1021 Porca.228",
+    "caixa_bombas_1022 Ponta de prisioneiro.228",
+    "caixa_bombas_1023 Arruela.458",
+    "caixa_bombas_1024 Cabe\u00e7a sextavada.229",
+    "caixa_bombas_1025 Haste.232",
+    "caixa_bombas_1026 Arruela.459",
+    "caixa_bombas_1027 Porca.229",
+    "caixa_bombas_1028 Ponta de prisioneiro.229",
+    "caixa_bombas_1029 Arruela.460",
+    "caixa_bombas_1030 Cabe\u00e7a sextavada.230",
+    "caixa_bombas_1031 Haste.233",
+    "caixa_bombas_1032 Arruela.461",
+    "caixa_bombas_1033 Porca.230",
+    "caixa_bombas_1034 Ponta de prisioneiro.230",
+    "caixa_bombas_1035 Arruela.462",
+    "caixa_bombas_1036 Cabe\u00e7a sextavada.231",
+    "caixa_bombas_1037 Haste.234",
+    "caixa_bombas_1038 Arruela.463",
+    "caixa_bombas_1039 Porca.231",
+    "caixa_bombas_1040 Ponta de prisioneiro.231",
+    "caixa_bombas_1041 Arruela.464",
+    "caixa_bombas_1042 Cabe\u00e7a sextavada.232",
+    "caixa_bombas_1043 Haste.235",
+    "caixa_bombas_1044 Arruela.465",
+    "caixa_bombas_1045 Porca.232",
+    "caixa_bombas_1046 Ponta de prisioneiro.232",
+    "caixa_bombas_1047 Arruela.466",
+    "caixa_bombas_1048 Cabe\u00e7a sextavada.233",
+    "caixa_bombas_1049 Haste.236",
+    "caixa_bombas_1050 Arruela.467",
+    "caixa_bombas_1051 Porca.233",
+    "caixa_bombas_1052 Ponta de prisioneiro.233",
+    "caixa_bombas_1053 Arruela.468",
+    "caixa_bombas_1054 Cabe\u00e7a sextavada.234",
+    "caixa_bombas_1055 Haste.237",
+    "caixa_bombas_1056 Arruela.469",
+    "caixa_bombas_1057 Porca.234",
+    "caixa_bombas_1058 Ponta de prisioneiro.234",
+    "caixa_bombas_1059 Arruela.470",
+    "caixa_bombas_1060 Cabe\u00e7a sextavada.235",
+    "caixa_bombas_1061 Haste.238",
+    "caixa_bombas_1062 Arruela.471",
+    "caixa_bombas_1063 Porca.235",
+    "caixa_bombas_1064 Ponta de prisioneiro.235",
+    "caixa_bombas_1065 Arruela.472",
+    "caixa_bombas_1066 Cabe\u00e7a sextavada.236",
+    "caixa_bombas_1067 Haste.239",
+    "caixa_bombas_1068 Arruela.473",
+    "caixa_bombas_1069 Porca.236",
+    "caixa_bombas_1070 Ponta de prisioneiro.236",
+    "caixa_bombas_1071 Arruela.474",
+    "caixa_bombas_1072 Cabe\u00e7a sextavada.237",
+    "caixa_bombas_1073 Haste.240",
+    "caixa_bombas_1074 Arruela.475",
+    "caixa_bombas_1075 Porca.237",
+    "caixa_bombas_1076 Ponta de prisioneiro.237",
+    "caixa_bombas_1077 Arruela.476",
+    "caixa_bombas_1078 Cabe\u00e7a sextavada.238",
+    "caixa_bombas_1079 Haste.241",
+    "caixa_bombas_1080 Arruela.477",
+    "caixa_bombas_1081 Porca.238",
+    "caixa_bombas_1082 Ponta de prisioneiro.238",
+    "caixa_bombas_1083 Arruela.478",
+    "caixa_bombas_1084 Cabe\u00e7a sextavada.239",
+    "caixa_bombas_1085 Haste.242",
+    "caixa_bombas_1086 Arruela.479",
+    "caixa_bombas_1087 Porca.239",
+    "caixa_bombas_1088 Ponta de prisioneiro.239",
+    "caixa_bombas_1089 Cubo fundido.002",
+    "caixa_bombas_1090 Tampa de inspe\u00e7\u00e3o.003",
+    "caixa_bombas_1091 Arruela.480",
+    "caixa_bombas_1092 Cabe\u00e7a sextavada.240",
+    "caixa_bombas_1093 Haste.243",
+    "caixa_bombas_1094 Arruela.481",
+    "caixa_bombas_1095 Porca.240",
+    "caixa_bombas_1096 Ponta de prisioneiro.240",
+    "caixa_bombas_1097 Arruela.482",
+    "caixa_bombas_1098 Cabe\u00e7a sextavada.241",
+    "caixa_bombas_1099 Haste.244",
+    "caixa_bombas_1100 Arruela.483",
+    "caixa_bombas_1101 Porca.241",
+    "caixa_bombas_1102 Ponta de prisioneiro.241",
+    "caixa_bombas_1103 Arruela.484",
+    "caixa_bombas_1104 Cabe\u00e7a sextavada.242",
+    "caixa_bombas_1105 Haste.245",
+    "caixa_bombas_1106 Arruela.485",
+    "caixa_bombas_1107 Porca.242",
+    "caixa_bombas_1108 Ponta de prisioneiro.242",
+    "caixa_bombas_1109 Arruela.486",
+    "caixa_bombas_1110 Cabe\u00e7a sextavada.243",
+    "caixa_bombas_1111 Haste.246",
+    "caixa_bombas_1112 Arruela.487",
+    "caixa_bombas_1113 Porca.243",
+    "caixa_bombas_1114 Ponta de prisioneiro.243",
+    "caixa_bombas_1115 Arruela.488",
+    "caixa_bombas_1116 Cabe\u00e7a sextavada.244",
+    "caixa_bombas_1117 Haste.247",
+    "caixa_bombas_1118 Arruela.489",
+    "caixa_bombas_1119 Porca.244",
+    "caixa_bombas_1120 Ponta de prisioneiro.244",
+    "caixa_bombas_1121 Arruela.490",
+    "caixa_bombas_1122 Cabe\u00e7a sextavada.245",
+    "caixa_bombas_1123 Haste.248",
+    "caixa_bombas_1124 Arruela.491",
+    "caixa_bombas_1125 Porca.245",
+    "caixa_bombas_1126 Ponta de prisioneiro.245",
+    "caixa_bombas_1127 Arruela.492",
+    "caixa_bombas_1128 Cabe\u00e7a sextavada.246",
+    "caixa_bombas_1129 Haste.249",
+    "caixa_bombas_1130 Arruela.493",
+    "caixa_bombas_1131 Porca.246",
+    "caixa_bombas_1132 Ponta de prisioneiro.246",
+    "caixa_bombas_1133 Arruela.494",
+    "caixa_bombas_1134 Cabe\u00e7a sextavada.247",
+    "caixa_bombas_1135 Haste.250",
+    "caixa_bombas_1136 Arruela.495",
+    "caixa_bombas_1137 Porca.247",
+    "caixa_bombas_1138 Ponta de prisioneiro.247",
+    "caixa_bombas_1139 Arruela.496",
+    "caixa_bombas_1140 Cabe\u00e7a sextavada.248",
+    "caixa_bombas_1141 Haste.251",
+    "caixa_bombas_1142 Arruela.497",
+    "caixa_bombas_1143 Porca.248",
+    "caixa_bombas_1144 Ponta de prisioneiro.248",
+    "caixa_bombas_1145 Arruela.498",
+    "caixa_bombas_1146 Cabe\u00e7a sextavada.249",
+    "caixa_bombas_1147 Haste.252",
+    "caixa_bombas_1148 Arruela.499",
+    "caixa_bombas_1149 Porca.249",
+    "caixa_bombas_1150 Ponta de prisioneiro.249",
+    "caixa_bombas_1151 Arruela.500",
+    "caixa_bombas_1152 Cabe\u00e7a sextavada.250",
+    "caixa_bombas_1153 Haste.253",
+    "caixa_bombas_1154 Arruela.501",
+    "caixa_bombas_1155 Porca.250",
+    "caixa_bombas_1156 Ponta de prisioneiro.250",
+    "caixa_bombas_1157 Arruela.502",
+    "caixa_bombas_1158 Cabe\u00e7a sextavada.251",
+    "caixa_bombas_1159 Haste.254",
+    "caixa_bombas_1160 Arruela.503",
+    "caixa_bombas_1161 Porca.251",
+    "caixa_bombas_1162 Ponta de prisioneiro.251",
+    "caixa_bombas_1163 Cubo fundido.003",
+    "caixa_bombas_1164 Bocal tangente.001",
+    "caixa_bombas_1165 Flange.010",
+    "caixa_bombas_1166 Flange.011",
+    "caixa_bombas_1167 Junta.005",
+    "caixa_bombas_1168 Arruela.504",
+    "caixa_bombas_1169 Cabe\u00e7a sextavada.252",
+    "caixa_bombas_1170 Haste.255",
+    "caixa_bombas_1171 Arruela.505",
+    "caixa_bombas_1172 Porca.252",
+    "caixa_bombas_1173 Ponta de prisioneiro.252",
+    "caixa_bombas_1174 Arruela.506",
+    "caixa_bombas_1175 Cabe\u00e7a sextavada.253",
+    "caixa_bombas_1176 Haste.256",
+    "caixa_bombas_1177 Arruela.507",
+    "caixa_bombas_1178 Porca.253",
+    "caixa_bombas_1179 Ponta de prisioneiro.253",
+    "caixa_bombas_1180 Arruela.508",
+    "caixa_bombas_1181 Cabe\u00e7a sextavada.254",
+    "caixa_bombas_1182 Haste.257",
+    "caixa_bombas_1183 Arruela.509",
+    "caixa_bombas_1184 Porca.254",
+    "caixa_bombas_1185 Ponta de prisioneiro.254",
+    "caixa_bombas_1186 Arruela.510",
+    "caixa_bombas_1187 Cabe\u00e7a sextavada.255",
+    "caixa_bombas_1188 Haste.258",
+    "caixa_bombas_1189 Arruela.511",
+    "caixa_bombas_1190 Porca.255",
+    "caixa_bombas_1191 Ponta de prisioneiro.255",
+    "caixa_bombas_1192 Arruela.512",
+    "caixa_bombas_1193 Cabe\u00e7a sextavada.256",
+    "caixa_bombas_1194 Haste.259",
+    "caixa_bombas_1195 Arruela.513",
+    "caixa_bombas_1196 Porca.256",
+    "caixa_bombas_1197 Ponta de prisioneiro.256",
+    "caixa_bombas_1198 Arruela.514",
+    "caixa_bombas_1199 Cabe\u00e7a sextavada.257",
+    "caixa_bombas_1200 Haste.260",
+    "caixa_bombas_1201 Arruela.515",
+    "caixa_bombas_1202 Porca.257",
+    "caixa_bombas_1203 Ponta de prisioneiro.257",
+    "caixa_bombas_1204 Arruela.516",
+    "caixa_bombas_1205 Cabe\u00e7a sextavada.258",
+    "caixa_bombas_1206 Haste.261",
+    "caixa_bombas_1207 Arruela.517",
+    "caixa_bombas_1208 Porca.258",
+    "caixa_bombas_1209 Ponta de prisioneiro.258",
+    "caixa_bombas_1210 Arruela.518",
+    "caixa_bombas_1211 Cabe\u00e7a sextavada.259",
+    "caixa_bombas_1212 Haste.262",
+    "caixa_bombas_1213 Arruela.519",
+    "caixa_bombas_1214 Porca.259",
+    "caixa_bombas_1215 Ponta de prisioneiro.259",
+    "caixa_bombas_1216 Suc\u00e7\u00e3o.001",
+    "caixa_bombas_1217 Flange.012",
+    "caixa_bombas_1218 Flange.013",
+    "caixa_bombas_1219 Junta.006",
+    "caixa_bombas_1220 Arruela.618",
+    "caixa_bombas_1221 Cabe\u00e7a sextavada.309",
+    "caixa_bombas_1222 Haste.312",
+    "caixa_bombas_1223 Arruela.619",
+    "caixa_bombas_1224 Porca.309",
+    "caixa_bombas_1225 Ponta de prisioneiro.309",
+    "caixa_bombas_1226 Arruela.620",
+    "caixa_bombas_1227 Cabe\u00e7a sextavada.310",
+    "caixa_bombas_1228 Haste.313",
+    "caixa_bombas_1229 Arruela.621",
+    "caixa_bombas_1230 Porca.310",
+    "caixa_bombas_1231 Ponta de prisioneiro.310",
+    "caixa_bombas_1232 Arruela.622",
+    "caixa_bombas_1233 Cabe\u00e7a sextavada.311",
+    "caixa_bombas_1234 Haste.314",
+    "caixa_bombas_1235 Arruela.623",
+    "caixa_bombas_1236 Porca.311",
+    "caixa_bombas_1237 Ponta de prisioneiro.311",
+    "caixa_bombas_1238 Arruela.624",
+    "caixa_bombas_1239 Cabe\u00e7a sextavada.312",
+    "caixa_bombas_1240 Haste.315",
+    "caixa_bombas_1241 Arruela.625",
+    "caixa_bombas_1242 Porca.312",
+    "caixa_bombas_1243 Ponta de prisioneiro.312",
+    "caixa_bombas_1244 Arruela.626",
+    "caixa_bombas_1245 Cabe\u00e7a sextavada.313",
+    "caixa_bombas_1246 Haste.316",
+    "caixa_bombas_1247 Arruela.627",
+    "caixa_bombas_1248 Porca.313",
+    "caixa_bombas_1249 Ponta de prisioneiro.313",
+    "caixa_bombas_1250 Arruela.628",
+    "caixa_bombas_1251 Cabe\u00e7a sextavada.314",
+    "caixa_bombas_1252 Haste.317",
+    "caixa_bombas_1253 Arruela.629",
+    "caixa_bombas_1254 Porca.314",
+    "caixa_bombas_1255 Ponta de prisioneiro.314",
+    "caixa_bombas_1256 Arruela.630",
+    "caixa_bombas_1257 Cabe\u00e7a sextavada.315",
+    "caixa_bombas_1258 Haste.318",
+    "caixa_bombas_1259 Arruela.631",
+    "caixa_bombas_1260 Porca.315",
+    "caixa_bombas_1261 Ponta de prisioneiro.315",
+    "caixa_bombas_1262 Arruela.632",
+    "caixa_bombas_1263 Cabe\u00e7a sextavada.316",
+    "caixa_bombas_1264 Haste.319",
+    "caixa_bombas_1265 Arruela.633",
+    "caixa_bombas_1266 Porca.316",
+    "caixa_bombas_1267 Ponta de prisioneiro.316",
+    "caixa_bombas_1268 Flange.014",
+    "caixa_bombas_1269 Flange.015",
+    "caixa_bombas_1270 Junta.007",
+    "caixa_bombas_1271 Arruela.634",
+    "caixa_bombas_1272 Cabe\u00e7a sextavada.317",
+    "caixa_bombas_1273 Haste.320",
+    "caixa_bombas_1274 Arruela.635",
+    "caixa_bombas_1275 Porca.317",
+    "caixa_bombas_1276 Ponta de prisioneiro.317",
+    "caixa_bombas_1277 Arruela.636",
+    "caixa_bombas_1278 Cabe\u00e7a sextavada.318",
+    "caixa_bombas_1279 Haste.321",
+    "caixa_bombas_1280 Arruela.637",
+    "caixa_bombas_1281 Porca.318",
+    "caixa_bombas_1282 Ponta de prisioneiro.318",
+    "caixa_bombas_1283 Arruela.638",
+    "caixa_bombas_1284 Cabe\u00e7a sextavada.319",
+    "caixa_bombas_1285 Haste.322",
+    "caixa_bombas_1286 Arruela.639",
+    "caixa_bombas_1287 Porca.319",
+    "caixa_bombas_1288 Ponta de prisioneiro.319",
+    "caixa_bombas_1289 Arruela.640",
+    "caixa_bombas_1290 Cabe\u00e7a sextavada.320",
+    "caixa_bombas_1291 Haste.323",
+    "caixa_bombas_1292 Arruela.641",
+    "caixa_bombas_1293 Porca.320",
+    "caixa_bombas_1294 Ponta de prisioneiro.320",
+    "caixa_bombas_1295 Arruela.642",
+    "caixa_bombas_1296 Cabe\u00e7a sextavada.321",
+    "caixa_bombas_1297 Haste.324",
+    "caixa_bombas_1298 Arruela.643",
+    "caixa_bombas_1299 Porca.321",
+    "caixa_bombas_1300 Ponta de prisioneiro.321",
+    "caixa_bombas_1301 Arruela.644",
+    "caixa_bombas_1302 Cabe\u00e7a sextavada.322",
+    "caixa_bombas_1303 Haste.325",
+    "caixa_bombas_1304 Arruela.645",
+    "caixa_bombas_1305 Porca.322",
+    "caixa_bombas_1306 Ponta de prisioneiro.322",
+    "caixa_bombas_1307 Arruela.646",
+    "caixa_bombas_1308 Cabe\u00e7a sextavada.323",
+    "caixa_bombas_1309 Haste.326",
+    "caixa_bombas_1310 Arruela.647",
+    "caixa_bombas_1311 Porca.323",
+    "caixa_bombas_1312 Ponta de prisioneiro.323",
+    "caixa_bombas_1313 Arruela.648",
+    "caixa_bombas_1314 Cabe\u00e7a sextavada.324",
+    "caixa_bombas_1315 Haste.327",
+    "caixa_bombas_1316 Arruela.649",
+    "caixa_bombas_1317 Porca.324",
+    "caixa_bombas_1318 Ponta de prisioneiro.324",
+    "caixa_bombas_1319 Corpo faca.003",
+    "caixa_bombas_1320 Contraflange.006",
+    "caixa_bombas_1321 Contraflange.007",
+    "caixa_bombas_1322 Arruela.650",
+    "caixa_bombas_1323 Cabe\u00e7a sextavada.325",
+    "caixa_bombas_1324 Haste.328",
+    "caixa_bombas_1325 Arruela.651",
+    "caixa_bombas_1326 Porca.325",
+    "caixa_bombas_1327 Ponta de prisioneiro.325",
+    "caixa_bombas_1328 Arruela.652",
+    "caixa_bombas_1329 Cabe\u00e7a sextavada.326",
+    "caixa_bombas_1330 Haste.329",
+    "caixa_bombas_1331 Arruela.653",
+    "caixa_bombas_1332 Porca.326",
+    "caixa_bombas_1333 Ponta de prisioneiro.326",
+    "caixa_bombas_1334 Arruela.654",
+    "caixa_bombas_1335 Cabe\u00e7a sextavada.327",
+    "caixa_bombas_1336 Haste.330",
+    "caixa_bombas_1337 Arruela.655",
+    "caixa_bombas_1338 Porca.327",
+    "caixa_bombas_1339 Ponta de prisioneiro.327",
+    "caixa_bombas_1340 Arruela.656",
+    "caixa_bombas_1341 Cabe\u00e7a sextavada.328",
+    "caixa_bombas_1342 Haste.331",
+    "caixa_bombas_1343 Arruela.657",
+    "caixa_bombas_1344 Porca.328",
+    "caixa_bombas_1345 Ponta de prisioneiro.328",
+    "caixa_bombas_1346 Arruela.658",
+    "caixa_bombas_1347 Cabe\u00e7a sextavada.329",
+    "caixa_bombas_1348 Haste.332",
+    "caixa_bombas_1349 Arruela.659",
+    "caixa_bombas_1350 Porca.329",
+    "caixa_bombas_1351 Ponta de prisioneiro.329",
+    "caixa_bombas_1352 Arruela.660",
+    "caixa_bombas_1353 Cabe\u00e7a sextavada.330",
+    "caixa_bombas_1354 Haste.333",
+    "caixa_bombas_1355 Arruela.661",
+    "caixa_bombas_1356 Porca.330",
+    "caixa_bombas_1357 Ponta de prisioneiro.330",
+    "caixa_bombas_1358 Arruela.662",
+    "caixa_bombas_1359 Cabe\u00e7a sextavada.331",
+    "caixa_bombas_1360 Haste.334",
+    "caixa_bombas_1361 Arruela.663",
+    "caixa_bombas_1362 Porca.331",
+    "caixa_bombas_1363 Ponta de prisioneiro.331",
+    "caixa_bombas_1364 Arruela.664",
+    "caixa_bombas_1365 Cabe\u00e7a sextavada.332",
+    "caixa_bombas_1366 Haste.335",
+    "caixa_bombas_1367 Arruela.665",
+    "caixa_bombas_1368 Porca.332",
+    "caixa_bombas_1369 Ponta de prisioneiro.332",
+    "caixa_bombas_1370 Castelo.003",
+    "caixa_bombas_1371 Sobreposta.003",
+    "caixa_bombas_1372 L\u00e2mina.003",
+    "caixa_bombas_1373 Guia.006",
+    "caixa_bombas_1374 Guia.007",
+    "caixa_bombas_1375 Travessa.009",
+    "caixa_bombas_1376 Haste.336",
+    "caixa_bombas_1377 Bucha.003",
+    "caixa_bombas_1378 Recalque.001",
+    "caixa_bombas_1379 Corpo faca.004",
+    "caixa_bombas_1380 Contraflange.008",
+    "caixa_bombas_1381 Contraflange.009",
+    "caixa_bombas_1382 Arruela.666",
+    "caixa_bombas_1383 Cabe\u00e7a sextavada.333",
+    "caixa_bombas_1384 Haste.337",
+    "caixa_bombas_1385 Arruela.667",
+    "caixa_bombas_1386 Porca.333",
+    "caixa_bombas_1387 Ponta de prisioneiro.333",
+    "caixa_bombas_1388 Arruela.668",
+    "caixa_bombas_1389 Cabe\u00e7a sextavada.334",
+    "caixa_bombas_1390 Haste.338",
+    "caixa_bombas_1391 Arruela.669",
+    "caixa_bombas_1392 Porca.334",
+    "caixa_bombas_1393 Ponta de prisioneiro.334",
+    "caixa_bombas_1394 Arruela.670",
+    "caixa_bombas_1395 Cabe\u00e7a sextavada.335",
+    "caixa_bombas_1396 Haste.339",
+    "caixa_bombas_1397 Arruela.671",
+    "caixa_bombas_1398 Porca.335",
+    "caixa_bombas_1399 Ponta de prisioneiro.335",
+    "caixa_bombas_1400 Arruela.672",
+    "caixa_bombas_1401 Cabe\u00e7a sextavada.336",
+    "caixa_bombas_1402 Haste.340",
+    "caixa_bombas_1403 Arruela.673",
+    "caixa_bombas_1404 Porca.336",
+    "caixa_bombas_1405 Ponta de prisioneiro.336",
+    "caixa_bombas_1406 Arruela.674",
+    "caixa_bombas_1407 Cabe\u00e7a sextavada.337",
+    "caixa_bombas_1408 Haste.341",
+    "caixa_bombas_1409 Arruela.675",
+    "caixa_bombas_1410 Porca.337",
+    "caixa_bombas_1411 Ponta de prisioneiro.337",
+    "caixa_bombas_1412 Arruela.676",
+    "caixa_bombas_1413 Cabe\u00e7a sextavada.338",
+    "caixa_bombas_1414 Haste.342",
+    "caixa_bombas_1415 Arruela.677",
+    "caixa_bombas_1416 Porca.338",
+    "caixa_bombas_1417 Ponta de prisioneiro.338",
+    "caixa_bombas_1418 Arruela.678",
+    "caixa_bombas_1419 Cabe\u00e7a sextavada.339",
+    "caixa_bombas_1420 Haste.343",
+    "caixa_bombas_1421 Arruela.679",
+    "caixa_bombas_1422 Porca.339",
+    "caixa_bombas_1423 Ponta de prisioneiro.339",
+    "caixa_bombas_1424 Arruela.680",
+    "caixa_bombas_1425 Cabe\u00e7a sextavada.340",
+    "caixa_bombas_1426 Haste.344",
+    "caixa_bombas_1427 Arruela.681",
+    "caixa_bombas_1428 Porca.340",
+    "caixa_bombas_1429 Ponta de prisioneiro.340",
+    "caixa_bombas_1430 Castelo.004",
+    "caixa_bombas_1431 Sobreposta.004",
+    "caixa_bombas_1432 L\u00e2mina.004",
+    "caixa_bombas_1433 Guia.008",
+    "caixa_bombas_1434 Guia.009",
+    "caixa_bombas_1435 Travessa.010",
+    "caixa_bombas_1436 Haste.345",
+    "caixa_bombas_1437 Bucha.004",
+    "caixa_bombas_1570 Montante.023",
+    "caixa_bombas_1571 Base de apoio.001",
+    "caixa_bombas_1572 Arruela.714",
+    "caixa_bombas_1573 Cabe\u00e7a sextavada.357",
+    "caixa_bombas_1574 Haste.362",
+    "caixa_bombas_1575 Arruela.715",
+    "caixa_bombas_1576 Porca.357",
+    "caixa_bombas_1577 Ponta de prisioneiro.357",
+    "caixa_bombas_1635 Ber\u00e7o da caixa",
+    "caixa_bombas_1636 Fundo",
+    "caixa_bombas_1637 Fundo revestido",
+    "caixa_bombas_1638 Parede",
+    "caixa_bombas_1639 Forro",
+    "caixa_bombas_1640 Testeira",
+    "caixa_bombas_1641 Forro.001",
+    "caixa_bombas_1642 Cinta",
+    "caixa_bombas_1643 Cinta.001",
+    "caixa_bombas_1644 Cinta.002",
+    "caixa_bombas_1645 Cinta.003",
+    "caixa_bombas_1648 Enrijecedor",
+    "caixa_bombas_1649 Enrijecedor.001",
+    "caixa_bombas_1650 Enrijecedor.002",
+    "caixa_bombas_1651 Enrijecedor.003",
+    "caixa_bombas_1652 Enrijecedor.004",
+    "caixa_bombas_1653 Enrijecedor.005",
+    "caixa_bombas_1654 Enrijecedor.006",
+    "caixa_bombas_1655 Enrijecedor.007",
+    "caixa_bombas_1656 Enrijecedor.008",
+    "caixa_bombas_1657 Enrijecedor.009",
+    "caixa_bombas_1658 Enrijecedor.010",
+    "caixa_bombas_1659 Enrijecedor.011",
+    "caixa_bombas_1774 Parede.001",
+    "caixa_bombas_1775 Forro.002",
+    "caixa_bombas_1776 Testeira.001",
+    "caixa_bombas_1777 Forro.003",
+    "caixa_bombas_1778 Cinta.006",
+    "caixa_bombas_1779 Cinta.007",
+    "caixa_bombas_1780 Cinta.008",
+    "caixa_bombas_1781 Cinta.009",
+    "caixa_bombas_1784 Enrijecedor.012",
+    "caixa_bombas_1785 Enrijecedor.013",
+    "caixa_bombas_1786 Enrijecedor.014",
+    "caixa_bombas_1787 Enrijecedor.015",
+    "caixa_bombas_1788 Enrijecedor.016",
+    "caixa_bombas_1789 Enrijecedor.017",
+    "caixa_bombas_1790 Enrijecedor.018",
+    "caixa_bombas_1791 Enrijecedor.019",
+    "caixa_bombas_1792 Enrijecedor.020",
+    "caixa_bombas_1793 Enrijecedor.021",
+    "caixa_bombas_1794 Enrijecedor.022",
+    "caixa_bombas_1795 Enrijecedor.023",
+    "caixa_bombas_1977 Radier",
+    "caixa_bombas_1978 Parede lateral",
+    "caixa_bombas_1979 Parede longa.001",
+    "caixa_bombas_2174 Montante de escada",
+    "caixa_bombas_2175 Montante de escada.001",
+    "caixa_bombas_2176 Degrau",
+    "caixa_bombas_2177 Degrau.001",
+    "caixa_bombas_2178 Degrau.002",
+    "caixa_bombas_2179 Degrau.003",
+    "caixa_bombas_2180 Degrau.004",
+    "caixa_bombas_2182 Suporte",
+    "caixa_bombas_2185 Suporte.002",
+    "caixa_bombas_2189 Ralo",
+    "caixa_bombas_2190 Grade | portante",
+    "caixa_bombas_2191 Grade | portante.001",
+    "caixa_bombas_2192 Grade | portante.002",
+    "caixa_bombas_2193 Grade | portante.003",
+    "caixa_bombas_2194 Grade | portante.004",
+    "caixa_bombas_2195 Grade | portante.005",
+    "caixa_bombas_2196 Grade | portante.006",
+    "caixa_bombas_2197 Grade | portante.007",
+    "caixa_bombas_2198 Grade | portante.008",
+    "caixa_bombas_2199 Grade | portante.009",
+    "caixa_bombas_2200 Grade | portante.010",
+    "caixa_bombas_2201 Grade | portante.011",
+    "caixa_bombas_2202 Grade | travessa",
+    "caixa_bombas_2203 Grade | travessa.001",
+    "caixa_bombas_2204 Grade | travessa.002",
+    "caixa_bombas_2205 Grade | travessa.003",
+    "caixa_bombas_2206 Grade | travessa.004",
+    "caixa_bombas_2207 Grade | travessa.005",
+    "caixa_bombas_2208 Grade | travessa.006",
+    "caixa_bombas_2209 Grade | travessa.007",
+    "caixa_bombas_2210 Grade | travessa.008",
+    "caixa_bombas_2211 Grade | travessa.009",
+    "caixa_bombas_2212 Grade | travessa.010",
+    "caixa_bombas_2213 Grade | travessa.011",
+    "caixa_bombas_2214 Grade | travessa.012",
+    "caixa_bombas_2215 Grade | travessa.013",
+    "caixa_bombas_2216 Grade | travessa.014",
+    "caixa_bombas_2217 Grade | travessa.015",
+    "caixa_bombas_2218 Funda\u00e7\u00e3o",
+    "caixa_bombas_2219 Longarina",
+    "caixa_bombas_2220 Arruela.236",
+    "caixa_bombas_2221 Cabe\u00e7a sextavada.118",
+    "caixa_bombas_2222 Haste.119",
+    "caixa_bombas_2223 Arruela.237",
+    "caixa_bombas_2224 Porca.118",
+    "caixa_bombas_2225 Ponta de prisioneiro.118",
+    "caixa_bombas_2226 Arruela.238",
+    "caixa_bombas_2227 Cabe\u00e7a sextavada.119",
+    "caixa_bombas_2228 Haste.120",
+    "caixa_bombas_2229 Arruela.239",
+    "caixa_bombas_2230 Porca.119",
+    "caixa_bombas_2231 Ponta de prisioneiro.119",
+    "caixa_bombas_2232 Arruela.240",
+    "caixa_bombas_2233 Cabe\u00e7a sextavada.120",
+    "caixa_bombas_2234 Haste.121",
+    "caixa_bombas_2235 Arruela.241",
+    "caixa_bombas_2236 Porca.120",
+    "caixa_bombas_2237 Ponta de prisioneiro.120",
+    "caixa_bombas_2238 Longarina.001",
+    "caixa_bombas_2239 Arruela.242",
+    "caixa_bombas_2240 Cabe\u00e7a sextavada.121",
+    "caixa_bombas_2241 Haste.122",
+    "caixa_bombas_2242 Arruela.243",
+    "caixa_bombas_2243 Porca.121",
+    "caixa_bombas_2244 Ponta de prisioneiro.121",
+    "caixa_bombas_2245 Arruela.244",
+    "caixa_bombas_2246 Cabe\u00e7a sextavada.122",
+    "caixa_bombas_2247 Haste.123",
+    "caixa_bombas_2248 Arruela.245",
+    "caixa_bombas_2249 Porca.122",
+    "caixa_bombas_2250 Ponta de prisioneiro.122",
+    "caixa_bombas_2251 Arruela.246",
+    "caixa_bombas_2252 Cabe\u00e7a sextavada.123",
+    "caixa_bombas_2253 Haste.124",
+    "caixa_bombas_2254 Arruela.247",
+    "caixa_bombas_2255 Porca.123",
+    "caixa_bombas_2256 Ponta de prisioneiro.123",
+    "caixa_bombas_2257 Arruela.248",
+    "caixa_bombas_2258 Cabe\u00e7a sextavada.124",
+    "caixa_bombas_2259 Haste.125",
+    "caixa_bombas_2260 Arruela.249",
+    "caixa_bombas_2261 Porca.124",
+    "caixa_bombas_2262 Ponta de prisioneiro.124",
+    "caixa_bombas_2263 Mesa",
+    "caixa_bombas_2264 Mesa.001",
+    "caixa_bombas_2265 Pedestal",
+    "caixa_bombas_2266 Sapata",
+    "caixa_bombas_2267 Arruela.250",
+    "caixa_bombas_2268 Cabe\u00e7a sextavada.125",
+    "caixa_bombas_2269 Haste.126",
+    "caixa_bombas_2270 Arruela.251",
+    "caixa_bombas_2271 Porca.125",
+    "caixa_bombas_2272 Ponta de prisioneiro.125",
+    "caixa_bombas_2273 Arruela.252",
+    "caixa_bombas_2274 Cabe\u00e7a sextavada.126",
+    "caixa_bombas_2275 Haste.127",
+    "caixa_bombas_2276 Arruela.253",
+    "caixa_bombas_2277 Porca.126",
+    "caixa_bombas_2278 Ponta de prisioneiro.126",
+    "caixa_bombas_2279 Mancal",
+    "caixa_bombas_2280 Graxeira",
+    "caixa_bombas_2281 Pedestal.001",
+    "caixa_bombas_2282 Sapata.001",
+    "caixa_bombas_2283 Arruela.254",
+    "caixa_bombas_2284 Cabe\u00e7a sextavada.127",
+    "caixa_bombas_2285 Haste.128",
+    "caixa_bombas_2286 Arruela.255",
+    "caixa_bombas_2287 Porca.127",
+    "caixa_bombas_2288 Ponta de prisioneiro.127",
+    "caixa_bombas_2289 Arruela.256",
+    "caixa_bombas_2290 Cabe\u00e7a sextavada.128",
+    "caixa_bombas_2291 Haste.129",
+    "caixa_bombas_2292 Arruela.257",
+    "caixa_bombas_2293 Porca.128",
+    "caixa_bombas_2294 Ponta de prisioneiro.128",
+    "caixa_bombas_2295 Mancal.001",
+    "caixa_bombas_2296 Graxeira.001",
+    "caixa_bombas_2297 Porta-mancais",
+    "caixa_bombas_2298 Retentor",
+    "caixa_bombas_2299 Arruela.258",
+    "caixa_bombas_2300 Cabe\u00e7a sextavada.129",
+    "caixa_bombas_2301 Haste.130",
+    "caixa_bombas_2302 Arruela.259",
+    "caixa_bombas_2303 Porca.129",
+    "caixa_bombas_2304 Ponta de prisioneiro.129",
+    "caixa_bombas_2305 Arruela.260",
+    "caixa_bombas_2306 Cabe\u00e7a sextavada.130",
+    "caixa_bombas_2307 Haste.131",
+    "caixa_bombas_2308 Arruela.261",
+    "caixa_bombas_2309 Porca.130",
+    "caixa_bombas_2310 Ponta de prisioneiro.130",
+    "caixa_bombas_2311 Arruela.262",
+    "caixa_bombas_2312 Cabe\u00e7a sextavada.131",
+    "caixa_bombas_2313 Haste.132",
+    "caixa_bombas_2314 Arruela.263",
+    "caixa_bombas_2315 Porca.131",
+    "caixa_bombas_2316 Ponta de prisioneiro.131",
+    "caixa_bombas_2317 Arruela.264",
+    "caixa_bombas_2318 Cabe\u00e7a sextavada.132",
+    "caixa_bombas_2319 Haste.133",
+    "caixa_bombas_2320 Arruela.265",
+    "caixa_bombas_2321 Porca.132",
+    "caixa_bombas_2322 Ponta de prisioneiro.132",
+    "caixa_bombas_2323 Arruela.266",
+    "caixa_bombas_2324 Cabe\u00e7a sextavada.133",
+    "caixa_bombas_2325 Haste.134",
+    "caixa_bombas_2326 Arruela.267",
+    "caixa_bombas_2327 Porca.133",
+    "caixa_bombas_2328 Ponta de prisioneiro.133",
+    "caixa_bombas_2329 Arruela.268",
+    "caixa_bombas_2330 Cabe\u00e7a sextavada.134",
+    "caixa_bombas_2331 Haste.135",
+    "caixa_bombas_2332 Arruela.269",
+    "caixa_bombas_2333 Porca.134",
+    "caixa_bombas_2334 Ponta de prisioneiro.134",
+    "caixa_bombas_2335 Arruela.270",
+    "caixa_bombas_2336 Cabe\u00e7a sextavada.135",
+    "caixa_bombas_2337 Haste.136",
+    "caixa_bombas_2338 Arruela.271",
+    "caixa_bombas_2339 Porca.135",
+    "caixa_bombas_2340 Ponta de prisioneiro.135",
+    "caixa_bombas_2341 Arruela.272",
+    "caixa_bombas_2342 Cabe\u00e7a sextavada.136",
+    "caixa_bombas_2343 Haste.137",
+    "caixa_bombas_2344 Arruela.273",
+    "caixa_bombas_2345 Porca.136",
+    "caixa_bombas_2346 Ponta de prisioneiro.136",
+    "caixa_bombas_2347 Estator",
+    "caixa_bombas_2348 Aleta",
+    "caixa_bombas_2349 Aleta.001",
+    "caixa_bombas_2350 Aleta.002",
+    "caixa_bombas_2351 Aleta.003",
+    "caixa_bombas_2352 Aleta.004",
+    "caixa_bombas_2353 Aleta.005",
+    "caixa_bombas_2354 Aleta.006",
+    "caixa_bombas_2355 Aleta.007",
+    "caixa_bombas_2356 Aleta.008",
+    "caixa_bombas_2357 Aleta.009",
+    "caixa_bombas_2358 Aleta.010",
+    "caixa_bombas_2359 Aleta.011",
+    "caixa_bombas_2360 Aleta.012",
+    "caixa_bombas_2361 Aleta.013",
+    "caixa_bombas_2362 Aleta.014",
+    "caixa_bombas_2363 Aleta.015",
+    "caixa_bombas_2364 Aleta.016",
+    "caixa_bombas_2365 Aleta.017",
+    "caixa_bombas_2366 Aleta.018",
+    "caixa_bombas_2367 Aleta.019",
+    "caixa_bombas_2368 Aleta.020",
+    "caixa_bombas_2369 Aleta.021",
+    "caixa_bombas_2370 Aleta.022",
+    "caixa_bombas_2371 Aleta.023",
+    "caixa_bombas_2372 Aleta.024",
+    "caixa_bombas_2373 Aleta.025",
+    "caixa_bombas_2374 Aleta.026",
+    "caixa_bombas_2375 Aleta.027",
+    "caixa_bombas_2376 Aleta.028",
+    "caixa_bombas_2377 Aleta.029",
+    "caixa_bombas_2378 Aleta.030",
+    "caixa_bombas_2379 Aleta.031",
+    "caixa_bombas_2380 Aleta.032",
+    "caixa_bombas_2381 Aleta.033",
+    "caixa_bombas_2382 Aleta.034",
+    "caixa_bombas_2383 Aleta.035",
+    "caixa_bombas_2384 Escudo",
+    "caixa_bombas_2385 Arruela.286",
+    "caixa_bombas_2386 Cabe\u00e7a sextavada.143",
+    "caixa_bombas_2387 Haste.144",
+    "caixa_bombas_2388 Arruela.287",
+    "caixa_bombas_2389 Porca.143",
+    "caixa_bombas_2390 Ponta de prisioneiro.143",
+    "caixa_bombas_2391 Arruela.288",
+    "caixa_bombas_2392 Cabe\u00e7a sextavada.144",
+    "caixa_bombas_2393 Haste.145",
+    "caixa_bombas_2394 Arruela.289",
+    "caixa_bombas_2395 Porca.144",
+    "caixa_bombas_2396 Ponta de prisioneiro.144",
+    "caixa_bombas_2397 Arruela.290",
+    "caixa_bombas_2398 Cabe\u00e7a sextavada.145",
+    "caixa_bombas_2399 Haste.146",
+    "caixa_bombas_2400 Arruela.291",
+    "caixa_bombas_2401 Porca.145",
+    "caixa_bombas_2402 Ponta de prisioneiro.145",
+    "caixa_bombas_2403 Arruela.292",
+    "caixa_bombas_2404 Cabe\u00e7a sextavada.146",
+    "caixa_bombas_2405 Haste.147",
+    "caixa_bombas_2406 Arruela.293",
+    "caixa_bombas_2407 Porca.146",
+    "caixa_bombas_2408 Ponta de prisioneiro.146",
+    "caixa_bombas_2409 Arruela.294",
+    "caixa_bombas_2410 Cabe\u00e7a sextavada.147",
+    "caixa_bombas_2411 Haste.148",
+    "caixa_bombas_2412 Arruela.295",
+    "caixa_bombas_2413 Porca.147",
+    "caixa_bombas_2414 Ponta de prisioneiro.147",
+    "caixa_bombas_2415 Arruela.296",
+    "caixa_bombas_2416 Cabe\u00e7a sextavada.148",
+    "caixa_bombas_2417 Haste.149",
+    "caixa_bombas_2418 Arruela.297",
+    "caixa_bombas_2419 Porca.148",
+    "caixa_bombas_2420 Ponta de prisioneiro.148",
+    "caixa_bombas_2421 Arruela.298",
+    "caixa_bombas_2422 Cabe\u00e7a sextavada.149",
+    "caixa_bombas_2423 Haste.150",
+    "caixa_bombas_2424 Arruela.299",
+    "caixa_bombas_2425 Porca.149",
+    "caixa_bombas_2426 Ponta de prisioneiro.149",
+    "caixa_bombas_2427 Arruela.300",
+    "caixa_bombas_2428 Cabe\u00e7a sextavada.150",
+    "caixa_bombas_2429 Haste.151",
+    "caixa_bombas_2430 Arruela.301",
+    "caixa_bombas_2431 Porca.150",
+    "caixa_bombas_2432 Ponta de prisioneiro.150",
+    "caixa_bombas_2433 Arruela.302",
+    "caixa_bombas_2434 Cabe\u00e7a sextavada.151",
+    "caixa_bombas_2435 Haste.152",
+    "caixa_bombas_2436 Arruela.303",
+    "caixa_bombas_2437 Porca.151",
+    "caixa_bombas_2438 Ponta de prisioneiro.151",
+    "caixa_bombas_2439 Arruela.304",
+    "caixa_bombas_2440 Cabe\u00e7a sextavada.152",
+    "caixa_bombas_2441 Haste.153",
+    "caixa_bombas_2442 Arruela.305",
+    "caixa_bombas_2443 Porca.152",
+    "caixa_bombas_2444 Ponta de prisioneiro.152",
+    "caixa_bombas_2445 P\u00e9 do motor",
+    "caixa_bombas_2446 Base do motor",
+    "caixa_bombas_2447 Arruela.306",
+    "caixa_bombas_2448 Cabe\u00e7a sextavada.153",
+    "caixa_bombas_2449 Haste.154",
+    "caixa_bombas_2450 Arruela.307",
+    "caixa_bombas_2451 Porca.153",
+    "caixa_bombas_2452 Ponta de prisioneiro.153",
+    "caixa_bombas_2453 P\u00e9 do motor.001",
+    "caixa_bombas_2454 Base do motor.001",
+    "caixa_bombas_2455 Arruela.308",
+    "caixa_bombas_2456 Cabe\u00e7a sextavada.154",
+    "caixa_bombas_2457 Haste.155",
+    "caixa_bombas_2458 Arruela.309",
+    "caixa_bombas_2459 Porca.154",
+    "caixa_bombas_2460 Ponta de prisioneiro.154",
+    "caixa_bombas_2461 Escudo.001",
+    "caixa_bombas_2462 Arruela.310",
+    "caixa_bombas_2463 Cabe\u00e7a sextavada.155",
+    "caixa_bombas_2464 Haste.156",
+    "caixa_bombas_2465 Arruela.311",
+    "caixa_bombas_2466 Porca.155",
+    "caixa_bombas_2467 Ponta de prisioneiro.155",
+    "caixa_bombas_2468 Arruela.312",
+    "caixa_bombas_2469 Cabe\u00e7a sextavada.156",
+    "caixa_bombas_2470 Haste.157",
+    "caixa_bombas_2471 Arruela.313",
+    "caixa_bombas_2472 Porca.156",
+    "caixa_bombas_2473 Ponta de prisioneiro.156",
+    "caixa_bombas_2474 Arruela.314",
+    "caixa_bombas_2475 Cabe\u00e7a sextavada.157",
+    "caixa_bombas_2476 Haste.158",
+    "caixa_bombas_2477 Arruela.315",
+    "caixa_bombas_2478 Porca.157",
+    "caixa_bombas_2479 Ponta de prisioneiro.157",
+    "caixa_bombas_2480 Arruela.316",
+    "caixa_bombas_2481 Cabe\u00e7a sextavada.158",
+    "caixa_bombas_2482 Haste.159",
+    "caixa_bombas_2483 Arruela.317",
+    "caixa_bombas_2484 Porca.158",
+    "caixa_bombas_2485 Ponta de prisioneiro.158",
+    "caixa_bombas_2486 Arruela.318",
+    "caixa_bombas_2487 Cabe\u00e7a sextavada.159",
+    "caixa_bombas_2488 Haste.160",
+    "caixa_bombas_2489 Arruela.319",
+    "caixa_bombas_2490 Porca.159",
+    "caixa_bombas_2491 Ponta de prisioneiro.159",
+    "caixa_bombas_2492 Arruela.320",
+    "caixa_bombas_2493 Cabe\u00e7a sextavada.160",
+    "caixa_bombas_2494 Haste.161",
+    "caixa_bombas_2495 Arruela.321",
+    "caixa_bombas_2496 Porca.160",
+    "caixa_bombas_2497 Ponta de prisioneiro.160",
+    "caixa_bombas_2498 Arruela.322",
+    "caixa_bombas_2499 Cabe\u00e7a sextavada.161",
+    "caixa_bombas_2500 Haste.162",
+    "caixa_bombas_2501 Arruela.323",
+    "caixa_bombas_2502 Porca.161",
+    "caixa_bombas_2503 Ponta de prisioneiro.161",
+    "caixa_bombas_2504 Arruela.324",
+    "caixa_bombas_2505 Cabe\u00e7a sextavada.162",
+    "caixa_bombas_2506 Haste.163",
+    "caixa_bombas_2507 Arruela.325",
+    "caixa_bombas_2508 Porca.162",
+    "caixa_bombas_2509 Ponta de prisioneiro.162",
+    "caixa_bombas_2510 Arruela.326",
+    "caixa_bombas_2511 Cabe\u00e7a sextavada.163",
+    "caixa_bombas_2512 Haste.164",
+    "caixa_bombas_2513 Arruela.327",
+    "caixa_bombas_2514 Porca.163",
+    "caixa_bombas_2515 Ponta de prisioneiro.163",
+    "caixa_bombas_2516 Arruela.328",
+    "caixa_bombas_2517 Cabe\u00e7a sextavada.164",
+    "caixa_bombas_2518 Haste.165",
+    "caixa_bombas_2519 Arruela.329",
+    "caixa_bombas_2520 Porca.164",
+    "caixa_bombas_2521 Ponta de prisioneiro.164",
+    "caixa_bombas_2522 P\u00e9 do motor.002",
+    "caixa_bombas_2523 Base do motor.002",
+    "caixa_bombas_2524 Arruela.330",
+    "caixa_bombas_2525 Cabe\u00e7a sextavada.165",
+    "caixa_bombas_2526 Haste.166",
+    "caixa_bombas_2527 Arruela.331",
+    "caixa_bombas_2528 Porca.165",
+    "caixa_bombas_2529 Ponta de prisioneiro.165",
+    "caixa_bombas_2530 P\u00e9 do motor.003",
+    "caixa_bombas_2531 Base do motor.003",
+    "caixa_bombas_2532 Arruela.332",
+    "caixa_bombas_2533 Cabe\u00e7a sextavada.166",
+    "caixa_bombas_2534 Haste.167",
+    "caixa_bombas_2535 Arruela.333",
+    "caixa_bombas_2536 Porca.166",
+    "caixa_bombas_2537 Ponta de prisioneiro.166",
+    "caixa_bombas_2538 Tampa dianteira",
+    "caixa_bombas_2539 Ventilador",
+    "caixa_bombas_2540 Tela escura",
+    "caixa_bombas_2541 Aro da tela",
+    "caixa_bombas_2542 Aro da tela.001",
+    "caixa_bombas_2543 Aro da tela.002",
+    "caixa_bombas_2544 Aro da tela.003",
+    "caixa_bombas_2545 Aro da tela.004",
+    "caixa_bombas_2546 Aro da tela.005",
+    "caixa_bombas_2547 Aro da tela.006",
+    "caixa_bombas_2548 Aro da tela.007",
+    "caixa_bombas_2549 Aro da tela.008",
+    "caixa_bombas_2550 Raio da tela",
+    "caixa_bombas_2551 Raio da tela.001",
+    "caixa_bombas_2552 Raio da tela.002",
+    "caixa_bombas_2553 Raio da tela.003",
+    "caixa_bombas_2554 Raio da tela.004",
+    "caixa_bombas_2555 Raio da tela.005",
+    "caixa_bombas_2556 Raio da tela.006",
+    "caixa_bombas_2557 Raio da tela.007",
+    "caixa_bombas_2558 Cubo da tela",
+    "caixa_bombas_2559 Caixa de liga\u00e7\u00e3o",
+    "caixa_bombas_2560 Tampa de bornes",
+    "caixa_bombas_2561 Plaqueta de identifica\u00e7\u00e3o",
+    "caixa_bombas_2562 Campo gravado",
+    "caixa_bombas_2563 Grava\u00e7\u00e3o",
+    "caixa_bombas_2564 Grava\u00e7\u00e3o.001",
+    "caixa_bombas_2565 Grava\u00e7\u00e3o.002",
+    "caixa_bombas_2566 Grava\u00e7\u00e3o.003",
+    "caixa_bombas_2567 Rebite",
+    "caixa_bombas_2568 Rebite.001",
+    "caixa_bombas_2569 Prensa-cabo",
+    "caixa_bombas_2570 Luva",
+    "caixa_bombas_2571 Flex\u00edvel",
+    "caixa_bombas_2572 Curva de eletroduto",
+    "caixa_bombas_2573 Eletroduto",
+    "caixa_bombas_2574 Anel",
+    "caixa_bombas_2575 Anel.001",
+    "caixa_bombas_2576 Anel.002",
+    "caixa_bombas_2577 Anel.003",
+    "caixa_bombas_2578 Anel.004",
+    "caixa_bombas_2579 Anel.005",
+    "caixa_bombas_2580 Anel.006",
+    "caixa_bombas_2581 Anel.007",
+    "caixa_bombas_2582 Anel.008",
+    "caixa_bombas_2583 Anel.009",
+    "caixa_bombas_2584 Anel.010",
+    "caixa_bombas_2585 Anel.011",
+    "caixa_bombas_2586 Anel.012",
+    "caixa_bombas_2587 Anel.013",
+    "caixa_bombas_2588 Anel.014",
+    "caixa_bombas_2589 Anel.015",
+    "caixa_bombas_2590 Anel.016",
+    "caixa_bombas_2591 Anel.017",
+    "caixa_bombas_2592 Anel.018",
+    "caixa_bombas_2593 Anel.019",
+    "caixa_bombas_2594 Anel.020",
+    "caixa_bombas_2595 Anel.021",
+    "caixa_bombas_2596 Anel.022",
+    "caixa_bombas_2597 Anel.023",
+    "caixa_bombas_2598 Anel.024",
+    "caixa_bombas_2599 Anel.025",
+    "caixa_bombas_2600 Anel.026",
+    "caixa_bombas_2601 Anel.027",
+    "caixa_bombas_2602 Anel.028",
+    "caixa_bombas_2603 Anel.029",
+    "caixa_bombas_2604 Anel.030",
+    "caixa_bombas_2605 Anel.031",
+    "caixa_bombas_2606 Anel.032",
+    "caixa_bombas_2607 Anel.033",
+    "caixa_bombas_2608 Anel.034",
+    "caixa_bombas_2609 Anel.035",
+    "caixa_bombas_2610 Anel.036",
+    "caixa_bombas_2611 Anel.037",
+    "caixa_bombas_2612 Anel.038",
+    "caixa_bombas_2613 Anel.039",
+    "caixa_bombas_2614 Anel.040",
+    "caixa_bombas_2615 Anel.041",
+    "caixa_bombas_2616 Anel.042",
+    "caixa_bombas_2617 Anel.043",
+    "caixa_bombas_2618 Anel.044",
+    "caixa_bombas_2619 Anel.045",
+    "caixa_bombas_2620 Anel.046",
+    "caixa_bombas_2621 Anel.047",
+    "caixa_bombas_2622 Anel.048",
+    "caixa_bombas_2623 Anel.049",
+    "caixa_bombas_2624 Bucha de piso",
+    "caixa_bombas_2625 Veda\u00e7\u00e3o",
+    "caixa_bombas_2626 Funda\u00e7\u00e3o.001",
+    "caixa_bombas_2627 Longarina.002",
+    "caixa_bombas_2628 Arruela.520",
+    "caixa_bombas_2629 Cabe\u00e7a sextavada.260",
+    "caixa_bombas_2630 Haste.263",
+    "caixa_bombas_2631 Arruela.521",
+    "caixa_bombas_2632 Porca.260",
+    "caixa_bombas_2633 Ponta de prisioneiro.260",
+    "caixa_bombas_2634 Arruela.522",
+    "caixa_bombas_2635 Cabe\u00e7a sextavada.261",
+    "caixa_bombas_2636 Haste.264",
+    "caixa_bombas_2637 Arruela.523",
+    "caixa_bombas_2638 Porca.261",
+    "caixa_bombas_2639 Ponta de prisioneiro.261",
+    "caixa_bombas_2640 Arruela.524",
+    "caixa_bombas_2641 Cabe\u00e7a sextavada.262",
+    "caixa_bombas_2642 Haste.265",
+    "caixa_bombas_2643 Arruela.525",
+    "caixa_bombas_2644 Porca.262",
+    "caixa_bombas_2645 Ponta de prisioneiro.262",
+    "caixa_bombas_2646 Longarina.003",
+    "caixa_bombas_2647 Arruela.526",
+    "caixa_bombas_2648 Cabe\u00e7a sextavada.263",
+    "caixa_bombas_2649 Haste.266",
+    "caixa_bombas_2650 Arruela.527",
+    "caixa_bombas_2651 Porca.263",
+    "caixa_bombas_2652 Ponta de prisioneiro.263",
+    "caixa_bombas_2653 Arruela.528",
+    "caixa_bombas_2654 Cabe\u00e7a sextavada.264",
+    "caixa_bombas_2655 Haste.267",
+    "caixa_bombas_2656 Arruela.529",
+    "caixa_bombas_2657 Porca.264",
+    "caixa_bombas_2658 Ponta de prisioneiro.264",
+    "caixa_bombas_2659 Arruela.530",
+    "caixa_bombas_2660 Cabe\u00e7a sextavada.265",
+    "caixa_bombas_2661 Haste.268",
+    "caixa_bombas_2662 Arruela.531",
+    "caixa_bombas_2663 Porca.265",
+    "caixa_bombas_2664 Ponta de prisioneiro.265",
+    "caixa_bombas_2665 Arruela.532",
+    "caixa_bombas_2666 Cabe\u00e7a sextavada.266",
+    "caixa_bombas_2667 Haste.269",
+    "caixa_bombas_2668 Arruela.533",
+    "caixa_bombas_2669 Porca.266",
+    "caixa_bombas_2670 Ponta de prisioneiro.266",
+    "caixa_bombas_2671 Mesa.002",
+    "caixa_bombas_2672 Mesa.003",
+    "caixa_bombas_2673 Pedestal.002",
+    "caixa_bombas_2674 Sapata.002",
+    "caixa_bombas_2675 Arruela.534",
+    "caixa_bombas_2676 Cabe\u00e7a sextavada.267",
+    "caixa_bombas_2677 Haste.270",
+    "caixa_bombas_2678 Arruela.535",
+    "caixa_bombas_2679 Porca.267",
+    "caixa_bombas_2680 Ponta de prisioneiro.267",
+    "caixa_bombas_2681 Arruela.536",
+    "caixa_bombas_2682 Cabe\u00e7a sextavada.268",
+    "caixa_bombas_2683 Haste.271",
+    "caixa_bombas_2684 Arruela.537",
+    "caixa_bombas_2685 Porca.268",
+    "caixa_bombas_2686 Ponta de prisioneiro.268",
+    "caixa_bombas_2687 Mancal.002",
+    "caixa_bombas_2688 Graxeira.002",
+    "caixa_bombas_2689 Pedestal.003",
+    "caixa_bombas_2690 Sapata.003",
+    "caixa_bombas_2691 Arruela.538",
+    "caixa_bombas_2692 Cabe\u00e7a sextavada.269",
+    "caixa_bombas_2693 Haste.272",
+    "caixa_bombas_2694 Arruela.539",
+    "caixa_bombas_2695 Porca.269",
+    "caixa_bombas_2696 Ponta de prisioneiro.269",
+    "caixa_bombas_2697 Arruela.540",
+    "caixa_bombas_2698 Cabe\u00e7a sextavada.270",
+    "caixa_bombas_2699 Haste.273",
+    "caixa_bombas_2700 Arruela.541",
+    "caixa_bombas_2701 Porca.270",
+    "caixa_bombas_2702 Ponta de prisioneiro.270",
+    "caixa_bombas_2703 Mancal.003",
+    "caixa_bombas_2704 Graxeira.003",
+    "caixa_bombas_2705 Porta-mancais.001",
+    "caixa_bombas_2706 Retentor.001",
+    "caixa_bombas_2707 Arruela.542",
+    "caixa_bombas_2708 Cabe\u00e7a sextavada.271",
+    "caixa_bombas_2709 Haste.274",
+    "caixa_bombas_2710 Arruela.543",
+    "caixa_bombas_2711 Porca.271",
+    "caixa_bombas_2712 Ponta de prisioneiro.271",
+    "caixa_bombas_2713 Arruela.544",
+    "caixa_bombas_2714 Cabe\u00e7a sextavada.272",
+    "caixa_bombas_2715 Haste.275",
+    "caixa_bombas_2716 Arruela.545",
+    "caixa_bombas_2717 Porca.272",
+    "caixa_bombas_2718 Ponta de prisioneiro.272",
+    "caixa_bombas_2719 Arruela.546",
+    "caixa_bombas_2720 Cabe\u00e7a sextavada.273",
+    "caixa_bombas_2721 Haste.276",
+    "caixa_bombas_2722 Arruela.547",
+    "caixa_bombas_2723 Porca.273",
+    "caixa_bombas_2724 Ponta de prisioneiro.273",
+    "caixa_bombas_2725 Arruela.548",
+    "caixa_bombas_2726 Cabe\u00e7a sextavada.274",
+    "caixa_bombas_2727 Haste.277",
+    "caixa_bombas_2728 Arruela.549",
+    "caixa_bombas_2729 Porca.274",
+    "caixa_bombas_2730 Ponta de prisioneiro.274",
+    "caixa_bombas_2731 Arruela.550",
+    "caixa_bombas_2732 Cabe\u00e7a sextavada.275",
+    "caixa_bombas_2733 Haste.278",
+    "caixa_bombas_2734 Arruela.551",
+    "caixa_bombas_2735 Porca.275",
+    "caixa_bombas_2736 Ponta de prisioneiro.275",
+    "caixa_bombas_2737 Arruela.552",
+    "caixa_bombas_2738 Cabe\u00e7a sextavada.276",
+    "caixa_bombas_2739 Haste.279",
+    "caixa_bombas_2740 Arruela.553",
+    "caixa_bombas_2741 Porca.276",
+    "caixa_bombas_2742 Ponta de prisioneiro.276",
+    "caixa_bombas_2743 Arruela.554",
+    "caixa_bombas_2744 Cabe\u00e7a sextavada.277",
+    "caixa_bombas_2745 Haste.280",
+    "caixa_bombas_2746 Arruela.555",
+    "caixa_bombas_2747 Porca.277",
+    "caixa_bombas_2748 Ponta de prisioneiro.277",
+    "caixa_bombas_2749 Arruela.556",
+    "caixa_bombas_2750 Cabe\u00e7a sextavada.278",
+    "caixa_bombas_2751 Haste.281",
+    "caixa_bombas_2752 Arruela.557",
+    "caixa_bombas_2753 Porca.278",
+    "caixa_bombas_2754 Ponta de prisioneiro.278",
+    "caixa_bombas_2755 Estator.001",
+    "caixa_bombas_2756 Aleta.036",
+    "caixa_bombas_2757 Aleta.037",
+    "caixa_bombas_2758 Aleta.038",
+    "caixa_bombas_2759 Aleta.039",
+    "caixa_bombas_2760 Aleta.040",
+    "caixa_bombas_2761 Aleta.041",
+    "caixa_bombas_2762 Aleta.042",
+    "caixa_bombas_2763 Aleta.043",
+    "caixa_bombas_2764 Aleta.044",
+    "caixa_bombas_2765 Aleta.045",
+    "caixa_bombas_2766 Aleta.046",
+    "caixa_bombas_2767 Aleta.047",
+    "caixa_bombas_2768 Aleta.048",
+    "caixa_bombas_2769 Aleta.049",
+    "caixa_bombas_2770 Aleta.050",
+    "caixa_bombas_2771 Aleta.051",
+    "caixa_bombas_2772 Aleta.052",
+    "caixa_bombas_2773 Aleta.053",
+    "caixa_bombas_2774 Aleta.054",
+    "caixa_bombas_2775 Aleta.055",
+    "caixa_bombas_2776 Aleta.056",
+    "caixa_bombas_2777 Aleta.057",
+    "caixa_bombas_2778 Aleta.058",
+    "caixa_bombas_2779 Aleta.059",
+    "caixa_bombas_2780 Aleta.060",
+    "caixa_bombas_2781 Aleta.061",
+    "caixa_bombas_2782 Aleta.062",
+    "caixa_bombas_2783 Aleta.063",
+    "caixa_bombas_2784 Aleta.064",
+    "caixa_bombas_2785 Aleta.065",
+    "caixa_bombas_2786 Aleta.066",
+    "caixa_bombas_2787 Aleta.067",
+    "caixa_bombas_2788 Aleta.068",
+    "caixa_bombas_2789 Aleta.069",
+    "caixa_bombas_2790 Aleta.070",
+    "caixa_bombas_2791 Aleta.071",
+    "caixa_bombas_2792 Escudo.002",
+    "caixa_bombas_2793 Arruela.570",
+    "caixa_bombas_2794 Cabe\u00e7a sextavada.285",
+    "caixa_bombas_2795 Haste.288",
+    "caixa_bombas_2796 Arruela.571",
+    "caixa_bombas_2797 Porca.285",
+    "caixa_bombas_2798 Ponta de prisioneiro.285",
+    "caixa_bombas_2799 Arruela.572",
+    "caixa_bombas_2800 Cabe\u00e7a sextavada.286",
+    "caixa_bombas_2801 Haste.289",
+    "caixa_bombas_2802 Arruela.573",
+    "caixa_bombas_2803 Porca.286",
+    "caixa_bombas_2804 Ponta de prisioneiro.286",
+    "caixa_bombas_2805 Arruela.574",
+    "caixa_bombas_2806 Cabe\u00e7a sextavada.287",
+    "caixa_bombas_2807 Haste.290",
+    "caixa_bombas_2808 Arruela.575",
+    "caixa_bombas_2809 Porca.287",
+    "caixa_bombas_2810 Ponta de prisioneiro.287",
+    "caixa_bombas_2811 Arruela.576",
+    "caixa_bombas_2812 Cabe\u00e7a sextavada.288",
+    "caixa_bombas_2813 Haste.291",
+    "caixa_bombas_2814 Arruela.577",
+    "caixa_bombas_2815 Porca.288",
+    "caixa_bombas_2816 Ponta de prisioneiro.288",
+    "caixa_bombas_2817 Arruela.578",
+    "caixa_bombas_2818 Cabe\u00e7a sextavada.289",
+    "caixa_bombas_2819 Haste.292",
+    "caixa_bombas_2820 Arruela.579",
+    "caixa_bombas_2821 Porca.289",
+    "caixa_bombas_2822 Ponta de prisioneiro.289",
+    "caixa_bombas_2823 Arruela.580",
+    "caixa_bombas_2824 Cabe\u00e7a sextavada.290",
+    "caixa_bombas_2825 Haste.293",
+    "caixa_bombas_2826 Arruela.581",
+    "caixa_bombas_2827 Porca.290",
+    "caixa_bombas_2828 Ponta de prisioneiro.290",
+    "caixa_bombas_2829 Arruela.582",
+    "caixa_bombas_2830 Cabe\u00e7a sextavada.291",
+    "caixa_bombas_2831 Haste.294",
+    "caixa_bombas_2832 Arruela.583",
+    "caixa_bombas_2833 Porca.291",
+    "caixa_bombas_2834 Ponta de prisioneiro.291",
+    "caixa_bombas_2835 Arruela.584",
+    "caixa_bombas_2836 Cabe\u00e7a sextavada.292",
+    "caixa_bombas_2837 Haste.295",
+    "caixa_bombas_2838 Arruela.585",
+    "caixa_bombas_2839 Porca.292",
+    "caixa_bombas_2840 Ponta de prisioneiro.292",
+    "caixa_bombas_2841 Arruela.586",
+    "caixa_bombas_2842 Cabe\u00e7a sextavada.293",
+    "caixa_bombas_2843 Haste.296",
+    "caixa_bombas_2844 Arruela.587",
+    "caixa_bombas_2845 Porca.293",
+    "caixa_bombas_2846 Ponta de prisioneiro.293",
+    "caixa_bombas_2847 Arruela.588",
+    "caixa_bombas_2848 Cabe\u00e7a sextavada.294",
+    "caixa_bombas_2849 Haste.297",
+    "caixa_bombas_2850 Arruela.589",
+    "caixa_bombas_2851 Porca.294",
+    "caixa_bombas_2852 Ponta de prisioneiro.294",
+    "caixa_bombas_2853 P\u00e9 do motor.004",
+    "caixa_bombas_2854 Base do motor.004",
+    "caixa_bombas_2855 Arruela.590",
+    "caixa_bombas_2856 Cabe\u00e7a sextavada.295",
+    "caixa_bombas_2857 Haste.298",
+    "caixa_bombas_2858 Arruela.591",
+    "caixa_bombas_2859 Porca.295",
+    "caixa_bombas_2860 Ponta de prisioneiro.295",
+    "caixa_bombas_2861 P\u00e9 do motor.005",
+    "caixa_bombas_2862 Base do motor.005",
+    "caixa_bombas_2863 Arruela.592",
+    "caixa_bombas_2864 Cabe\u00e7a sextavada.296",
+    "caixa_bombas_2865 Haste.299",
+    "caixa_bombas_2866 Arruela.593",
+    "caixa_bombas_2867 Porca.296",
+    "caixa_bombas_2868 Ponta de prisioneiro.296",
+    "caixa_bombas_2869 Escudo.003",
+    "caixa_bombas_2870 Arruela.594",
+    "caixa_bombas_2871 Cabe\u00e7a sextavada.297",
+    "caixa_bombas_2872 Haste.300",
+    "caixa_bombas_2873 Arruela.595",
+    "caixa_bombas_2874 Porca.297",
+    "caixa_bombas_2875 Ponta de prisioneiro.297",
+    "caixa_bombas_2876 Arruela.596",
+    "caixa_bombas_2877 Cabe\u00e7a sextavada.298",
+    "caixa_bombas_2878 Haste.301",
+    "caixa_bombas_2879 Arruela.597",
+    "caixa_bombas_2880 Porca.298",
+    "caixa_bombas_2881 Ponta de prisioneiro.298",
+    "caixa_bombas_2882 Arruela.598",
+    "caixa_bombas_2883 Cabe\u00e7a sextavada.299",
+    "caixa_bombas_2884 Haste.302",
+    "caixa_bombas_2885 Arruela.599",
+    "caixa_bombas_2886 Porca.299",
+    "caixa_bombas_2887 Ponta de prisioneiro.299",
+    "caixa_bombas_2888 Arruela.600",
+    "caixa_bombas_2889 Cabe\u00e7a sextavada.300",
+    "caixa_bombas_2890 Haste.303",
+    "caixa_bombas_2891 Arruela.601",
+    "caixa_bombas_2892 Porca.300",
+    "caixa_bombas_2893 Ponta de prisioneiro.300",
+    "caixa_bombas_2894 Arruela.602",
+    "caixa_bombas_2895 Cabe\u00e7a sextavada.301",
+    "caixa_bombas_2896 Haste.304",
+    "caixa_bombas_2897 Arruela.603",
+    "caixa_bombas_2898 Porca.301",
+    "caixa_bombas_2899 Ponta de prisioneiro.301",
+    "caixa_bombas_2900 Arruela.604",
+    "caixa_bombas_2901 Cabe\u00e7a sextavada.302",
+    "caixa_bombas_2902 Haste.305",
+    "caixa_bombas_2903 Arruela.605",
+    "caixa_bombas_2904 Porca.302",
+    "caixa_bombas_2905 Ponta de prisioneiro.302",
+    "caixa_bombas_2906 Arruela.606",
+    "caixa_bombas_2907 Cabe\u00e7a sextavada.303",
+    "caixa_bombas_2908 Haste.306",
+    "caixa_bombas_2909 Arruela.607",
+    "caixa_bombas_2910 Porca.303",
+    "caixa_bombas_2911 Ponta de prisioneiro.303",
+    "caixa_bombas_2912 Arruela.608",
+    "caixa_bombas_2913 Cabe\u00e7a sextavada.304",
+    "caixa_bombas_2914 Haste.307",
+    "caixa_bombas_2915 Arruela.609",
+    "caixa_bombas_2916 Porca.304",
+    "caixa_bombas_2917 Ponta de prisioneiro.304",
+    "caixa_bombas_2918 Arruela.610",
+    "caixa_bombas_2919 Cabe\u00e7a sextavada.305",
+    "caixa_bombas_2920 Haste.308",
+    "caixa_bombas_2921 Arruela.611",
+    "caixa_bombas_2922 Porca.305",
+    "caixa_bombas_2923 Ponta de prisioneiro.305",
+    "caixa_bombas_2924 Arruela.612",
+    "caixa_bombas_2925 Cabe\u00e7a sextavada.306",
+    "caixa_bombas_2926 Haste.309",
+    "caixa_bombas_2927 Arruela.613",
+    "caixa_bombas_2928 Porca.306",
+    "caixa_bombas_2929 Ponta de prisioneiro.306",
+    "caixa_bombas_2930 P\u00e9 do motor.006",
+    "caixa_bombas_2931 Base do motor.006",
+    "caixa_bombas_2932 Arruela.614",
+    "caixa_bombas_2933 Cabe\u00e7a sextavada.307",
+    "caixa_bombas_2934 Haste.310",
+    "caixa_bombas_2935 Arruela.615",
+    "caixa_bombas_2936 Porca.307",
+    "caixa_bombas_2937 Ponta de prisioneiro.307",
+    "caixa_bombas_2938 P\u00e9 do motor.007",
+    "caixa_bombas_2939 Base do motor.007",
+    "caixa_bombas_2940 Arruela.616",
+    "caixa_bombas_2941 Cabe\u00e7a sextavada.308",
+    "caixa_bombas_2942 Haste.311",
+    "caixa_bombas_2943 Arruela.617",
+    "caixa_bombas_2944 Porca.308",
+    "caixa_bombas_2945 Ponta de prisioneiro.308",
+    "caixa_bombas_2946 Tampa dianteira.001",
+    "caixa_bombas_2947 Ventilador.001",
+    "caixa_bombas_2948 Tela escura.001",
+    "caixa_bombas_2949 Aro da tela.009",
+    "caixa_bombas_2950 Aro da tela.010",
+    "caixa_bombas_2951 Aro da tela.011",
+    "caixa_bombas_2952 Aro da tela.012",
+    "caixa_bombas_2953 Aro da tela.013",
+    "caixa_bombas_2954 Aro da tela.014",
+    "caixa_bombas_2955 Aro da tela.015",
+    "caixa_bombas_2956 Aro da tela.016",
+    "caixa_bombas_2957 Aro da tela.017",
+    "caixa_bombas_2958 Raio da tela.008",
+    "caixa_bombas_2959 Raio da tela.009",
+    "caixa_bombas_2960 Raio da tela.010",
+    "caixa_bombas_2961 Raio da tela.011",
+    "caixa_bombas_2962 Raio da tela.012",
+    "caixa_bombas_2963 Raio da tela.013",
+    "caixa_bombas_2964 Raio da tela.014",
+    "caixa_bombas_2965 Raio da tela.015",
+    "caixa_bombas_2966 Cubo da tela.001",
+    "caixa_bombas_2967 Caixa de liga\u00e7\u00e3o.001",
+    "caixa_bombas_2968 Tampa de bornes.001",
+    "caixa_bombas_2969 Plaqueta de identifica\u00e7\u00e3o.001",
+    "caixa_bombas_2970 Campo gravado.001",
+    "caixa_bombas_2971 Grava\u00e7\u00e3o.004",
+    "caixa_bombas_2972 Grava\u00e7\u00e3o.005",
+    "caixa_bombas_2973 Grava\u00e7\u00e3o.006",
+    "caixa_bombas_2974 Grava\u00e7\u00e3o.007",
+    "caixa_bombas_2975 Rebite.002",
+    "caixa_bombas_2976 Rebite.003",
+    "caixa_bombas_2977 Prensa-cabo.001",
+    "caixa_bombas_2978 Luva.001",
+    "caixa_bombas_2979 Flex\u00edvel.001",
+    "caixa_bombas_2980 Curva de eletroduto.001",
+    "caixa_bombas_2981 Eletroduto.001",
+    "caixa_bombas_2982 Anel.050",
+    "caixa_bombas_2983 Anel.051",
+    "caixa_bombas_2984 Anel.052",
+    "caixa_bombas_2985 Anel.053",
+    "caixa_bombas_2986 Anel.054",
+    "caixa_bombas_2987 Anel.055",
+    "caixa_bombas_2988 Anel.056",
+    "caixa_bombas_2989 Anel.057",
+    "caixa_bombas_2990 Anel.058",
+    "caixa_bombas_2991 Anel.059",
+    "caixa_bombas_2992 Anel.060",
+    "caixa_bombas_2993 Anel.061",
+    "caixa_bombas_2994 Anel.062",
+    "caixa_bombas_2995 Anel.063",
+    "caixa_bombas_2996 Anel.064",
+    "caixa_bombas_2997 Anel.065",
+    "caixa_bombas_2998 Anel.066",
+    "caixa_bombas_2999 Anel.067",
+    "caixa_bombas_3000 Anel.068",
+    "caixa_bombas_3001 Anel.069",
+    "caixa_bombas_3002 Anel.070",
+    "caixa_bombas_3003 Anel.071",
+    "caixa_bombas_3004 Anel.072",
+    "caixa_bombas_3005 Anel.073",
+    "caixa_bombas_3006 Anel.074",
+    "caixa_bombas_3007 Anel.075",
+    "caixa_bombas_3008 Anel.076",
+    "caixa_bombas_3009 Anel.077",
+    "caixa_bombas_3010 Anel.078",
+    "caixa_bombas_3011 Anel.079",
+    "caixa_bombas_3012 Anel.080",
+    "caixa_bombas_3013 Anel.081",
+    "caixa_bombas_3014 Anel.082",
+    "caixa_bombas_3015 Anel.083",
+    "caixa_bombas_3016 Anel.084",
+    "caixa_bombas_3017 Anel.085",
+    "caixa_bombas_3018 Anel.086",
+    "caixa_bombas_3019 Anel.087",
+    "caixa_bombas_3020 Anel.088",
+    "caixa_bombas_3021 Anel.089",
+    "caixa_bombas_3022 Anel.090",
+    "caixa_bombas_3023 Anel.091",
+    "caixa_bombas_3024 Anel.092",
+    "caixa_bombas_3025 Anel.093",
+    "caixa_bombas_3026 Anel.094",
+    "caixa_bombas_3027 Anel.095",
+    "caixa_bombas_3028 Anel.096",
+    "caixa_bombas_3029 Anel.097",
+    "caixa_bombas_3030 Anel.098",
+    "caixa_bombas_3031 Anel.099",
+    "caixa_bombas_3032 Bucha de piso.001",
+    "caixa_bombas_3033 Veda\u00e7\u00e3o.001",
+    "Terreno",
+    "Terreno.001",
+    "Terreno.002",
+    "Terreno.003",
+    "Fosso",
+    "Via",
+    "Dreno",
+    "Canaleta",
+    "Canaleta.001",
+    "Via.001",
+    "Dreno.001",
+    "Canaleta.002",
+    "Canaleta.003",
+    "Via.002",
+    "Dreno.002",
+    "Canaleta.004",
+    "Canaleta.005",
+    "Ramal",
+    "Ramal.001",
+    "Ramal.002",
+    "Ramal.003",
+    "Ramal.004",
+    "Ramal.005",
+    "Ramal.006",
+    "Ramal.007",
+    "Ramal.008",
+    "Ramal.009"
+  ],
+  "intersecoes": {
+    "moinho / Linha 08": [
+      [
+        "moinho_4257 Bica inclinada 50\u00b0",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "moinho_4257 Bica inclinada 50\u00b0",
+        "Flange.015"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Flange.015"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Arruela.960"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Cabe\u00e7a sextavada.560"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Arruela.968"
+      ],
+      [
+        "moinho_4258 Revestimento de impacto",
+        "Cabe\u00e7a sextavada.564"
+      ],
+      [
+        "moinho_4284 Cinta da bica.001",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "moinho_4286 Cinta da bica.003",
+        "Transi\u00e7\u00e3o.007"
+      ]
+    ],
+    "moinho / Linha 09": [
+      [
+        "moinho_3937 Flange inferior",
+        "Flange.016"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.556"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Haste.160"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.558"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Haste.161"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.560"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Haste.162"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.562"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Haste.163"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.564"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Haste.164"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.566"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.568"
+      ],
+      [
+        "moinho_3937 Flange inferior",
+        "Arruela.570"
+      ]
+    ],
+    "moinho / Linha 11": [
+      [
+        "moinho_4316 Entrada de polpa",
+        "Flange.021"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Arruela.1056"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Haste.200"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Haste.201"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Haste.202"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Haste.203"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Arruela.1064"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Haste.204"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Arruela.1066"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Arruela.1068"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Cabe\u00e7a sextavada.614"
+      ],
+      [
+        "moinho_4316 Entrada de polpa",
+        "Arruela.1070"
+      ],
+      [
+        "moinho_4319 Haste",
+        "Flange.021"
+      ],
+      [
+        "moinho_4319 Haste",
+        "Arruela.1056"
+      ],
+      [
+        "moinho_4319 Haste",
+        "Cabe\u00e7a sextavada.608"
+      ],
+      [
+        "moinho_4319 Haste",
+        "Haste.200"
+      ],
+      [
+        "moinho_4320 Arruela.762",
+        "Flange.021"
+      ],
+      [
+        "moinho_4320 Arruela.762",
+        "Arruela.1056"
+      ],
+      [
+        "moinho_4320 Arruela.762",
+        "Haste.200"
+      ],
+      [
+        "moinho_4321 Porca.547",
+        "Haste.200"
+      ],
+      [
+        "moinho_4322 Ponta de prisioneiro.547",
+        "Haste.200"
+      ],
+      [
+        "moinho_4325 Haste.001",
+        "Flange.021"
+      ],
+      [
+        "moinho_4325 Haste.001",
+        "Arruela.1058"
+      ],
+      [
+        "moinho_4325 Haste.001",
+        "Cabe\u00e7a sextavada.609"
+      ],
+      [
+        "moinho_4325 Haste.001",
+        "Haste.201"
+      ],
+      [
+        "moinho_4326 Arruela.764",
+        "Haste.201"
+      ],
+      [
+        "moinho_4327 Porca.548",
+        "Haste.201"
+      ],
+      [
+        "moinho_4328 Ponta de prisioneiro.548",
+        "Haste.201"
+      ],
+      [
+        "moinho_4331 Haste.002",
+        "Flange.021"
+      ],
+      [
+        "moinho_4331 Haste.002",
+        "Arruela.1060"
+      ],
+      [
+        "moinho_4331 Haste.002",
+        "Cabe\u00e7a sextavada.610"
+      ],
+      [
+        "moinho_4331 Haste.002",
+        "Haste.202"
+      ],
+      [
+        "moinho_4332 Arruela.766",
+        "Haste.202"
+      ],
+      [
+        "moinho_4333 Porca.549",
+        "Haste.202"
+      ],
+      [
+        "moinho_4334 Ponta de prisioneiro.549",
+        "Haste.202"
+      ],
+      [
+        "moinho_4337 Haste.003",
+        "Flange.021"
+      ],
+      [
+        "moinho_4337 Haste.003",
+        "Arruela.1062"
+      ],
+      [
+        "moinho_4337 Haste.003",
+        "Cabe\u00e7a sextavada.611"
+      ],
+      [
+        "moinho_4337 Haste.003",
+        "Haste.203"
+      ],
+      [
+        "moinho_4338 Arruela.768",
+        "Haste.203"
+      ],
+      [
+        "moinho_4339 Porca.550",
+        "Haste.203"
+      ],
+      [
+        "moinho_4340 Ponta de prisioneiro.550",
+        "Haste.203"
+      ],
+      [
+        "moinho_4343 Haste.004",
+        "Flange.021"
+      ],
+      [
+        "moinho_4343 Haste.004",
+        "Arruela.1064"
+      ],
+      [
+        "moinho_4343 Haste.004",
+        "Cabe\u00e7a sextavada.612"
+      ],
+      [
+        "moinho_4343 Haste.004",
+        "Haste.204"
+      ],
+      [
+        "moinho_4344 Arruela.770",
+        "Flange.021"
+      ],
+      [
+        "moinho_4344 Arruela.770",
+        "Arruela.1064"
+      ],
+      [
+        "moinho_4344 Arruela.770",
+        "Haste.204"
+      ],
+      [
+        "moinho_4345 Porca.551",
+        "Haste.204"
+      ],
+      [
+        "moinho_4346 Ponta de prisioneiro.551",
+        "Haste.204"
+      ],
+      [
+        "moinho_4349 Haste.005",
+        "Arruela.1066"
+      ],
+      [
+        "moinho_4349 Haste.005",
+        "Cabe\u00e7a sextavada.613"
+      ],
+      [
+        "moinho_4350 Arruela.772",
+        "Flange.021"
+      ],
+      [
+        "moinho_4350 Arruela.772",
+        "Arruela.1066"
+      ],
+      [
+        "moinho_4350 Arruela.772",
+        "Haste.205"
+      ],
+      [
+        "moinho_4351 Porca.552",
+        "Haste.205"
+      ],
+      [
+        "moinho_4352 Ponta de prisioneiro.552",
+        "Haste.205"
+      ],
+      [
+        "moinho_4355 Haste.006",
+        "Cabe\u00e7a sextavada.614"
+      ],
+      [
+        "moinho_4356 Arruela.774",
+        "Arruela.1068"
+      ],
+      [
+        "moinho_4356 Arruela.774",
+        "Cabe\u00e7a sextavada.614"
+      ],
+      [
+        "moinho_4357 Porca.553",
+        "Flange.021"
+      ],
+      [
+        "moinho_4357 Porca.553",
+        "Arruela.1068"
+      ],
+      [
+        "moinho_4357 Porca.553",
+        "Haste.206"
+      ],
+      [
+        "moinho_4358 Ponta de prisioneiro.553",
+        "Haste.206"
+      ],
+      [
+        "moinho_4361 Haste.007",
+        "Arruela.1070"
+      ],
+      [
+        "moinho_4361 Haste.007",
+        "Cabe\u00e7a sextavada.615"
+      ],
+      [
+        "moinho_4362 Arruela.776",
+        "Flange.021"
+      ],
+      [
+        "moinho_4362 Arruela.776",
+        "Arruela.1070"
+      ],
+      [
+        "moinho_4362 Arruela.776",
+        "Haste.207"
+      ],
+      [
+        "moinho_4363 Porca.554",
+        "Haste.207"
+      ],
+      [
+        "moinho_4364 Ponta de prisioneiro.554",
+        "Haste.207"
+      ]
+    ],
+    "ciclones / Linha 10": [
+      [
+        "ciclones_669 Alimentador",
+        "Linha.158"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Flange.019"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.592"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.593"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Arruela.1004"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.594"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Arruela.1006"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.595"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Arruela.1008"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.596"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Arruela.1010"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.597"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Arruela.1012"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.598"
+      ],
+      [
+        "ciclones_669 Alimentador",
+        "Cabe\u00e7a sextavada.599"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Flange.019"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Cabe\u00e7a sextavada.592"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Cabe\u00e7a sextavada.593"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Arruela.1004"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Haste.186"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Haste.187"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Haste.188"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Haste.189"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Arruela.1012"
+      ],
+      [
+        "ciclones_670 Entrada",
+        "Cabe\u00e7a sextavada.599"
+      ]
+    ],
+    "ciclones / Linha 11": [
+      [
+        "ciclones_3919 Bica revestida",
+        "Linha.109"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1040"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Cabe\u00e7a sextavada.600"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Haste.192"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1041"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1042"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Cabe\u00e7a sextavada.601"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Haste.193"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1043"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1044"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Cabe\u00e7a sextavada.602"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Haste.194"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1046"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Cabe\u00e7a sextavada.603"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Arruela.1054"
+      ],
+      [
+        "ciclones_3919 Bica revestida",
+        "Cabe\u00e7a sextavada.607"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Linha.109"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Haste.192"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Arruela.1041"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Porca.440"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Haste.193"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Ponta de prisioneiro.441"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Haste.194"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Arruela.1045"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Arruela.1046"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Cabe\u00e7a sextavada.603"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Arruela.1054"
+      ],
+      [
+        "ciclones_3983 Sa\u00edda grossos",
+        "Haste.199"
+      ],
+      [
+        "ciclones_3984 Arruela.128",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3985 Cabe\u00e7a sextavada.064",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3986 Haste.064",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3988 Porca.064",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3992 Haste.065",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3996 Arruela.132",
+        "Haste.193"
+      ],
+      [
+        "ciclones_3998 Haste.066",
+        "Flange.020"
+      ],
+      [
+        "ciclones_3998 Haste.066",
+        "Arruela.1043"
+      ],
+      [
+        "ciclones_3998 Haste.066",
+        "Porca.441"
+      ],
+      [
+        "ciclones_3999 Arruela.133",
+        "Ponta de prisioneiro.441"
+      ],
+      [
+        "ciclones_4002 Arruela.134",
+        "Haste.194"
+      ],
+      [
+        "ciclones_4003 Cabe\u00e7a sextavada.067",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4003 Cabe\u00e7a sextavada.067",
+        "Arruela.1044"
+      ],
+      [
+        "ciclones_4003 Cabe\u00e7a sextavada.067",
+        "Cabe\u00e7a sextavada.602"
+      ],
+      [
+        "ciclones_4003 Cabe\u00e7a sextavada.067",
+        "Haste.194"
+      ],
+      [
+        "ciclones_4004 Haste.067",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4004 Haste.067",
+        "Haste.194"
+      ],
+      [
+        "ciclones_4004 Haste.067",
+        "Arruela.1045"
+      ],
+      [
+        "ciclones_4005 Arruela.135",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4005 Arruela.135",
+        "Haste.194"
+      ],
+      [
+        "ciclones_4005 Arruela.135",
+        "Arruela.1045"
+      ],
+      [
+        "ciclones_4005 Arruela.135",
+        "Porca.442"
+      ],
+      [
+        "ciclones_4006 Porca.067",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4006 Porca.067",
+        "Haste.194"
+      ],
+      [
+        "ciclones_4006 Porca.067",
+        "Arruela.1045"
+      ],
+      [
+        "ciclones_4006 Porca.067",
+        "Porca.442"
+      ],
+      [
+        "ciclones_4006 Porca.067",
+        "Ponta de prisioneiro.442"
+      ],
+      [
+        "ciclones_4007 Ponta de prisioneiro.067",
+        "Porca.442"
+      ],
+      [
+        "ciclones_4007 Ponta de prisioneiro.067",
+        "Ponta de prisioneiro.442"
+      ],
+      [
+        "ciclones_4010 Haste.068",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4041 Arruela.147",
+        "Flange.020"
+      ],
+      [
+        "ciclones_4042 Porca.073",
+        "Flange.020"
+      ]
+    ],
+    "ciclones / Linha 12": [
+      [
+        "ciclones_1066 Descarga finos",
+        "Transi\u00e7\u00e3o.010"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Arruela.1072"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.616"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.617"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.618"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.619"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Arruela.1080"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.620"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Arruela.1082"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.621"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Arruela.1084"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.622"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Arruela.1086"
+      ],
+      [
+        "ciclones_1066 Descarga finos",
+        "Cabe\u00e7a sextavada.623"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Transi\u00e7\u00e3o.010"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Arruela.1072"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Haste.208"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Cabe\u00e7a sextavada.617"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Cabe\u00e7a sextavada.618"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Cabe\u00e7a sextavada.619"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Arruela.1080"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Haste.212"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Haste.213"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Haste.214"
+      ],
+      [
+        "ciclones_1067 Sa\u00edda finos",
+        "Haste.215"
+      ],
+      [
+        "ciclones_1070 Haste.127",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1070 Haste.127",
+        "Arruela.1072"
+      ],
+      [
+        "ciclones_1070 Haste.127",
+        "Cabe\u00e7a sextavada.616"
+      ],
+      [
+        "ciclones_1070 Haste.127",
+        "Haste.208"
+      ],
+      [
+        "ciclones_1071 Arruela.253",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1071 Arruela.253",
+        "Arruela.1072"
+      ],
+      [
+        "ciclones_1071 Arruela.253",
+        "Haste.208"
+      ],
+      [
+        "ciclones_1072 Porca.162",
+        "Haste.208"
+      ],
+      [
+        "ciclones_1073 Ponta de prisioneiro.126",
+        "Haste.208"
+      ],
+      [
+        "ciclones_1076 Haste.128",
+        "Cabe\u00e7a sextavada.617"
+      ],
+      [
+        "ciclones_1077 Arruela.255",
+        "Arruela.1074"
+      ],
+      [
+        "ciclones_1077 Arruela.255",
+        "Cabe\u00e7a sextavada.617"
+      ],
+      [
+        "ciclones_1078 Porca.163",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1078 Porca.163",
+        "Arruela.1074"
+      ],
+      [
+        "ciclones_1078 Porca.163",
+        "Cabe\u00e7a sextavada.617"
+      ],
+      [
+        "ciclones_1078 Porca.163",
+        "Haste.209"
+      ],
+      [
+        "ciclones_1079 Ponta de prisioneiro.127",
+        "Haste.209"
+      ],
+      [
+        "ciclones_1082 Haste.129",
+        "Cabe\u00e7a sextavada.618"
+      ],
+      [
+        "ciclones_1083 Arruela.257",
+        "Cabe\u00e7a sextavada.618"
+      ],
+      [
+        "ciclones_1084 Porca.164",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1084 Porca.164",
+        "Arruela.1076"
+      ],
+      [
+        "ciclones_1084 Porca.164",
+        "Cabe\u00e7a sextavada.618"
+      ],
+      [
+        "ciclones_1084 Porca.164",
+        "Haste.210"
+      ],
+      [
+        "ciclones_1085 Ponta de prisioneiro.128",
+        "Haste.210"
+      ],
+      [
+        "ciclones_1088 Haste.130",
+        "Cabe\u00e7a sextavada.619"
+      ],
+      [
+        "ciclones_1089 Arruela.259",
+        "Arruela.1078"
+      ],
+      [
+        "ciclones_1089 Arruela.259",
+        "Cabe\u00e7a sextavada.619"
+      ],
+      [
+        "ciclones_1090 Porca.165",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1090 Porca.165",
+        "Arruela.1078"
+      ],
+      [
+        "ciclones_1090 Porca.165",
+        "Cabe\u00e7a sextavada.619"
+      ],
+      [
+        "ciclones_1090 Porca.165",
+        "Haste.211"
+      ],
+      [
+        "ciclones_1091 Ponta de prisioneiro.129",
+        "Haste.211"
+      ],
+      [
+        "ciclones_1094 Haste.131",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1094 Haste.131",
+        "Arruela.1080"
+      ],
+      [
+        "ciclones_1094 Haste.131",
+        "Cabe\u00e7a sextavada.620"
+      ],
+      [
+        "ciclones_1094 Haste.131",
+        "Haste.212"
+      ],
+      [
+        "ciclones_1095 Arruela.261",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1095 Arruela.261",
+        "Arruela.1080"
+      ],
+      [
+        "ciclones_1095 Arruela.261",
+        "Haste.212"
+      ],
+      [
+        "ciclones_1096 Porca.166",
+        "Haste.212"
+      ],
+      [
+        "ciclones_1097 Ponta de prisioneiro.130",
+        "Haste.212"
+      ],
+      [
+        "ciclones_1100 Haste.132",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1100 Haste.132",
+        "Arruela.1082"
+      ],
+      [
+        "ciclones_1100 Haste.132",
+        "Cabe\u00e7a sextavada.621"
+      ],
+      [
+        "ciclones_1100 Haste.132",
+        "Haste.213"
+      ],
+      [
+        "ciclones_1101 Arruela.263",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1101 Arruela.263",
+        "Haste.213"
+      ],
+      [
+        "ciclones_1102 Porca.167",
+        "Haste.213"
+      ],
+      [
+        "ciclones_1103 Ponta de prisioneiro.131",
+        "Haste.213"
+      ],
+      [
+        "ciclones_1106 Haste.133",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1106 Haste.133",
+        "Arruela.1084"
+      ],
+      [
+        "ciclones_1106 Haste.133",
+        "Cabe\u00e7a sextavada.622"
+      ],
+      [
+        "ciclones_1106 Haste.133",
+        "Haste.214"
+      ],
+      [
+        "ciclones_1107 Arruela.265",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1107 Arruela.265",
+        "Haste.214"
+      ],
+      [
+        "ciclones_1108 Porca.168",
+        "Haste.214"
+      ],
+      [
+        "ciclones_1109 Ponta de prisioneiro.132",
+        "Haste.214"
+      ],
+      [
+        "ciclones_1112 Haste.134",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1112 Haste.134",
+        "Arruela.1086"
+      ],
+      [
+        "ciclones_1112 Haste.134",
+        "Cabe\u00e7a sextavada.623"
+      ],
+      [
+        "ciclones_1112 Haste.134",
+        "Haste.215"
+      ],
+      [
+        "ciclones_1113 Arruela.267",
+        "Flange.022"
+      ],
+      [
+        "ciclones_1113 Arruela.267",
+        "Haste.215"
+      ],
+      [
+        "ciclones_1114 Porca.169",
+        "Haste.215"
+      ],
+      [
+        "ciclones_1115 Ponta de prisioneiro.133",
+        "Haste.215"
+      ]
+    ],
+    "espessador / Linha 18": [
+      [
+        "espessador_701 Polpa bruta",
+        "Transi\u00e7\u00e3o.011"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Flange.035"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1280"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Cabe\u00e7a sextavada.720"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Haste.312"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1288"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Cabe\u00e7a sextavada.724"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Haste.316"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1290"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Cabe\u00e7a sextavada.725"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Haste.317"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1291"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Porca.565"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1292"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Cabe\u00e7a sextavada.726"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Haste.318"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1293"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Porca.566"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1294"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Cabe\u00e7a sextavada.727"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Haste.319"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Arruela.1295"
+      ],
+      [
+        "espessador_701 Polpa bruta",
+        "Porca.567"
+      ],
+      [
+        "espessador_702 Junta",
+        "Transi\u00e7\u00e3o.011"
+      ],
+      [
+        "espessador_702 Junta",
+        "Flange.035"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1280"
+      ],
+      [
+        "espessador_702 Junta",
+        "Cabe\u00e7a sextavada.720"
+      ],
+      [
+        "espessador_702 Junta",
+        "Haste.312"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1288"
+      ],
+      [
+        "espessador_702 Junta",
+        "Cabe\u00e7a sextavada.724"
+      ],
+      [
+        "espessador_702 Junta",
+        "Haste.316"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1290"
+      ],
+      [
+        "espessador_702 Junta",
+        "Haste.317"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1291"
+      ],
+      [
+        "espessador_702 Junta",
+        "Porca.565"
+      ],
+      [
+        "espessador_702 Junta",
+        "Haste.318"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1293"
+      ],
+      [
+        "espessador_702 Junta",
+        "Porca.566"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1294"
+      ],
+      [
+        "espessador_702 Junta",
+        "Haste.319"
+      ],
+      [
+        "espessador_702 Junta",
+        "Arruela.1295"
+      ],
+      [
+        "espessador_702 Junta",
+        "Porca.567"
+      ],
+      [
+        "espessador_703 Arruela.432",
+        "Flange.035"
+      ],
+      [
+        "espessador_703 Arruela.432",
+        "Arruela.1280"
+      ],
+      [
+        "espessador_704 Cabe\u00e7a sextavada.216",
+        "Flange.035"
+      ],
+      [
+        "espessador_709 Arruela.434",
+        "Flange.035"
+      ],
+      [
+        "espessador_711 Haste.217",
+        "Flange.035"
+      ],
+      [
+        "espessador_712 Arruela.435",
+        "Flange.035"
+      ],
+      [
+        "espessador_718 Arruela.437",
+        "Flange.035"
+      ],
+      [
+        "espessador_719 Porca.218",
+        "Flange.035"
+      ],
+      [
+        "espessador_724 Arruela.439",
+        "Flange.035"
+      ],
+      [
+        "espessador_725 Porca.219",
+        "Flange.035"
+      ],
+      [
+        "espessador_730 Arruela.441",
+        "Flange.035"
+      ],
+      [
+        "espessador_731 Porca.220",
+        "Flange.035"
+      ],
+      [
+        "espessador_733 Arruela.442",
+        "Flange.035"
+      ],
+      [
+        "espessador_735 Haste.221",
+        "Flange.035"
+      ],
+      [
+        "espessador_736 Arruela.443",
+        "Flange.035"
+      ],
+      [
+        "espessador_739 Arruela.444",
+        "Flange.035"
+      ],
+      [
+        "espessador_739 Arruela.444",
+        "Arruela.1288"
+      ],
+      [
+        "espessador_740 Cabe\u00e7a sextavada.222",
+        "Flange.035"
+      ]
+    ],
+    "espessador / Linha 19": [
+      [
+        "espessador_353 Recalque flangeado",
+        "Flange.036"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1296"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.728"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1298"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.729"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1300"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.730"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1302"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.731"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1304"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.732"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1306"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.733"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1308"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.734"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Arruela.1310"
+      ],
+      [
+        "espessador_353 Recalque flangeado",
+        "Cabe\u00e7a sextavada.735"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Flange.036"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1296"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.728"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Haste.320"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1298"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.729"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Haste.321"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1300"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.730"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Haste.322"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1302"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.731"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Haste.323"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1304"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.732"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Haste.324"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1306"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.733"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1308"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.734"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Arruela.1310"
+      ],
+      [
+        "espessador_354 Sa\u00edda de lodo",
+        "Cabe\u00e7a sextavada.735"
+      ],
+      [
+        "espessador_357 Haste.358",
+        "Flange.036"
+      ],
+      [
+        "espessador_357 Haste.358",
+        "Arruela.1296"
+      ],
+      [
+        "espessador_357 Haste.358",
+        "Cabe\u00e7a sextavada.728"
+      ],
+      [
+        "espessador_358 Arruela.717",
+        "Flange.036"
+      ],
+      [
+        "espessador_358 Arruela.717",
+        "Arruela.1296"
+      ],
+      [
+        "espessador_358 Arruela.717",
+        "Haste.320"
+      ],
+      [
+        "espessador_359 Porca.358",
+        "Flange.036"
+      ],
+      [
+        "espessador_359 Porca.358",
+        "Haste.320"
+      ],
+      [
+        "espessador_360 Ponta de prisioneiro.358",
+        "Flange.036"
+      ],
+      [
+        "espessador_363 Haste.359",
+        "Flange.036"
+      ],
+      [
+        "espessador_363 Haste.359",
+        "Arruela.1298"
+      ],
+      [
+        "espessador_363 Haste.359",
+        "Cabe\u00e7a sextavada.729"
+      ],
+      [
+        "espessador_364 Arruela.719",
+        "Flange.036"
+      ],
+      [
+        "espessador_364 Arruela.719",
+        "Haste.321"
+      ],
+      [
+        "espessador_365 Porca.359",
+        "Flange.036"
+      ],
+      [
+        "espessador_365 Porca.359",
+        "Haste.321"
+      ],
+      [
+        "espessador_366 Ponta de prisioneiro.359",
+        "Flange.036"
+      ],
+      [
+        "espessador_369 Haste.360",
+        "Flange.036"
+      ],
+      [
+        "espessador_369 Haste.360",
+        "Arruela.1300"
+      ],
+      [
+        "espessador_369 Haste.360",
+        "Cabe\u00e7a sextavada.730"
+      ],
+      [
+        "espessador_370 Arruela.721",
+        "Flange.036"
+      ],
+      [
+        "espessador_370 Arruela.721",
+        "Haste.322"
+      ],
+      [
+        "espessador_371 Porca.360",
+        "Flange.036"
+      ],
+      [
+        "espessador_371 Porca.360",
+        "Haste.322"
+      ],
+      [
+        "espessador_372 Ponta de prisioneiro.360",
+        "Flange.036"
+      ],
+      [
+        "espessador_375 Haste.361",
+        "Flange.036"
+      ],
+      [
+        "espessador_375 Haste.361",
+        "Arruela.1302"
+      ],
+      [
+        "espessador_375 Haste.361",
+        "Cabe\u00e7a sextavada.731"
+      ],
+      [
+        "espessador_376 Arruela.723",
+        "Flange.036"
+      ],
+      [
+        "espessador_376 Arruela.723",
+        "Haste.323"
+      ],
+      [
+        "espessador_377 Porca.361",
+        "Flange.036"
+      ],
+      [
+        "espessador_377 Porca.361",
+        "Haste.323"
+      ],
+      [
+        "espessador_378 Ponta de prisioneiro.361",
+        "Flange.036"
+      ],
+      [
+        "espessador_381 Haste.362",
+        "Flange.036"
+      ],
+      [
+        "espessador_381 Haste.362",
+        "Arruela.1304"
+      ],
+      [
+        "espessador_381 Haste.362",
+        "Cabe\u00e7a sextavada.732"
+      ],
+      [
+        "espessador_382 Arruela.725",
+        "Flange.036"
+      ],
+      [
+        "espessador_382 Arruela.725",
+        "Arruela.1304"
+      ],
+      [
+        "espessador_382 Arruela.725",
+        "Haste.324"
+      ],
+      [
+        "espessador_383 Porca.362",
+        "Flange.036"
+      ],
+      [
+        "espessador_383 Porca.362",
+        "Haste.324"
+      ],
+      [
+        "espessador_384 Ponta de prisioneiro.362",
+        "Flange.036"
+      ],
+      [
+        "espessador_387 Haste.363",
+        "Arruela.1306"
+      ],
+      [
+        "espessador_387 Haste.363",
+        "Cabe\u00e7a sextavada.733"
+      ],
+      [
+        "espessador_388 Arruela.727",
+        "Flange.036"
+      ],
+      [
+        "espessador_388 Arruela.727",
+        "Arruela.1306"
+      ],
+      [
+        "espessador_388 Arruela.727",
+        "Haste.325"
+      ],
+      [
+        "espessador_389 Porca.363",
+        "Flange.036"
+      ],
+      [
+        "espessador_389 Porca.363",
+        "Haste.325"
+      ],
+      [
+        "espessador_390 Ponta de prisioneiro.363",
+        "Flange.036"
+      ],
+      [
+        "espessador_393 Haste.364",
+        "Arruela.1308"
+      ],
+      [
+        "espessador_393 Haste.364",
+        "Cabe\u00e7a sextavada.734"
+      ],
+      [
+        "espessador_394 Arruela.729",
+        "Flange.036"
+      ],
+      [
+        "espessador_394 Arruela.729",
+        "Arruela.1308"
+      ],
+      [
+        "espessador_394 Arruela.729",
+        "Haste.326"
+      ],
+      [
+        "espessador_395 Porca.364",
+        "Flange.036"
+      ],
+      [
+        "espessador_395 Porca.364",
+        "Haste.326"
+      ],
+      [
+        "espessador_396 Ponta de prisioneiro.364",
+        "Flange.036"
+      ],
+      [
+        "espessador_399 Haste.365",
+        "Arruela.1310"
+      ],
+      [
+        "espessador_399 Haste.365",
+        "Cabe\u00e7a sextavada.735"
+      ],
+      [
+        "espessador_400 Arruela.731",
+        "Flange.036"
+      ],
+      [
+        "espessador_400 Arruela.731",
+        "Arruela.1310"
+      ],
+      [
+        "espessador_400 Arruela.731",
+        "Haste.327"
+      ],
+      [
+        "espessador_401 Porca.365",
+        "Flange.036"
+      ],
+      [
+        "espessador_401 Porca.365",
+        "Haste.327"
+      ],
+      [
+        "espessador_402 Ponta de prisioneiro.365",
+        "Flange.036"
+      ]
+    ],
+    "caixa_bombas / Linha 10": [
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.984"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.584"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.986"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.585"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.988"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.586"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.990"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.587"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.992"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.588"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.994"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.589"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.996"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.590"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Arruela.998"
+      ],
+      [
+        "caixa_bombas_1582 Sa\u00edda",
+        "Cabe\u00e7a sextavada.591"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.984"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.176"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.986"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.177"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.988"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.178"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.990"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.179"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.992"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.180"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.994"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.181"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.996"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.182"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Arruela.998"
+      ],
+      [
+        "caixa_bombas_1583 Recalque comum",
+        "Haste.183"
+      ],
+      [
+        "caixa_bombas_1586 Haste.363",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1586 Haste.363",
+        "Arruela.984"
+      ],
+      [
+        "caixa_bombas_1586 Haste.363",
+        "Cabe\u00e7a sextavada.584"
+      ],
+      [
+        "caixa_bombas_1587 Arruela.717",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1587 Arruela.717",
+        "Arruela.984"
+      ],
+      [
+        "caixa_bombas_1587 Arruela.717",
+        "Haste.176"
+      ],
+      [
+        "caixa_bombas_1588 Porca.358",
+        "Haste.176"
+      ],
+      [
+        "caixa_bombas_1589 Ponta de prisioneiro.358",
+        "Haste.176"
+      ],
+      [
+        "caixa_bombas_1592 Haste.364",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1592 Haste.364",
+        "Arruela.986"
+      ],
+      [
+        "caixa_bombas_1592 Haste.364",
+        "Cabe\u00e7a sextavada.585"
+      ],
+      [
+        "caixa_bombas_1593 Arruela.719",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1593 Arruela.719",
+        "Arruela.986"
+      ],
+      [
+        "caixa_bombas_1593 Arruela.719",
+        "Haste.177"
+      ],
+      [
+        "caixa_bombas_1594 Porca.359",
+        "Haste.177"
+      ],
+      [
+        "caixa_bombas_1595 Ponta de prisioneiro.359",
+        "Haste.177"
+      ],
+      [
+        "caixa_bombas_1598 Haste.365",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1598 Haste.365",
+        "Arruela.988"
+      ],
+      [
+        "caixa_bombas_1598 Haste.365",
+        "Cabe\u00e7a sextavada.586"
+      ],
+      [
+        "caixa_bombas_1599 Arruela.721",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1599 Arruela.721",
+        "Arruela.988"
+      ],
+      [
+        "caixa_bombas_1599 Arruela.721",
+        "Haste.178"
+      ],
+      [
+        "caixa_bombas_1600 Porca.360",
+        "Haste.178"
+      ],
+      [
+        "caixa_bombas_1601 Ponta de prisioneiro.360",
+        "Haste.178"
+      ],
+      [
+        "caixa_bombas_1604 Haste.366",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1604 Haste.366",
+        "Arruela.990"
+      ],
+      [
+        "caixa_bombas_1604 Haste.366",
+        "Cabe\u00e7a sextavada.587"
+      ],
+      [
+        "caixa_bombas_1605 Arruela.723",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1605 Arruela.723",
+        "Arruela.990"
+      ],
+      [
+        "caixa_bombas_1605 Arruela.723",
+        "Haste.179"
+      ],
+      [
+        "caixa_bombas_1606 Porca.361",
+        "Haste.179"
+      ],
+      [
+        "caixa_bombas_1607 Ponta de prisioneiro.361",
+        "Haste.179"
+      ],
+      [
+        "caixa_bombas_1610 Haste.367",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1610 Haste.367",
+        "Arruela.992"
+      ],
+      [
+        "caixa_bombas_1610 Haste.367",
+        "Cabe\u00e7a sextavada.588"
+      ],
+      [
+        "caixa_bombas_1611 Arruela.725",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1611 Arruela.725",
+        "Arruela.992"
+      ],
+      [
+        "caixa_bombas_1611 Arruela.725",
+        "Haste.180"
+      ],
+      [
+        "caixa_bombas_1612 Porca.362",
+        "Haste.180"
+      ],
+      [
+        "caixa_bombas_1613 Ponta de prisioneiro.362",
+        "Haste.180"
+      ],
+      [
+        "caixa_bombas_1616 Haste.368",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1616 Haste.368",
+        "Arruela.994"
+      ],
+      [
+        "caixa_bombas_1616 Haste.368",
+        "Cabe\u00e7a sextavada.589"
+      ],
+      [
+        "caixa_bombas_1616 Haste.368",
+        "Haste.181"
+      ],
+      [
+        "caixa_bombas_1617 Arruela.727",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1617 Arruela.727",
+        "Arruela.994"
+      ],
+      [
+        "caixa_bombas_1617 Arruela.727",
+        "Haste.181"
+      ],
+      [
+        "caixa_bombas_1618 Porca.363",
+        "Haste.181"
+      ],
+      [
+        "caixa_bombas_1619 Ponta de prisioneiro.363",
+        "Haste.181"
+      ],
+      [
+        "caixa_bombas_1622 Haste.369",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1622 Haste.369",
+        "Arruela.996"
+      ],
+      [
+        "caixa_bombas_1622 Haste.369",
+        "Cabe\u00e7a sextavada.590"
+      ],
+      [
+        "caixa_bombas_1622 Haste.369",
+        "Haste.182"
+      ],
+      [
+        "caixa_bombas_1623 Arruela.729",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1623 Arruela.729",
+        "Arruela.996"
+      ],
+      [
+        "caixa_bombas_1623 Arruela.729",
+        "Haste.182"
+      ],
+      [
+        "caixa_bombas_1624 Porca.364",
+        "Haste.182"
+      ],
+      [
+        "caixa_bombas_1625 Ponta de prisioneiro.364",
+        "Haste.182"
+      ],
+      [
+        "caixa_bombas_1628 Haste.370",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1628 Haste.370",
+        "Arruela.998"
+      ],
+      [
+        "caixa_bombas_1628 Haste.370",
+        "Cabe\u00e7a sextavada.591"
+      ],
+      [
+        "caixa_bombas_1628 Haste.370",
+        "Haste.183"
+      ],
+      [
+        "caixa_bombas_1629 Arruela.731",
+        "Flange.018"
+      ],
+      [
+        "caixa_bombas_1629 Arruela.731",
+        "Arruela.998"
+      ],
+      [
+        "caixa_bombas_1629 Arruela.731",
+        "Haste.183"
+      ],
+      [
+        "caixa_bombas_1630 Porca.365",
+        "Haste.183"
+      ],
+      [
+        "caixa_bombas_1631 Ponta de prisioneiro.365",
+        "Haste.183"
+      ]
+    ],
+    "caixa_bombas / Linha 20": [
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Transi\u00e7\u00e3o.015"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Flange.045"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Arruela.1440"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.800"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.801"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Haste.393"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Arruela.1444"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.802"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Haste.394"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Arruela.1446"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.803"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Haste.395"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Arruela.1448"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.804"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Haste.396"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.805"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.806"
+      ],
+      [
+        "caixa_bombas_303 Entrada de \u00e1gua",
+        "Cabe\u00e7a sextavada.807"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Transi\u00e7\u00e3o.015"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Flange.045"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Arruela.1442"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Arruela.1444"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Cabe\u00e7a sextavada.802"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Arruela.1446"
+      ],
+      [
+        "caixa_bombas_1913 \u00c1gua.001",
+        "Arruela.1448"
+      ]
+    ],
+    "moega / Linha 01": [
+      [
+        "moega_1 Fundo do cocho",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "moega_1 Fundo do cocho",
+        "Flange"
+      ],
+      [
+        "moega_2 Blindagem do cocho",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "moega_2 Blindagem do cocho",
+        "Flange"
+      ]
+    ],
+    "peneira / Linha 04": [
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Transi\u00e7\u00e3o.003"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Flange.007"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Arruela.468"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Cabe\u00e7a sextavada.275"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Porca.193"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Ponta de prisioneiro.193"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Arruela.472"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Cabe\u00e7a sextavada.277"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Porca.195"
+      ],
+      [
+        "peneira_1172 Fechamento de entrada",
+        "Ponta de prisioneiro.195"
+      ]
+    ],
+    "peneira / Linha 05": [
+      [
+        "peneira_2426 Bocal de finos",
+        "Flange.008"
+      ],
+      [
+        "peneira_2426 Bocal de finos",
+        "Arruela.674"
+      ],
+      [
+        "peneira_2427 Bocal de finos.001",
+        "Flange.008"
+      ],
+      [
+        "peneira_2428 Bocal de finos.002",
+        "Flange.008"
+      ],
+      [
+        "peneira_2428 Bocal de finos.002",
+        "Arruela.666"
+      ],
+      [
+        "peneira_2429 Bocal de finos.003",
+        "Flange.008"
+      ],
+      [
+        "peneira_2654 P\u00f3rtico.001",
+        "Linha.027"
+      ]
+    ],
+    "pilha / Linha 06": [
+      [
+        "pilha_409 Fragmentos \u2022 talude.004",
+        "Transi\u00e7\u00e3o.005"
+      ]
+    ],
+    "pilha / Linha 07": [
+      [
+        "pilha_26 Barra raspadora",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "pilha_26 Barra raspadora",
+        "Flange.012"
+      ]
+    ],
+    "barragem / Linha 19": [
+      [
+        "barragem_0 Aterro",
+        "Sapata.019"
+      ],
+      [
+        "barragem_34 Canaleta de p\u00e9",
+        "Sapata.019"
+      ],
+      [
+        "barragem_35 Talude com sulcos",
+        "Sapata.019"
+      ],
+      [
+        "barragem_39 Capim seco.003",
+        "Sapata.019"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Flange.037"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1312"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.736"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1314"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.737"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1316"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.738"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1318"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.739"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1320"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.740"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1322"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.741"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1324"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.742"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Arruela.1326"
+      ],
+      [
+        "barragem_651 Coletor PEAD",
+        "Cabe\u00e7a sextavada.743"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Flange.037"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1312"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.736"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.328"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1314"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.737"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.329"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1316"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.738"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.330"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1318"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.739"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.331"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1320"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.740"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.332"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1322"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.741"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.333"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1324"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.742"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.334"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Arruela.1326"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Cabe\u00e7a sextavada.743"
+      ],
+      [
+        "barragem_652 Entrada",
+        "Haste.335"
+      ],
+      [
+        "barragem_653 Arruela",
+        "Flange.037"
+      ],
+      [
+        "barragem_653 Arruela",
+        "Arruela.1316"
+      ],
+      [
+        "barragem_653 Arruela",
+        "Haste.330"
+      ],
+      [
+        "barragem_654 Cabe\u00e7a sextavada",
+        "Flange.037"
+      ],
+      [
+        "barragem_655 Haste",
+        "Flange.037"
+      ],
+      [
+        "barragem_659 Arruela.002",
+        "Flange.037"
+      ],
+      [
+        "barragem_659 Arruela.002",
+        "Arruela.1314"
+      ],
+      [
+        "barragem_659 Arruela.002",
+        "Haste.329"
+      ],
+      [
+        "barragem_660 Cabe\u00e7a sextavada.001",
+        "Flange.037"
+      ],
+      [
+        "barragem_661 Haste.001",
+        "Flange.037"
+      ],
+      [
+        "barragem_665 Arruela.004",
+        "Flange.037"
+      ],
+      [
+        "barragem_665 Arruela.004",
+        "Arruela.1312"
+      ],
+      [
+        "barragem_665 Arruela.004",
+        "Haste.328"
+      ],
+      [
+        "barragem_666 Cabe\u00e7a sextavada.002",
+        "Flange.037"
+      ],
+      [
+        "barragem_667 Haste.002",
+        "Flange.037"
+      ],
+      [
+        "barragem_671 Arruela.006",
+        "Flange.037"
+      ],
+      [
+        "barragem_671 Arruela.006",
+        "Arruela.1326"
+      ],
+      [
+        "barragem_671 Arruela.006",
+        "Haste.335"
+      ],
+      [
+        "barragem_672 Cabe\u00e7a sextavada.003",
+        "Flange.037"
+      ],
+      [
+        "barragem_673 Haste.003",
+        "Flange.037"
+      ],
+      [
+        "barragem_677 Arruela.008",
+        "Flange.037"
+      ],
+      [
+        "barragem_677 Arruela.008",
+        "Arruela.1324"
+      ],
+      [
+        "barragem_677 Arruela.008",
+        "Haste.334"
+      ],
+      [
+        "barragem_678 Cabe\u00e7a sextavada.004",
+        "Flange.037"
+      ],
+      [
+        "barragem_679 Haste.004",
+        "Flange.037"
+      ],
+      [
+        "barragem_683 Arruela.010",
+        "Flange.037"
+      ],
+      [
+        "barragem_683 Arruela.010",
+        "Arruela.1322"
+      ],
+      [
+        "barragem_683 Arruela.010",
+        "Haste.333"
+      ],
+      [
+        "barragem_684 Cabe\u00e7a sextavada.005",
+        "Flange.037"
+      ],
+      [
+        "barragem_685 Haste.005",
+        "Flange.037"
+      ],
+      [
+        "barragem_689 Arruela.012",
+        "Flange.037"
+      ],
+      [
+        "barragem_689 Arruela.012",
+        "Arruela.1320"
+      ],
+      [
+        "barragem_689 Arruela.012",
+        "Haste.332"
+      ],
+      [
+        "barragem_690 Cabe\u00e7a sextavada.006",
+        "Flange.037"
+      ],
+      [
+        "barragem_691 Haste.006",
+        "Flange.037"
+      ],
+      [
+        "barragem_695 Arruela.014",
+        "Flange.037"
+      ],
+      [
+        "barragem_695 Arruela.014",
+        "Arruela.1318"
+      ],
+      [
+        "barragem_695 Arruela.014",
+        "Haste.331"
+      ],
+      [
+        "barragem_696 Cabe\u00e7a sextavada.007",
+        "Flange.037"
+      ],
+      [
+        "barragem_697 Haste.007",
+        "Flange.037"
+      ]
+    ],
+    "barragem / Linha 20": [
+      [
+        "barragem_0 Aterro",
+        "Sapata.065"
+      ],
+      [
+        "barragem_0 Aterro",
+        "Montante.138"
+      ],
+      [
+        "barragem_35 Talude com sulcos",
+        "Montante.138"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Flange.044"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1424"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.792"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1426"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.793"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1428"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.794"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1430"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.795"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1432"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.796"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1434"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.797"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1436"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.798"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Arruela.1438"
+      ],
+      [
+        "barragem_591 Retorno",
+        "Cabe\u00e7a sextavada.799"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Flange.044"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1424"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.792"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.384"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1426"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.793"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.385"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1428"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.794"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.386"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1430"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.795"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.387"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1432"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.796"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.388"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1434"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.797"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.389"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1436"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.798"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.390"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Arruela.1438"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Cabe\u00e7a sextavada.799"
+      ],
+      [
+        "barragem_594 Retorno flangeado",
+        "Haste.391"
+      ],
+      [
+        "barragem_597 Haste.106",
+        "Flange.044"
+      ],
+      [
+        "barragem_597 Haste.106",
+        "Arruela.1424"
+      ],
+      [
+        "barragem_597 Haste.106",
+        "Cabe\u00e7a sextavada.792"
+      ],
+      [
+        "barragem_598 Arruela.205",
+        "Flange.044"
+      ],
+      [
+        "barragem_598 Arruela.205",
+        "Arruela.1424"
+      ],
+      [
+        "barragem_598 Arruela.205",
+        "Haste.384"
+      ],
+      [
+        "barragem_599 Porca.102",
+        "Flange.044"
+      ],
+      [
+        "barragem_599 Porca.102",
+        "Haste.384"
+      ],
+      [
+        "barragem_600 Ponta de prisioneiro.102",
+        "Haste.384"
+      ],
+      [
+        "barragem_603 Haste.107",
+        "Flange.044"
+      ],
+      [
+        "barragem_603 Haste.107",
+        "Arruela.1426"
+      ],
+      [
+        "barragem_603 Haste.107",
+        "Cabe\u00e7a sextavada.793"
+      ],
+      [
+        "barragem_604 Arruela.207",
+        "Flange.044"
+      ],
+      [
+        "barragem_604 Arruela.207",
+        "Arruela.1426"
+      ],
+      [
+        "barragem_604 Arruela.207",
+        "Haste.385"
+      ],
+      [
+        "barragem_605 Porca.103",
+        "Flange.044"
+      ],
+      [
+        "barragem_605 Porca.103",
+        "Haste.385"
+      ],
+      [
+        "barragem_606 Ponta de prisioneiro.103",
+        "Haste.385"
+      ],
+      [
+        "barragem_609 Haste.108",
+        "Flange.044"
+      ],
+      [
+        "barragem_609 Haste.108",
+        "Arruela.1428"
+      ],
+      [
+        "barragem_609 Haste.108",
+        "Cabe\u00e7a sextavada.794"
+      ],
+      [
+        "barragem_610 Arruela.209",
+        "Flange.044"
+      ],
+      [
+        "barragem_610 Arruela.209",
+        "Arruela.1428"
+      ],
+      [
+        "barragem_610 Arruela.209",
+        "Haste.386"
+      ],
+      [
+        "barragem_611 Porca.104",
+        "Flange.044"
+      ],
+      [
+        "barragem_611 Porca.104",
+        "Haste.386"
+      ],
+      [
+        "barragem_612 Ponta de prisioneiro.104",
+        "Haste.386"
+      ],
+      [
+        "barragem_615 Haste.109",
+        "Flange.044"
+      ],
+      [
+        "barragem_615 Haste.109",
+        "Arruela.1430"
+      ],
+      [
+        "barragem_615 Haste.109",
+        "Cabe\u00e7a sextavada.795"
+      ],
+      [
+        "barragem_616 Arruela.211",
+        "Flange.044"
+      ],
+      [
+        "barragem_616 Arruela.211",
+        "Arruela.1430"
+      ],
+      [
+        "barragem_616 Arruela.211",
+        "Haste.387"
+      ],
+      [
+        "barragem_617 Porca.105",
+        "Flange.044"
+      ],
+      [
+        "barragem_617 Porca.105",
+        "Haste.387"
+      ],
+      [
+        "barragem_618 Ponta de prisioneiro.105",
+        "Haste.387"
+      ],
+      [
+        "barragem_621 Haste.110",
+        "Flange.044"
+      ],
+      [
+        "barragem_621 Haste.110",
+        "Arruela.1432"
+      ],
+      [
+        "barragem_621 Haste.110",
+        "Cabe\u00e7a sextavada.796"
+      ],
+      [
+        "barragem_622 Arruela.213",
+        "Flange.044"
+      ],
+      [
+        "barragem_622 Arruela.213",
+        "Arruela.1432"
+      ],
+      [
+        "barragem_622 Arruela.213",
+        "Haste.388"
+      ],
+      [
+        "barragem_623 Porca.106",
+        "Flange.044"
+      ],
+      [
+        "barragem_623 Porca.106",
+        "Haste.388"
+      ],
+      [
+        "barragem_624 Ponta de prisioneiro.106",
+        "Haste.388"
+      ],
+      [
+        "barragem_627 Haste.111",
+        "Flange.044"
+      ],
+      [
+        "barragem_627 Haste.111",
+        "Arruela.1434"
+      ],
+      [
+        "barragem_627 Haste.111",
+        "Cabe\u00e7a sextavada.797"
+      ],
+      [
+        "barragem_628 Arruela.215",
+        "Flange.044"
+      ],
+      [
+        "barragem_628 Arruela.215",
+        "Arruela.1434"
+      ],
+      [
+        "barragem_628 Arruela.215",
+        "Haste.389"
+      ],
+      [
+        "barragem_629 Porca.107",
+        "Flange.044"
+      ],
+      [
+        "barragem_629 Porca.107",
+        "Haste.389"
+      ],
+      [
+        "barragem_630 Ponta de prisioneiro.107",
+        "Haste.389"
+      ],
+      [
+        "barragem_633 Haste.112",
+        "Flange.044"
+      ],
+      [
+        "barragem_633 Haste.112",
+        "Arruela.1436"
+      ],
+      [
+        "barragem_633 Haste.112",
+        "Cabe\u00e7a sextavada.798"
+      ],
+      [
+        "barragem_634 Arruela.217",
+        "Flange.044"
+      ],
+      [
+        "barragem_634 Arruela.217",
+        "Haste.390"
+      ],
+      [
+        "barragem_635 Porca.108",
+        "Flange.044"
+      ],
+      [
+        "barragem_635 Porca.108",
+        "Haste.390"
+      ],
+      [
+        "barragem_636 Ponta de prisioneiro.108",
+        "Haste.390"
+      ],
+      [
+        "barragem_639 Haste.113",
+        "Flange.044"
+      ],
+      [
+        "barragem_639 Haste.113",
+        "Arruela.1438"
+      ],
+      [
+        "barragem_639 Haste.113",
+        "Cabe\u00e7a sextavada.799"
+      ],
+      [
+        "barragem_640 Arruela.219",
+        "Flange.044"
+      ],
+      [
+        "barragem_640 Arruela.219",
+        "Arruela.1438"
+      ],
+      [
+        "barragem_640 Arruela.219",
+        "Haste.391"
+      ],
+      [
+        "barragem_641 Porca.109",
+        "Flange.044"
+      ],
+      [
+        "barragem_641 Porca.109",
+        "Haste.391"
+      ],
+      [
+        "barragem_642 Ponta de prisioneiro.109",
+        "Haste.391"
+      ]
+    ],
+    "britador / Linha 02": [
+      [
+        "britador_119 Montante.010",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_122 Corrim\u00e3o.002",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_667 Carca\u00e7a.001",
+        "Flange.003"
+      ],
+      [
+        "britador_803 Bordo da boca",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_803 Bordo da boca",
+        "Flange.003"
+      ],
+      [
+        "britador_803 Bordo da boca",
+        "Arruela.226"
+      ],
+      [
+        "britador_803 Bordo da boca",
+        "Cabe\u00e7a sextavada.134"
+      ],
+      [
+        "britador_803 Bordo da boca",
+        "Haste.036"
+      ],
+      [
+        "britador_818 Blindagem lateral",
+        "Flange.003"
+      ],
+      [
+        "britador_834 Carca\u00e7a.007",
+        "Flange.003"
+      ],
+      [
+        "britador_970 Bordo da boca.001",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_970 Bordo da boca.001",
+        "Flange.003"
+      ],
+      [
+        "britador_970 Bordo da boca.001",
+        "Arruela.218"
+      ],
+      [
+        "britador_970 Bordo da boca.001",
+        "Cabe\u00e7a sextavada.130"
+      ],
+      [
+        "britador_970 Bordo da boca.001",
+        "Haste.032"
+      ],
+      [
+        "britador_985 Blindagem lateral.001",
+        "Flange.003"
+      ],
+      [
+        "britador_1015 Placa de mangan\u00eas.001",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1019 Dente trapezoidal.017",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1020 Dente trapezoidal.018",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1021 Dente trapezoidal.019",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1022 Dente trapezoidal.020",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1023 Dente trapezoidal.021",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1024 Dente trapezoidal.022",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1025 Dente trapezoidal.023",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1026 Dente trapezoidal.024",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1031 Cunha de fixa\u00e7\u00e3o",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1041 Arruela.103",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1042 Porca.089",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1043 Ponta de prisioneiro.089",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1050 Arruela.106",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1051 Porca.092",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "britador_1052 Ponta de prisioneiro.092",
+        "Transi\u00e7\u00e3o.001"
+      ]
+    ],
+    "britador / Linha 03": [
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Linha"
+      ],
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Flange.004"
+      ],
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Arruela.420"
+      ],
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Haste.049"
+      ],
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Arruela.424"
+      ],
+      [
+        "britador_241 Placa de mangan\u00eas.002",
+        "Haste.051"
+      ],
+      [
+        "britador_245 Dente trapezoidal.031",
+        "Flange.004"
+      ],
+      [
+        "britador_246 Dente trapezoidal.032",
+        "Linha"
+      ],
+      [
+        "britador_246 Dente trapezoidal.032",
+        "Flange.004"
+      ],
+      [
+        "britador_247 Dente trapezoidal.033",
+        "Linha"
+      ],
+      [
+        "britador_248 Dente trapezoidal.034",
+        "Linha"
+      ],
+      [
+        "britador_249 Dente trapezoidal.035",
+        "Linha"
+      ],
+      [
+        "britador_250 Dente trapezoidal.036",
+        "Linha"
+      ],
+      [
+        "britador_250 Dente trapezoidal.036",
+        "Flange.004"
+      ],
+      [
+        "britador_251 Dente trapezoidal.037",
+        "Flange.004"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Linha"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Flange.004"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Arruela.428"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Haste.053"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Arruela.432"
+      ],
+      [
+        "britador_1000 Placa de mangan\u00eas",
+        "Haste.055"
+      ],
+      [
+        "britador_1004 Dente trapezoidal.003",
+        "Flange.004"
+      ],
+      [
+        "britador_1005 Dente trapezoidal.004",
+        "Linha"
+      ],
+      [
+        "britador_1005 Dente trapezoidal.004",
+        "Flange.004"
+      ],
+      [
+        "britador_1006 Dente trapezoidal.005",
+        "Linha"
+      ],
+      [
+        "britador_1007 Dente trapezoidal.006",
+        "Linha"
+      ],
+      [
+        "britador_1008 Dente trapezoidal.007",
+        "Linha"
+      ],
+      [
+        "britador_1009 Dente trapezoidal.008",
+        "Linha"
+      ],
+      [
+        "britador_1010 Dente trapezoidal.009",
+        "Linha"
+      ],
+      [
+        "britador_1010 Dente trapezoidal.009",
+        "Flange.004"
+      ],
+      [
+        "britador_1011 Dente trapezoidal.010",
+        "Flange.004"
+      ],
+      [
+        "britador_1030 Encosto fixo",
+        "Flange.004"
+      ],
+      [
+        "britador_1030 Encosto fixo",
+        "Arruela.430"
+      ],
+      [
+        "britador_1030 Encosto fixo",
+        "Haste.054"
+      ]
+    ],
+    "CIL1 / Linha 12": [
+      [
+        "CIL1_0 Calha | lateral",
+        "Flange.023"
+      ],
+      [
+        "CIL1_0 Calha | lateral",
+        "Arruela.1096"
+      ],
+      [
+        "CIL1_0 Calha | lateral",
+        "Cabe\u00e7a sextavada.628"
+      ],
+      [
+        "CIL1_0 Calha | lateral",
+        "Haste.220"
+      ],
+      [
+        "CIL1_3 Calha | lateral.001",
+        "Flange.023"
+      ],
+      [
+        "CIL1_3 Calha | lateral.001",
+        "Arruela.1088"
+      ],
+      [
+        "CIL1_3 Calha | lateral.001",
+        "Cabe\u00e7a sextavada.624"
+      ],
+      [
+        "CIL1_3 Calha | lateral.001",
+        "Haste.216"
+      ]
+    ],
+    "CIL1 / Linha 13": [
+      [
+        "CIL1_9 Calha | lateral.002",
+        "Flange.024"
+      ],
+      [
+        "CIL1_9 Calha | lateral.002",
+        "Arruela.1112"
+      ],
+      [
+        "CIL1_9 Calha | lateral.002",
+        "Cabe\u00e7a sextavada.636"
+      ],
+      [
+        "CIL1_9 Calha | lateral.002",
+        "Haste.228"
+      ],
+      [
+        "CIL1_12 Calha | lateral.003",
+        "Flange.024"
+      ],
+      [
+        "CIL1_12 Calha | lateral.003",
+        "Arruela.1104"
+      ],
+      [
+        "CIL1_12 Calha | lateral.003",
+        "Cabe\u00e7a sextavada.632"
+      ],
+      [
+        "CIL1_12 Calha | lateral.003",
+        "Haste.224"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Linha.118"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Flange.024"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Arruela.1114"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Cabe\u00e7a sextavada.637"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Haste.229"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Arruela.1118"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Cabe\u00e7a sextavada.639"
+      ],
+      [
+        "CIL1_15 Calha | soleira.001",
+        "Haste.231"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Linha.118"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Flange.024"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Arruela.1114"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Cabe\u00e7a sextavada.637"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Haste.229"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Arruela.1118"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Cabe\u00e7a sextavada.639"
+      ],
+      [
+        "CIL1_17 Fluxo.001",
+        "Haste.231"
+      ]
+    ],
+    "CIL2 / Linha 13": [
+      [
+        "CIL2_0 CIL2_0",
+        "Flange.025"
+      ],
+      [
+        "CIL2_0 CIL2_0",
+        "Arruela.1128"
+      ],
+      [
+        "CIL2_0 CIL2_0",
+        "Cabe\u00e7a sextavada.644"
+      ],
+      [
+        "CIL2_0 CIL2_0",
+        "Haste.236"
+      ],
+      [
+        "CIL2_3 CIL2_3",
+        "Flange.025"
+      ],
+      [
+        "CIL2_3 CIL2_3",
+        "Arruela.1120"
+      ],
+      [
+        "CIL2_3 CIL2_3",
+        "Cabe\u00e7a sextavada.640"
+      ],
+      [
+        "CIL2_3 CIL2_3",
+        "Haste.232"
+      ],
+      [
+        "CIL2_6 CIL2_6",
+        "Cabe\u00e7a sextavada.641"
+      ],
+      [
+        "CIL2_6 CIL2_6",
+        "Cabe\u00e7a sextavada.643"
+      ],
+      [
+        "CIL2_8 CIL2_8",
+        "Arruela.1122"
+      ],
+      [
+        "CIL2_8 CIL2_8",
+        "Cabe\u00e7a sextavada.641"
+      ],
+      [
+        "CIL2_8 CIL2_8",
+        "Arruela.1126"
+      ],
+      [
+        "CIL2_8 CIL2_8",
+        "Cabe\u00e7a sextavada.643"
+      ]
+    ],
+    "CIL2 / Linha 14": [
+      [
+        "CIL2_9 CIL2_9",
+        "Flange.026"
+      ],
+      [
+        "CIL2_9 CIL2_9",
+        "Arruela.1144"
+      ],
+      [
+        "CIL2_9 CIL2_9",
+        "Cabe\u00e7a sextavada.652"
+      ],
+      [
+        "CIL2_9 CIL2_9",
+        "Haste.244"
+      ],
+      [
+        "CIL2_12 CIL2_12",
+        "Flange.026"
+      ],
+      [
+        "CIL2_12 CIL2_12",
+        "Arruela.1136"
+      ],
+      [
+        "CIL2_12 CIL2_12",
+        "Cabe\u00e7a sextavada.648"
+      ],
+      [
+        "CIL2_12 CIL2_12",
+        "Haste.240"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Linha.119"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Flange.026"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Arruela.1146"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Cabe\u00e7a sextavada.653"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Haste.245"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Arruela.1150"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Cabe\u00e7a sextavada.655"
+      ],
+      [
+        "CIL2_15 CIL2_15",
+        "Haste.247"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Linha.119"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Flange.026"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Arruela.1146"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Cabe\u00e7a sextavada.653"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Haste.245"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Arruela.1150"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Cabe\u00e7a sextavada.655"
+      ],
+      [
+        "CIL2_17 CIL2_17",
+        "Haste.247"
+      ]
+    ],
+    "CIL3 / Linha 14": [
+      [
+        "CIL3_0 CIL3_0",
+        "Flange.027"
+      ],
+      [
+        "CIL3_0 CIL3_0",
+        "Arruela.1160"
+      ],
+      [
+        "CIL3_0 CIL3_0",
+        "Cabe\u00e7a sextavada.660"
+      ],
+      [
+        "CIL3_0 CIL3_0",
+        "Haste.252"
+      ],
+      [
+        "CIL3_3 CIL3_3",
+        "Flange.027"
+      ],
+      [
+        "CIL3_3 CIL3_3",
+        "Arruela.1152"
+      ],
+      [
+        "CIL3_3 CIL3_3",
+        "Cabe\u00e7a sextavada.656"
+      ],
+      [
+        "CIL3_3 CIL3_3",
+        "Haste.248"
+      ],
+      [
+        "CIL3_6 CIL3_6",
+        "Cabe\u00e7a sextavada.657"
+      ],
+      [
+        "CIL3_6 CIL3_6",
+        "Cabe\u00e7a sextavada.659"
+      ],
+      [
+        "CIL3_8 CIL3_8",
+        "Arruela.1154"
+      ],
+      [
+        "CIL3_8 CIL3_8",
+        "Cabe\u00e7a sextavada.657"
+      ],
+      [
+        "CIL3_8 CIL3_8",
+        "Arruela.1158"
+      ],
+      [
+        "CIL3_8 CIL3_8",
+        "Cabe\u00e7a sextavada.659"
+      ]
+    ],
+    "CIL3 / Linha 15": [
+      [
+        "CIL3_9 CIL3_9",
+        "Flange.028"
+      ],
+      [
+        "CIL3_9 CIL3_9",
+        "Arruela.1176"
+      ],
+      [
+        "CIL3_9 CIL3_9",
+        "Cabe\u00e7a sextavada.668"
+      ],
+      [
+        "CIL3_9 CIL3_9",
+        "Haste.260"
+      ],
+      [
+        "CIL3_12 CIL3_12",
+        "Flange.028"
+      ],
+      [
+        "CIL3_12 CIL3_12",
+        "Arruela.1168"
+      ],
+      [
+        "CIL3_12 CIL3_12",
+        "Cabe\u00e7a sextavada.664"
+      ],
+      [
+        "CIL3_12 CIL3_12",
+        "Haste.256"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Linha.120"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Flange.028"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Arruela.1178"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Cabe\u00e7a sextavada.669"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Haste.261"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Arruela.1182"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Cabe\u00e7a sextavada.671"
+      ],
+      [
+        "CIL3_15 CIL3_15",
+        "Haste.263"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Linha.120"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Flange.028"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Arruela.1178"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Cabe\u00e7a sextavada.669"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Haste.261"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Arruela.1182"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Cabe\u00e7a sextavada.671"
+      ],
+      [
+        "CIL3_17 CIL3_17",
+        "Haste.263"
+      ]
+    ],
+    "CIL4 / Linha 15": [
+      [
+        "CIL4_0 CIL4_0",
+        "Flange.029"
+      ],
+      [
+        "CIL4_0 CIL4_0",
+        "Arruela.1192"
+      ],
+      [
+        "CIL4_0 CIL4_0",
+        "Cabe\u00e7a sextavada.676"
+      ],
+      [
+        "CIL4_0 CIL4_0",
+        "Haste.268"
+      ],
+      [
+        "CIL4_3 CIL4_3",
+        "Flange.029"
+      ],
+      [
+        "CIL4_3 CIL4_3",
+        "Arruela.1184"
+      ],
+      [
+        "CIL4_3 CIL4_3",
+        "Cabe\u00e7a sextavada.672"
+      ],
+      [
+        "CIL4_3 CIL4_3",
+        "Haste.264"
+      ],
+      [
+        "CIL4_6 CIL4_6",
+        "Cabe\u00e7a sextavada.673"
+      ],
+      [
+        "CIL4_6 CIL4_6",
+        "Cabe\u00e7a sextavada.675"
+      ],
+      [
+        "CIL4_8 CIL4_8",
+        "Arruela.1186"
+      ],
+      [
+        "CIL4_8 CIL4_8",
+        "Cabe\u00e7a sextavada.673"
+      ],
+      [
+        "CIL4_8 CIL4_8",
+        "Arruela.1190"
+      ],
+      [
+        "CIL4_8 CIL4_8",
+        "Cabe\u00e7a sextavada.675"
+      ]
+    ],
+    "CIL4 / Linha 16": [
+      [
+        "CIL4_9 CIL4_9",
+        "Flange.030"
+      ],
+      [
+        "CIL4_9 CIL4_9",
+        "Arruela.1208"
+      ],
+      [
+        "CIL4_9 CIL4_9",
+        "Cabe\u00e7a sextavada.684"
+      ],
+      [
+        "CIL4_9 CIL4_9",
+        "Haste.276"
+      ],
+      [
+        "CIL4_12 CIL4_12",
+        "Flange.030"
+      ],
+      [
+        "CIL4_12 CIL4_12",
+        "Arruela.1200"
+      ],
+      [
+        "CIL4_12 CIL4_12",
+        "Cabe\u00e7a sextavada.680"
+      ],
+      [
+        "CIL4_12 CIL4_12",
+        "Haste.272"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Linha.121"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Flange.030"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Arruela.1210"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Cabe\u00e7a sextavada.685"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Haste.277"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Arruela.1214"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Cabe\u00e7a sextavada.687"
+      ],
+      [
+        "CIL4_15 CIL4_15",
+        "Haste.279"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Linha.121"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Flange.030"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Arruela.1210"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Cabe\u00e7a sextavada.685"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Haste.277"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Arruela.1214"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Cabe\u00e7a sextavada.687"
+      ],
+      [
+        "CIL4_17 CIL4_17",
+        "Haste.279"
+      ]
+    ],
+    "CIL5 / Linha 16": [
+      [
+        "CIL5_0 CIL5_0",
+        "Flange.031"
+      ],
+      [
+        "CIL5_0 CIL5_0",
+        "Arruela.1224"
+      ],
+      [
+        "CIL5_0 CIL5_0",
+        "Cabe\u00e7a sextavada.692"
+      ],
+      [
+        "CIL5_0 CIL5_0",
+        "Haste.284"
+      ],
+      [
+        "CIL5_3 CIL5_3",
+        "Flange.031"
+      ],
+      [
+        "CIL5_3 CIL5_3",
+        "Arruela.1216"
+      ],
+      [
+        "CIL5_3 CIL5_3",
+        "Cabe\u00e7a sextavada.688"
+      ],
+      [
+        "CIL5_3 CIL5_3",
+        "Haste.280"
+      ],
+      [
+        "CIL5_6 CIL5_6",
+        "Cabe\u00e7a sextavada.689"
+      ],
+      [
+        "CIL5_6 CIL5_6",
+        "Cabe\u00e7a sextavada.691"
+      ],
+      [
+        "CIL5_8 CIL5_8",
+        "Arruela.1218"
+      ],
+      [
+        "CIL5_8 CIL5_8",
+        "Cabe\u00e7a sextavada.689"
+      ],
+      [
+        "CIL5_8 CIL5_8",
+        "Arruela.1222"
+      ],
+      [
+        "CIL5_8 CIL5_8",
+        "Cabe\u00e7a sextavada.691"
+      ]
+    ],
+    "CIL5 / Linha 17": [
+      [
+        "CIL5_9 CIL5_9",
+        "Flange.032"
+      ],
+      [
+        "CIL5_9 CIL5_9",
+        "Arruela.1240"
+      ],
+      [
+        "CIL5_9 CIL5_9",
+        "Cabe\u00e7a sextavada.700"
+      ],
+      [
+        "CIL5_9 CIL5_9",
+        "Haste.292"
+      ],
+      [
+        "CIL5_12 CIL5_12",
+        "Flange.032"
+      ],
+      [
+        "CIL5_12 CIL5_12",
+        "Arruela.1232"
+      ],
+      [
+        "CIL5_12 CIL5_12",
+        "Cabe\u00e7a sextavada.696"
+      ],
+      [
+        "CIL5_12 CIL5_12",
+        "Haste.288"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Linha.122"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Flange.032"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Arruela.1242"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Cabe\u00e7a sextavada.701"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Haste.293"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Arruela.1246"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Cabe\u00e7a sextavada.703"
+      ],
+      [
+        "CIL5_15 CIL5_15",
+        "Haste.295"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Linha.122"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Flange.032"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Arruela.1242"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Cabe\u00e7a sextavada.701"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Haste.293"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Arruela.1246"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Cabe\u00e7a sextavada.703"
+      ],
+      [
+        "CIL5_17 CIL5_17",
+        "Haste.295"
+      ]
+    ],
+    "CIL6 / Linha 17": [
+      [
+        "CIL6_0 CIL6_0",
+        "Flange.033"
+      ],
+      [
+        "CIL6_0 CIL6_0",
+        "Arruela.1256"
+      ],
+      [
+        "CIL6_0 CIL6_0",
+        "Cabe\u00e7a sextavada.708"
+      ],
+      [
+        "CIL6_0 CIL6_0",
+        "Haste.300"
+      ],
+      [
+        "CIL6_3 CIL6_3",
+        "Flange.033"
+      ],
+      [
+        "CIL6_3 CIL6_3",
+        "Arruela.1248"
+      ],
+      [
+        "CIL6_3 CIL6_3",
+        "Cabe\u00e7a sextavada.704"
+      ],
+      [
+        "CIL6_3 CIL6_3",
+        "Haste.296"
+      ],
+      [
+        "CIL6_6 CIL6_6",
+        "Cabe\u00e7a sextavada.705"
+      ],
+      [
+        "CIL6_6 CIL6_6",
+        "Cabe\u00e7a sextavada.707"
+      ],
+      [
+        "CIL6_8 CIL6_8",
+        "Arruela.1250"
+      ],
+      [
+        "CIL6_8 CIL6_8",
+        "Cabe\u00e7a sextavada.705"
+      ],
+      [
+        "CIL6_8 CIL6_8",
+        "Arruela.1254"
+      ],
+      [
+        "CIL6_8 CIL6_8",
+        "Cabe\u00e7a sextavada.707"
+      ]
+    ],
+    "CIL6 / Linha 18": [
+      [
+        "CIL6_9 CIL6_9",
+        "Flange.034"
+      ],
+      [
+        "CIL6_9 CIL6_9",
+        "Arruela.1272"
+      ],
+      [
+        "CIL6_9 CIL6_9",
+        "Cabe\u00e7a sextavada.716"
+      ],
+      [
+        "CIL6_9 CIL6_9",
+        "Haste.308"
+      ],
+      [
+        "CIL6_12 CIL6_12",
+        "Flange.034"
+      ],
+      [
+        "CIL6_12 CIL6_12",
+        "Arruela.1264"
+      ],
+      [
+        "CIL6_12 CIL6_12",
+        "Cabe\u00e7a sextavada.712"
+      ],
+      [
+        "CIL6_12 CIL6_12",
+        "Haste.304"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Transi\u00e7\u00e3o.011"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Flange.034"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Haste.309"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Arruela.1275"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Porca.557"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Ponta de prisioneiro.557"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Arruela.1276"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Cabe\u00e7a sextavada.718"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Haste.311"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Arruela.1279"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Porca.559"
+      ],
+      [
+        "CIL6_15 CIL6_15",
+        "Ponta de prisioneiro.559"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Transi\u00e7\u00e3o.011"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Flange.034"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Haste.309"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Arruela.1275"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Porca.557"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Ponta de prisioneiro.557"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Haste.311"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Arruela.1279"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Porca.559"
+      ],
+      [
+        "CIL6_17 CIL6_17",
+        "Ponta de prisioneiro.559"
+      ]
+    ],
+    "CT01 / Linha 01": [
+      [
+        "Guia de carga",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Guia de carga",
+        "Flange.001"
+      ],
+      [
+        "Aba lateral",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Aba frontal",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Arruela.153",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Cabe\u00e7a sextavada.089",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Arruela.155",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Cabe\u00e7a sextavada.091",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Guia de carga.001",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Guia de carga.001",
+        "Flange.001"
+      ],
+      [
+        "Aba lateral.001",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Arruela.165",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Cabe\u00e7a sextavada.101",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Arruela.167",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Cabe\u00e7a sextavada.103",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o",
+        "Transi\u00e7\u00e3o"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o",
+        "Flange.001"
+      ]
+    ],
+    "CT01 / Linha 02": [
+      [
+        "Lona EP \u2022 16 mm",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Flange.002"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Arruela.212"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Haste.029"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Haste.030"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Arruela.216"
+      ],
+      [
+        "Lona EP \u2022 16 mm",
+        "Haste.031"
+      ],
+      [
+        "Tambor revestido.001",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "Tambor revestido.001",
+        "Flange.002"
+      ],
+      [
+        "Tambor revestido.001",
+        "Arruela.212"
+      ],
+      [
+        "Tambor revestido.001",
+        "Haste.029"
+      ],
+      [
+        "Tambor revestido.001",
+        "Haste.030"
+      ],
+      [
+        "Tambor revestido.001",
+        "Arruela.216"
+      ],
+      [
+        "Tambor revestido.001",
+        "Haste.031"
+      ],
+      [
+        "Barra raspadora",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "L\u00e2mina de PU",
+        "Transi\u00e7\u00e3o.001"
+      ],
+      [
+        "L\u00e2mina de PU",
+        "Flange.002"
+      ]
+    ],
+    "CT02 / Linha 03": [
+      [
+        "Guia de carga.002",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Guia de carga.002",
+        "Flange.005"
+      ],
+      [
+        "Aba lateral.002",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Aba frontal.002",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Arruela.402",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Cabe\u00e7a sextavada.234",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Arruela.403",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Cabe\u00e7a sextavada.235",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Guia de carga.003",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Guia de carga.003",
+        "Flange.005"
+      ],
+      [
+        "Aba lateral.003",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Arruela.414",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Cabe\u00e7a sextavada.246",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Arruela.415",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Cabe\u00e7a sextavada.247",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.001",
+        "Transi\u00e7\u00e3o.002"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.001",
+        "Flange.005"
+      ]
+    ],
+    "CT02 / Linha 04": [
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Transi\u00e7\u00e3o.003"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Flange.006"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Haste.069"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Arruela.461"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Porca.189"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Haste.070"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Porca.190"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Ponta de prisioneiro.190"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Haste.071"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Arruela.465"
+      ],
+      [
+        "Lona EP \u2022 16 mm.001",
+        "Porca.191"
+      ],
+      [
+        "Tambor revestido.003",
+        "Transi\u00e7\u00e3o.003"
+      ],
+      [
+        "Tambor revestido.003",
+        "Flange.006"
+      ],
+      [
+        "Tambor revestido.003",
+        "Haste.069"
+      ],
+      [
+        "Tambor revestido.003",
+        "Haste.070"
+      ],
+      [
+        "Tambor revestido.003",
+        "Haste.071"
+      ],
+      [
+        "Barra raspadora.001",
+        "Transi\u00e7\u00e3o.003"
+      ],
+      [
+        "L\u00e2mina de PU.001",
+        "Transi\u00e7\u00e3o.003"
+      ],
+      [
+        "L\u00e2mina de PU.001",
+        "Flange.006"
+      ]
+    ],
+    "CT03 / Linha 05": [
+      [
+        "Guia de carga.004",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Guia de carga.004",
+        "Flange.009"
+      ],
+      [
+        "Bra\u00e7o do chute.008",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Aba lateral.004",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Arruela.651",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Cabe\u00e7a sextavada.379",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Guia de carga.005",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Guia de carga.005",
+        "Flange.009"
+      ],
+      [
+        "Bra\u00e7o do chute.010",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Aba lateral.005",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Arruela.663",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Cabe\u00e7a sextavada.391",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Espelho traseiro.002",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.002",
+        "Transi\u00e7\u00e3o.004"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.002",
+        "Flange.009"
+      ]
+    ],
+    "CT03 / Linha 06": [
+      [
+        "Lona EP \u2022 16 mm.002",
+        "Transi\u00e7\u00e3o.005"
+      ],
+      [
+        "Lona EP \u2022 16 mm.002",
+        "Flange.010"
+      ],
+      [
+        "Tambor revestido.005",
+        "Transi\u00e7\u00e3o.005"
+      ],
+      [
+        "Tambor revestido.005",
+        "Flange.010"
+      ],
+      [
+        "\u00c1rvore.005",
+        "Transi\u00e7\u00e3o.005"
+      ],
+      [
+        "\u00c1rvore.005",
+        "Porca.294"
+      ],
+      [
+        "\u00c1rvore.005",
+        "Ponta de prisioneiro.294"
+      ],
+      [
+        "Barra raspadora.002",
+        "Transi\u00e7\u00e3o.005"
+      ],
+      [
+        "L\u00e2mina de PU.002",
+        "Transi\u00e7\u00e3o.005"
+      ]
+    ],
+    "CT04 / Linha 07": [
+      [
+        "Guia de carga.006",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Guia de carga.006",
+        "Flange.013"
+      ],
+      [
+        "Aba lateral.006",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Aba frontal.006",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Arruela.895",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Cabe\u00e7a sextavada.519",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Arruela.897",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Cabe\u00e7a sextavada.521",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Guia de carga.007",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Guia de carga.007",
+        "Flange.013"
+      ],
+      [
+        "Aba lateral.007",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Arruela.907",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Cabe\u00e7a sextavada.531",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Arruela.909",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Cabe\u00e7a sextavada.533",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.003",
+        "Transi\u00e7\u00e3o.006"
+      ],
+      [
+        "Chute de alimenta\u00e7\u00e3o.003",
+        "Flange.013"
+      ]
+    ],
+    "CT04 / Linha 08": [
+      [
+        "Lona EP \u2022 16 mm.003",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "Lona EP \u2022 16 mm.003",
+        "Flange.014"
+      ],
+      [
+        "Lona EP \u2022 16 mm.003",
+        "Haste.149"
+      ],
+      [
+        "Lona EP \u2022 16 mm.003",
+        "Haste.150"
+      ],
+      [
+        "Lona EP \u2022 16 mm.003",
+        "Haste.151"
+      ],
+      [
+        "Tambor revestido.007",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "Tambor revestido.007",
+        "Flange.014"
+      ],
+      [
+        "Tambor revestido.007",
+        "Haste.149"
+      ],
+      [
+        "Tambor revestido.007",
+        "Haste.150"
+      ],
+      [
+        "Tambor revestido.007",
+        "Haste.151"
+      ],
+      [
+        "Barra raspadora.003",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "L\u00e2mina de PU.003",
+        "Transi\u00e7\u00e3o.007"
+      ],
+      [
+        "L\u00e2mina de PU.003",
+        "Flange.014"
+      ]
+    ]
+  },
+  "abaixo_fora_de_civis_e_fosso": [],
+  "cx_mm": {
+    "moega.saida / CT01.entrada": [
+      0.000476837158203125,
+      0.0
+    ],
+    "CT01.saida / britador.entrada": [
+      0.0019073486328125,
+      0.000476837158203125
+    ],
+    "britador.saida / CT02.entrada": [
+      0.0,
+      0.0
+    ],
+    "CT02.saida / peneira.entrada": [
+      0.0,
+      0.0
+    ],
+    "peneira.undersize / CT03.entrada": [
+      0.0,
+      0.003814697265625
+    ],
+    "CT03.saida / pilha.entrada": [
+      0.00762939453125,
+      0.000476837158203125
+    ],
+    "pilha.saida / CT04.entrada": [
+      0.0,
+      0.0
+    ],
+    "CT04.saida / moinho.alimentacao": [
+      0.000476837158203125,
+      0.0
+    ],
+    "moinho.descarga_polpa / caixa_bombas.entrada": [
+      0.0,
+      0.0
+    ],
+    "caixa_bombas.recalque / ciclones.alimentacao": [
+      5.9604644775390625e-05,
+      0.0
+    ],
+    "ciclones.underflow / moinho.retorno_underflow": [
+      0.00764428116888113,
+      0.0
+    ],
+    "ciclones.overflow / CIL1.entrada": [
+      0.0,
+      0.00095367431640625
+    ],
+    "CIL1.saida / CIL2.entrada": [
+      0.0,
+      0.0
+    ],
+    "CIL2.saida / CIL3.entrada": [
+      0.0,
+      0.000476837158203125
+    ],
+    "CIL3.saida / CIL4.entrada": [
+      0.0,
+      0.0
+    ],
+    "CIL4.saida / CIL5.entrada": [
+      0.000476837158203125,
+      0.0
+    ],
+    "CIL5.saida / CIL6.entrada": [
+      0.0,
+      0.0
+    ],
+    "CIL6.saida / espessador.alimentacao": [
+      0.0,
+      0.0
+    ],
+    "espessador.underflow / barragem.entrada": [
+      0.0,
+      0.0
+    ],
+    "barragem.agua_recuperada / caixa_bombas.agua": [
+      0.0,
+      0.00011920928955078125
+    ]
+  },
+  "seconds": 3.2785849571228027,
+  "circulacao_m": {
+    "moinho / ciclones": 2.2611,
+    "moinho / espessador": 59.1997,
+    "moinho / caixa_bombas": 2.499,
+    "moinho / moega": 95.0837,
+    "moinho / peneira": 43.885,
+    "moinho / pilha": 19.1606,
+    "moinho / barragem": 83.46,
+    "moinho / britador": 73.1974,
+    "moinho / CIL1": 2.2151,
+    "moinho / CIL2": 9.1404,
+    "moinho / CIL3": 18.9975,
+    "moinho / CIL4": 28.9528,
+    "moinho / CIL5": 38.931,
+    "moinho / CIL6": 48.9181,
+    "ciclones / espessador": 66.6988,
+    "ciclones / caixa_bombas": 12.6958,
+    "ciclones / moega": 97.7236,
+    "ciclones / peneira": 46.5453,
+    "ciclones / pilha": 21.753,
+    "ciclones / barragem": 90.9592,
+    "ciclones / britador": 75.9056,
+    "ciclones / CIL1": 6.3671,
+    "ciclones / CIL2": 16.3671,
+    "ciclones / CIL3": 26.3671,
+    "ciclones / CIL4": 36.3671,
+    "ciclones / CIL5": 46.3671,
+    "ciclones / CIL6": 56.3671,
+    "espessador / caixa_bombas": 57.6792,
+    "espessador / moega": 168.8434,
+    "espessador / peneira": 117.6447,
+    "espessador / pilha": 92.9203,
+    "espessador / barragem": 6.0018,
+    "espessador / britador": 146.9571,
+    "espessador / CIL1": 53.1877,
+    "espessador / CIL2": 43.1877,
+    "espessador / CIL3": 33.1877,
+    "espessador / CIL4": 23.1877,
+    "espessador / CIL5": 13.1877,
+    "espessador / CIL6": 3.1877,
+    "caixa_bombas / moega": 106.26,
+    "caixa_bombas / peneira": 55.0528,
+    "caixa_bombas / pilha": 30.2914,
+    "caixa_bombas / barragem": 81.59,
+    "caixa_bombas / britador": 84.4298,
+    "caixa_bombas / CIL1": 11.9801,
+    "caixa_bombas / CIL2": 13.8742,
+    "caixa_bombas / CIL3": 20.7955,
+    "caixa_bombas / CIL4": 29.5366,
+    "caixa_bombas / CIL5": 38.8892,
+    "caixa_bombas / CIL6": 48.5008,
+    "moega / peneira": 42.6662,
+    "moega / pilha": 64.1556,
+    "moega / barragem": 193.1037,
+    "moega / britador": 16.5107,
+    "moega / CIL1": 108.5553,
+    "moega / CIL2": 118.5516,
+    "moega / CIL3": 128.5485,
+    "moega / CIL4": 138.5458,
+    "moega / CIL5": 148.5435,
+    "moega / CIL6": 158.5415,
+    "peneira / pilha": 12.957,
+    "peneira / barragem": 141.905,
+    "peneira / britador": 20.7799,
+    "peneira / CIL1": 57.3679,
+    "peneira / CIL2": 67.3598,
+    "peneira / CIL3": 77.3537,
+    "peneira / CIL4": 87.3491,
+    "peneira / CIL5": 97.3453,
+    "peneira / CIL6": 107.3423,
+    "pilha / barragem": 117.1806,
+    "pilha / britador": 42.2694,
+    "pilha / CIL1": 32.5898,
+    "pilha / CIL2": 42.5895,
+    "pilha / CIL3": 52.5893,
+    "pilha / CIL4": 62.5892,
+    "pilha / CIL5": 72.5891,
+    "pilha / CIL6": 82.5891,
+    "barragem / britador": 171.2174,
+    "barragem / CIL1": 77.448,
+    "barragem / CIL2": 67.448,
+    "barragem / CIL3": 57.448,
+    "barragem / CIL4": 47.448,
+    "barragem / CIL5": 37.448,
+    "barragem / CIL6": 27.448,
+    "britador / CIL1": 86.7266,
+    "britador / CIL2": 96.7161,
+    "britador / CIL3": 106.7076,
+    "britador / CIL4": 116.7006,
+    "britador / CIL5": 126.6946,
+    "britador / CIL6": 136.6896,
+    "CIL1 / CIL2": 2.8559,
+    "CIL1 / CIL3": 12.8559,
+    "CIL1 / CIL4": 22.8559,
+    "CIL1 / CIL5": 32.8559,
+    "CIL1 / CIL6": 42.8559,
+    "CIL2 / CIL3": 2.8559,
+    "CIL2 / CIL4": 12.8559,
+    "CIL2 / CIL5": 22.8559,
+    "CIL2 / CIL6": 32.8559,
+    "CIL3 / CIL4": 2.8559,
+    "CIL3 / CIL5": 12.8559,
+    "CIL3 / CIL6": 22.8559,
+    "CIL4 / CIL5": 2.8559,
+    "CIL4 / CIL6": 12.8559,
+    "CIL5 / CIL6": 2.8559
+  }
+}

@@ -22,3 +22,4 @@
 - 01:07 docs/UNREAL.md pronto (415 linhas, 43 links só dev.epicgames.com). Commit.
 - 01:10 Cota Codex acabou de novo (planta v04 parou; Codex 1 também vai parar). Orca retoma sozinho às 05:33. Regra: esperar, sem comprar/trocar agente. Arquivos em disco preservados.
 - 01:11 INCIDENTE: planta_v03.blend sobrescrito às 01:07 pelo worker v04 (script auxiliar). Restaurado do Git; cópia em .orca/quarentena/. Worker avisado.
+- 05:40 C r03 + amarelo aprovados (9e22bca, push). B r03 enviado a ctx_13c6cab21660.
