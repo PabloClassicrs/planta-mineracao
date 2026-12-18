@@ -40,3 +40,5 @@
 - 16:16 Copilot CLI nao instalado (nao instalar). Compressao -> Codex medium (cota volta 16:42).
 - 16:41 Usuario saiu; pediu modelo barato. Compressao -> codex gpt-5.6-luna low. Proximo: usuario baixa Unreal mais tarde.
 - 18/12 00:05 Moinho APROVADO na UE 5.9. Disparados: export demais + layout.json; montar_planta.py (Codex astra medium). Nao tocar D:\Projetos\PlantaUnreal.
+- 18/12 00:14 Export planta inteira aprovado (88da7b4): 19 FBX, 537 MB VRAM, validador+simulacao OK. Passo a passo entregue ao usuario.
+- 18/12 crash UE (SM_Moega sem MeshDescription: N-gons de 64 lados) -> exportador triangula; montar_planta em etapas teste/importar/montar com log+estado.

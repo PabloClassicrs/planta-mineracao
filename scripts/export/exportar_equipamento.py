@@ -184,6 +184,7 @@ def exportar(e):
         bpy.context.view_layer.update()
         pivot=bl(p['movel']['pivo_local']) if 'movel' in p else Vector(ZERO)
         partes.append(padrao.join_objects(copies,p['mesh'],Matrix.Translation(pivot)))
+        triangular(partes[-1])
     bpy.data.batch_remove(ids=[o for o in scene.objects if o not in partes])
     bpy.context.view_layer.update()
     stats={}
@@ -201,6 +202,20 @@ def exportar(e):
         stats[o.name]['materiais']=[mat.name]
     padrao.export_fbx_file(destino,partes)
     destino.with_suffix('.json').write_text(json.dumps(stats,indent=2))
+
+def triangular(o):
+    # A Unreal 5.9 falhou ao triangular N-gons côncavos da moega (até 64 lados) e
+    # criou a malha sem MeshDescription. Entregar só triângulos evita isso.
+    import bmesh
+    bm=bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.triangulate(bm,faces=bm.faces[:],quad_method='BEAUTY',ngon_method='BEAUTY')
+    soltos=[v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm,geom=soltos,context='VERTS')
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+    print('TRI',o.name,len(o.data.polygons),'soltos removidos',len(soltos),flush=True)
 
 def bl(cm):
     return Vector((cm[0]/100,-cm[1]/100,cm[2]/100))

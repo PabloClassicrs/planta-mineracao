@@ -1,63 +1,65 @@
-﻿# Montar a planta no Unreal Editor
+﻿# Montar a planta na Unreal 5.9
 
-## Antes de começar
+O script `montar_planta.py` roda em três etapas. Rode sempre na ordem abaixo.
 
-1. Salve uma cópia do mapa e faça backup dos assets. A montagem remove os atores com a tag **PlantaAuto** e os atores manuais cujas malhas estáticas são todas **SM_Moinho_***. A colisão é salva até nas malhas reutilizadas de outras pastas.
-2. Abra **Edit > Plugins**, procure **Python Editor Script Plugin**, marque a caixa e reinicie o editor. Mantenha o Interchange habilitado.
-3. Abra o mapa de destino, pare o Play e carregue os níveis e as células que contêm a planta. O script só encontra os atores carregados.
-4. Confira se a exportação terminou. Mantenha `scripts/unreal`, `export/unreal/layout.json` e as pastas dos FBX na estrutura do repositório.
+| ETAPA | O que faz |
+|---|---|
+| `teste` (padrão) | Importa e monta **só a Moega**, para provar que nada derruba o editor |
+| `importar` | Importa os FBX que faltam, **um por vez**, salvando cada um; ajusta a colisão |
+| `montar` | Apaga a montagem anterior e o moinho manual; cria todos os atores (não importa nada) |
 
-## Executar
+Menus: nome em português, com o nome em inglês entre parênteses.
 
-Abra **Window > Output Log** (em algumas versões fica em **Developer Tools**). Escolha **Tools > Execute Python Script** e selecione `scripts/unreal/montar_planta.py`.
+## Antes, uma vez só
 
-Também pode selecionar **Python** na caixa de comandos do Output Log e colar esta linha, ajustando a pasta se necessário.
+1. Faça backup do projeto (copie a pasta `D:\Projetos\unreal\PlantaUnreal`).
+2. **Editar > Plugins** (Edit > Plugins): ligue o **Python Editor Script Plugin** e reinicie.
+3. Abra o mapa e confirme que o Play está parado.
+4. Abra **Janela > Log de Saída** (Window > Output Log). Na caixa de comando embaixo
+   do log, troque `Cmd` para **`Python`**.
 
+## Comandos (cole um por vez na caixa Python e aperte Enter)
+
+Etapa 1, teste (só a Moega):
 ```python
-import runpy; runpy.run_path(r"D:\Projetos\planta-mineracao\scripts\unreal\montar_planta.py", run_name="__main__")
+import runpy; runpy.run_path(r"D:\Projetos\planta-mineracao\scripts\unreal\montar_planta.py", {"ETAPA": "teste"}, "__main__")
+```
+Confira se a Moega apareceu em **Planta > 01_Britagem > Moega**, no Organizador (Outliner).
+Se apareceu, salve tudo com **Arquivo > Salvar Tudo** (File > Save All) e siga.
+
+Etapa 2, importar:
+```python
+import runpy; runpy.run_path(r"D:\Projetos\planta-mineracao\scripts\unreal\montar_planta.py", {"ETAPA": "importar"}, "__main__")
 ```
 
-Aguarde a mensagem **Planta concluída**. O log mostra os arquivos a importar, os caminhos usados, os atores apagados e cada peça criada com posição, rotação, colisão e velocidade. No Outliner, expanda **Planta** e a pasta de cada setor. Clique em **Play** para ver o giro. Confira o chão, as passarelas e a posição do moinho antes de salvar o mapa.
-
-## Repetir e desfazer
-
-Rode o mesmo arquivo novamente para reconstruir a planta. Alterações manuais nos atores gerados serão perdidas. Para desfazer a montagem, pare o Play e use **Edit > Undo Montar planta** ou **Ctrl+Z** no editor de nível. Se houver falha durante a criação, desfaça a transação parcial antes de tentar novamente. Importações, materiais e alterações de colisão já salvos ficam fora dessa transação. Para revertê-los, restaure o backup.
-
-## Opções no início de montar_planta.py
-
-- `LAYOUT` aponta para o JSON real. Os FBX são relativos à pasta dele.
-- `CONTENT_ROOT` escolhe o destino no Content Browser. O padrão é `/Game/Planta`.
-- `IMPORTAR = True` procura nomes em todo o Asset Registry e importa arquivos com peças ausentes. Com `False`, todas as malhas precisam existir. A colisão ainda será configurada.
-- `SUBSTITUIR_ASSETS = False` evita substituir assets durante a importação. Com `True`, reimporta os arquivos na pasta configurada. Em FBX com várias peças, o Interchange processa o arquivo inteiro.
-- `USAR_TERRENO = False` deixa o terreno fora da montagem. Troque para `True` se quiser incluí-lo.
-
-## Giro e materiais
-
-Cada peça móvel tem um ator próprio com uma raiz de cena no pivô, uma malha filha e um Rotating Movement Component. Isso permite várias velocidades independentes sem editar e recompilar Blueprints. O movimento funciona no jogo sem executar Python a cada quadro.
-
-O layout usa centímetros e graus no sistema de mão esquerda da Unreal. Em X, Y e Z, o sinal positivo segue respectivamente Roll, Pitch e Yaw do editor. O vetor do eixo e o campo `sentido` definem o sinal. Cada rpm vale 6 graus por segundo. A relação de dentes e `sentido_oposto` prevalecem sobre o rpm declarado da peça movida.
-
-O script preserva materiais importados e preenche slots vazios com materiais por grupo. Procura imagens em **Textures** com nomes **T_Grupo_BC** (sRGB), **T_Grupo_N** (normal) e **T_Grupo_ORM** (Masks linear, oclusão em R, rugosidade em G e metal em B).
-
-## Se algo der errado
-
-- **Malha ausente ou ambígua** — confira o nome exato, inclusive o prefixo SM_. Se houver duplicatas, mantenha uma única referência ou coloque a correta no destino configurado. Na importação manual, use **Do Not Combine** e **Bake Meshes**.
-- **FileNotFoundError** — espere a exportação terminar e confira o caminho mostrado. A montagem exige os arquivos das peças que faltam.
-- **A peça gira fora do lugar** — em `origem_na_malha`, use `zero` para posição já embutida pelo Bake Meshes ou `pivo` para geometria centrada na origem da peça. Em `auto`, o script compara a distância do centro da caixa até o pivô e até zero.
-- **Falha ao salvar** — verifique permissões e bloqueios no controle de versão.
-- **AttributeError ou erro de Interchange** — copie a primeira mensagem e a linha indicada no Output Log. A integração com o editor 5.9 ainda precisa de teste dentro da Unreal.
-
-## Conferir sem abrir a Unreal
-
-No PowerShell, na raiz do repositório, use Python 3.10 ou mais recente. Não é necessário instalar pacotes.
-
-```powershell
-python scripts/unreal/validar_layout.py scripts/unreal/exemplo_layout.json
-python scripts/unreal/montar_planta.py scripts/unreal/exemplo_layout.json
-python scripts/unreal/validar_layout.py
-python scripts/unreal/montar_planta.py
+Etapa 3, montar:
+```python
+import runpy; runpy.run_path(r"D:\Projetos\planta-mineracao\scripts\unreal\montar_planta.py", {"ETAPA": "montar"}, "__main__")
 ```
+Depois disso, **Arquivo > Salvar Tudo** e aperte **Jogar** (Play) para ver o tambor,
+o pinhão, os agitadores e os rastelos girando. Com o Play parado nada gira.
 
-O exemplo usa os dois FBX reais do moinho. O validador lê FBX binários do exportador Blender, com transformações locais XYZ, e verifica nomes, caixas, pivôs, IDs e engrenagens. **AVISO** indica arquivo pendente e limita a verificação às malhas disponíveis. Repita após o fim da exportação.
+Outra forma, sem colar comandos: troque `ETAPA = globals().get("ETAPA", "teste")` no
+topo do script pelo nome da etapa e use **Ferramentas > Executar Script Python...**
+(Tools > Execute Python Script...).
 
-A simulação usa um registro vazio e imprime **[SIM]**. Ela verifica o plano e as velocidades, sem modificar arquivos do projeto Unreal. Não testa a API do editor, os materiais renderizados, o movimento em Play ou a colisão em jogo.
+## Se o editor fechar ou travar
+
+- Abra de novo e rode **a mesma etapa**. Ela continua de onde parou.
+- Antes de cada passo o script escreve em `export\unreal\montar_planta.log`, e o
+  arquivo é gravado no disco na hora. A última linha diz em qual malha e etapa parou.
+  Mande essa linha para mim.
+- O progresso fica em `export\unreal\estado_unreal.json`. Um FBX que derrubar o editor
+  3 vezes é pulado. Para tentar de novo, apague a entrada dele nesse arquivo.
+- Malhas inválidas (sem triângulos, sem LOD ou com caixa vazia) não são tocadas.
+  Elas aparecem no log como `INVÁLIDA` e os atores delas são pulados.
+
+## Desfazer
+
+**Editar > Desfazer "Montar planta"** (Ctrl+Z) desfaz os atores. As importações e a
+colisão ficam salvas nos assets.
+
+## Opções no topo do script
+
+`USAR_TERRENO` (o terreno da planta, com o fosso da caixa de bombas), `NANITE`,
+`CONTENT_ROOT` (`/Game/Planta`), `MAX_TENTATIVAS`.
