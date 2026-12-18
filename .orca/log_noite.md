@@ -39,3 +39,4 @@
 - 16:13 Usuario decidiu: apagar plantas antigas (v01-v04, rascunhos, .blend1); v05 vira PLANTA_FUNCIONAL.blend apos compressao. Export Unreal e otimizacao encerrados a pedido do usuario.
 - 16:16 Copilot CLI nao instalado (nao instalar). Compressao -> Codex medium (cota volta 16:42).
 - 16:41 Usuario saiu; pediu modelo barato. Compressao -> codex gpt-5.6-luna low. Proximo: usuario baixa Unreal mais tarde.
+- 18/12 00:05 Moinho APROVADO na UE 5.9. Disparados: export demais + layout.json; montar_planta.py (Codex astra medium). Nao tocar D:\Projetos\PlantaUnreal.

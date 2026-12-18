@@ -2,3 +2,4 @@
 .orca/quarentena/
 .orca/tmp/
 __pycache__/
+/export/
