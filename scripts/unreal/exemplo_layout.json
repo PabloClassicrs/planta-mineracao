@@ -1,0 +1,128 @@
+{
+  "versao": 1,
+  "fonte": "exemplo",
+  "conversao": "X*100, -Y*100, Z*100, yaw=-rotZ",
+  "content_root": "/Game/Planta",
+  "equipamentos": [
+    {
+      "id": "Moinho",
+      "tipo": "moinho",
+      "pasta_outliner": "03_MoagemECiclonagem",
+      "fbx": [
+        "moinho/SM_Moinho.fbx",
+        "moinho/SM_Moinho_Base.fbx"
+      ],
+      "location": [
+        12300.0,
+        -0.0,
+        200.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "partes": [
+        {
+          "mesh": "SM_Moinho_ConjuntoGirante",
+          "colisao": "simples",
+          "movel": {
+            "pivo_local": [
+              0,
+              0,
+              275.0
+            ],
+            "eixo_local": [
+              1,
+              0,
+              0
+            ],
+            "rpm": 18,
+            "sentido": 1,
+            "origem_na_malha": "auto"
+          }
+        },
+        {
+          "mesh": "SM_Moinho_AcoCarbono",
+          "colisao": "simples"
+        },
+        {
+          "mesh": "SM_Moinho_AcoUsinado",
+          "colisao": "simples"
+        },
+        {
+          "mesh": "SM_Moinho_EixoMotor",
+          "colisao": "simples",
+          "movel": {
+            "pivo_local": [
+              -138.5,
+              246.4507,
+              129.0
+            ],
+            "eixo_local": [
+              1,
+              0,
+              0
+            ],
+            "rpm": 144,
+            "sentido": -1,
+            "origem_na_malha": "auto"
+          }
+        },
+        {
+          "mesh": "SM_Moinho_EstruturaPintada",
+          "colisao": "complexa"
+        },
+        {
+          "mesh": "SM_Moinho_FundidosEsmalte",
+          "colisao": "simples"
+        },
+        {
+          "mesh": "SM_Moinho_Galvanizado",
+          "colisao": "complexa"
+        },
+        {
+          "mesh": "SM_Moinho_MotoresDetalhes",
+          "colisao": "simples"
+        },
+        {
+          "mesh": "SM_Moinho_Pinhao",
+          "colisao": "simples",
+          "movel": {
+            "pivo_local": [
+              182.0,
+              187.4507,
+              129.0
+            ],
+            "eixo_local": [
+              1,
+              0,
+              0
+            ],
+            "rpm": 144,
+            "sentido": -1,
+            "origem_na_malha": "auto"
+          }
+        },
+        {
+          "mesh": "SM_Moinho_Seguranca",
+          "colisao": "simples"
+        },
+        {
+          "mesh": "SM_Moinho_Base",
+          "colisao": "complexa"
+        }
+      ]
+    }
+  ],
+  "engrenagens": [
+    {
+      "motora": "Moinho/SM_Moinho_ConjuntoGirante",
+      "movida": "Moinho/SM_Moinho_Pinhao",
+      "dentes_motora": 192,
+      "dentes_movida": 24,
+      "relacao": 8,
+      "sentido_oposto": true
+    }
+  ]
+}
