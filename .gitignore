@@ -3,3 +3,4 @@
 .orca/tmp/
 __pycache__/
 /export/
+renders/export/*.blend
